@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "ma.tadbiri.tadbiri"
+    namespace = "ma.tadbiri.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,9 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "ma.tadbiri.tadbiri"
+        // Identifiant public de TADBIRI sur les stores. Il ne doit plus changer
+        // apres la premiere publication (sinon nouvelle application).
+        applicationId = "ma.tadbiri.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -32,8 +32,8 @@ arabe (LTR/RTL), Android et iOS.
   index uniques partiels sur codes-barres, données de référence (unités, TVA 20 %, modes de paiement).
 - **Montants et quantités exacts** : `Money` (centimes) et `Quantity` (milli-unités), saisie tolérante
   (virgule, chiffres arabo-indiens), arrondis centralisés.
-- **35 tests** : valeurs, base de données (dont intégrité référentielle et cascade), localisation
-  (parité FR/AR, RTL), captures de référence.
+- **39 tests** : 35 tests de valeurs, de base de données (intégrité référentielle, cascade) et de
+  localisation (parité FR/AR, RTL) + 4 captures de référence.
 - **Build Android** : APK debug produit avec succès par la toolchain locale.
 
 Les modules non développés affichent un état vide **explicite** avec leur phase. Aucun faux chiffre,
@@ -103,6 +103,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\setup_toolchain.ps1
 > `sqlite3_flutter_libs` n'est **pas** ajouté : le paquet est en fin de vie (`0.6.0+eol`) et
 > `sqlite3` 3.x embarque désormais les bibliothèques natives (ADR-03). Le build Android télécharge
 > automatiquement le NDK et CMake pour compiler SQLite.
+
+### Identité des applications
+
+| Plateforme | Valeur |
+|---|---|
+| Android | `applicationId` **ma.tadbiri.app** · label **TADBIRI** · minSdk 24 (Android 7.0) · targetSdk 36 |
+| iOS | bundle **ma.tadbiri.app** · `CFBundleDisplayName` **TADBIRI** |
+
+> L'identifiant d'application ne doit plus changer après la première publication sur les stores :
+> un changement crée une nouvelle application aux yeux de Google/Apple.
 
 ---
 
