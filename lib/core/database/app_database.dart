@@ -2,8 +2,12 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import 'daos/app_settings_dao.dart';
+import 'daos/audit_dao.dart';
+import 'daos/licenses_dao.dart';
+import 'daos/users_dao.dart';
 import 'tables/catalog_tables.dart';
 import 'tables/reference_tables.dart';
+import 'tables/security_tables.dart';
 
 part 'app_database.g.dart';
 
@@ -26,8 +30,11 @@ part 'app_database.g.dart';
     AppKv,
     Products,
     ProductVariants,
+    Users,
+    Licenses,
+    AuditLogs,
   ],
-  daos: [AppSettingsDao],
+  daos: [AppSettingsDao, UsersDao, LicensesDao, AuditDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -36,32 +43,56 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.defaults() : super(driftDatabase(name: 'tadbiri'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (Migrator m) async {
-          await m.createAll();
-          await _createIndexes();
-          await _seedReferenceData();
-        },
-        onUpgrade: (Migrator m, int from, int to) async {
-          // Aucune migration n'existe encore (schema v1).
-          //
-          // Regle pour les prochaines versions : chaque etape est nommee,
-          // idempotente et couverte par un test de migration.
-          throw StateError(
-            'Migration non implementee de la version $from vers $to',
-          );
-        },
-        beforeOpen: (details) async {
-          // Sans ce pragma, les references ne sont pas verifiees par SQLite.
-          await customStatement('PRAGMA foreign_keys = ON');
-          await customStatement('PRAGMA busy_timeout = 5000');
-        },
-      );
+    onCreate: (Migrator m) async {
+      await m.createAll();
+      await _createCoreIndexes();
+      await _createSecurityIndexes();
+      await _seedReferenceData();
+    },
+    onUpgrade: (Migrator m, int from, int to) async {
+      // Migrations pas-a-pas : chaque etape est nommee et testee
+      // (voir test/database/migration_test.dart).
+      if (from < 2 && to >= 2) {
+        await _migrateV1ToV2(m);
+      }
+      if (from > to) {
+        throw StateError(
+          'Retour arriere de schema non supporte ($from -> $to)',
+        );
+      }
+    },
+    beforeOpen: (details) async {
+      // Sans ce pragma, les references ne sont pas verifiees par SQLite.
+      await customStatement('PRAGMA foreign_keys = ON');
+      await customStatement('PRAGMA busy_timeout = 5000');
+    },
+  );
 
-  Future<void> _createIndexes() async {
+  /// v1 -> v2 : comptes locaux, licences, journal d'audit.
+  ///
+  /// Aucune table existante n'est modifiee : la migration est purement additive,
+  /// donc sans perte de donnees.
+  Future<void> _migrateV1ToV2(Migrator m) async {
+    await m.createTable(users);
+    await m.createTable(licenses);
+    await m.createTable(auditLogs);
+    await _createSecurityIndexes();
+  }
+
+  Future<void> _createSecurityIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_users_role ON users(role)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_audit_occurred ON audit_logs(occurred_at)',
+    );
+  }
+
+  Future<void> _createCoreIndexes() async {
     // Index partiels : refusent les doublons de code-barres sans interdire
     // plusieurs produits sans code-barres.
     await customStatement(
@@ -78,9 +109,7 @@ class AppDatabase extends _$AppDatabase {
     await customStatement(
       'CREATE INDEX idx_variants_product ON product_variants(product_id)',
     );
-    await customStatement(
-      'CREATE INDEX idx_products_name ON products(name)',
-    );
+    await customStatement('CREATE INDEX idx_products_name ON products(name)');
   }
 
   /// Donnees de reference indispensables au fonctionnement.
@@ -163,11 +192,7 @@ class AppDatabase extends _$AppDatabase {
           rateBp: 2000,
           isDefault: const Value(true),
         ),
-        TaxRatesCompanion.insert(
-          id: 'tax_0',
-          label: 'Exonéré',
-          rateBp: 0,
-        ),
+        TaxRatesCompanion.insert(id: 'tax_0', label: 'Exonéré', rateBp: 0),
       ]);
 
       b.insertAll(paymentMethods, [

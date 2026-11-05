@@ -34,7 +34,10 @@ void main() {
     });
 
     test('conserve les decimales demandees', () {
-      expect(Quantity(2500).format(decimals: 3, trimTrailingZeros: false), '2,500');
+      expect(
+        Quantity(2500).format(decimals: 3, trimTrailingZeros: false),
+        '2,500',
+      );
     });
   });
 

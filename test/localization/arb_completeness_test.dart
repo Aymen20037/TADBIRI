@@ -56,12 +56,17 @@ void main() {
     final fr = readArb('lib/core/localization/l10n/app_fr.arb');
     final ar = readArb('lib/core/localization/l10n/app_ar.arb');
 
-    final frWithPlaceholders = fr.keys.where((key) => key.startsWith('@') && fr[key] is Map);
+    final frWithPlaceholders = fr.keys.where(
+      (key) => key.startsWith('@') && fr[key] is Map,
+    );
     for (final metaKey in frWithPlaceholders) {
       final messageKey = metaKey.substring(1);
       expect(ar.containsKey(messageKey), isTrue);
-      expect(ar.containsKey(metaKey), isTrue,
-          reason: 'Meta $metaKey manquante en arabe');
+      expect(
+        ar.containsKey(metaKey),
+        isTrue,
+        reason: 'Meta $metaKey manquante en arabe',
+      );
     }
   });
 }

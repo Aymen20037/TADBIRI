@@ -15,8 +15,9 @@ class AppSettingsDao extends DatabaseAccessor<AppDatabase>
   AppSettingsDao(super.db);
 
   Future<String?> read(String key) async {
-    final row = await (select(appKv)..where((t) => t.key.equals(key)))
-        .getSingleOrNull();
+    final row = await (select(
+      appKv,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
     return row?.value;
   }
 

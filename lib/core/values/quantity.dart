@@ -23,8 +23,7 @@ final class Quantity implements Comparable<Quantity> {
   double get asDouble => milli / scale;
 
   /// Construit depuis une valeur en unites (3.5 -> 3500).
-  factory Quantity.fromUnits(num units) =>
-      Quantity((units * scale).round());
+  factory Quantity.fromUnits(num units) => Quantity((units * scale).round());
 
   Quantity operator +(Quantity other) => Quantity(milli + other.milli);
 

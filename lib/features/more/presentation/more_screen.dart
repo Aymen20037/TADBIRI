@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/direction.dart';
 import '../../../core/localization/l10n_extensions.dart';
-import '../../../core/localization/locale_controller.dart';
 import '../../../core/navigation/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -22,10 +21,6 @@ class MoreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final locale = ref.watch(localeControllerProvider);
-    final languageLabel = locale.languageCode == 'ar'
-        ? l10n.languageArabic
-        : l10n.languageFrench;
 
     final modules = <({String label, IconData icon, int phase})>[
       (label: l10n.morePurchases, icon: Icons.shopping_cart_outlined, phase: 4),
@@ -66,7 +61,10 @@ class MoreScreen extends ConsumerWidget {
                   if (i > 0) const Divider(height: 1),
                   ListTile(
                     enabled: false,
-                    leading: Icon(modules[i].icon, color: AppColors.textSecondary),
+                    leading: Icon(
+                      modules[i].icon,
+                      color: AppColors.textSecondary,
+                    ),
                     title: Text(modules[i].label),
                     trailing: PhaseChip(
                       label: l10n.phaseChip(modules[i].phase),
@@ -82,16 +80,9 @@ class MoreScreen extends ConsumerWidget {
             child: ListTile(
               leading: const Icon(Icons.settings_outlined),
               title: Text(l10n.moreSettings),
-              subtitle: Text(l10n.settingsLanguageSubtitle),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(languageLabel, style: theme.textTheme.labelMedium),
-                  const SizedBox(width: AppSpacing.xxs),
-                  Icon(context.chevronForward, size: 20),
-                ],
-              ),
-              onTap: () => context.push(Routes.languageSettings),
+              subtitle: Text(l10n.settingsShopSubtitle),
+              trailing: Icon(context.chevronForward, size: 20),
+              onTap: () => context.push(Routes.settings),
             ),
           ),
         ],

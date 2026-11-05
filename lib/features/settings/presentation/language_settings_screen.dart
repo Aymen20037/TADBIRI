@@ -30,17 +30,15 @@ class LanguageSettingsScreen extends ConsumerWidget {
                 _LanguageTile(
                   label: l10n.languageFrench,
                   selected: locale.languageCode == 'fr',
-                  onTap: () => unawaited(
-                    controller.setLocale(const Locale('fr')),
-                  ),
+                  onTap: () =>
+                      unawaited(controller.setLocale(const Locale('fr'))),
                 ),
                 const Divider(height: 1),
                 _LanguageTile(
                   label: l10n.languageArabic,
                   selected: locale.languageCode == 'ar',
-                  onTap: () => unawaited(
-                    controller.setLocale(const Locale('ar')),
-                  ),
+                  onTap: () =>
+                      unawaited(controller.setLocale(const Locale('ar'))),
                 ),
               ],
             ),
@@ -67,7 +65,10 @@ class _LanguageTile extends StatelessWidget {
     return ListTile(
       title: Text(label),
       trailing: selected
-          ? Icon(Icons.check_circle, color: Theme.of(context).colorScheme.primary)
+          ? Icon(
+              Icons.check_circle,
+              color: Theme.of(context).colorScheme.primary,
+            )
           : const Icon(Icons.circle_outlined, color: Color(0xFFB7C0D0)),
       onTap: onTap,
     );

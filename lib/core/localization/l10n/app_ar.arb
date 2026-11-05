@@ -21,6 +21,17 @@
   "moreBackup": "النسخ الاحتياطي",
   "moreUsers": "المستخدمون",
 
+  "commonContinue": "متابعة",
+  "commonBack": "رجوع",
+  "commonCancel": "إلغاء",
+  "commonSave": "حفظ",
+  "commonNext": "التالي",
+  "commonFinish": "إنهاء",
+  "commonRequired": "هذا الحقل مطلوب",
+  "commonOptional": "اختياري",
+  "commonRetry": "إعادة المحاولة",
+  "commonClose": "إغلاق",
+
   "phaseChip": "المرحلة {phase}",
   "@phaseChip": {
     "placeholders": {
@@ -48,11 +59,101 @@
   "emptyInventoryBody": "ستتوفر عمليات الإدخال والإخراج والتعديل في المرحلة 3، مع سجل كامل للحركات.",
   "emptyMoreBody": "سيتم تفعيل الوحدات التالية تدريجياً. لا يتم تقديم أي زر غير فعّال على أنه يعمل.",
 
+  "dashboardCatalog": "الكتالوج",
+  "dashboardProducts": "المنتجات",
+  "dashboardStockValue": "قيمة المخزون",
+  "dashboardOutOfStock": "نفد المخزون",
+  "dashboardLowStock": "مخزون منخفض",
+  "dashboardSalesPending": "ستُفعّل مؤشرات المبيعات والأرباح والديون في المرحلة 4، عندما تصبح المبيعات حقيقية.",
+  "dashboardNoProducts": "لا توجد منتجات مسجلة حالياً.",
+
+  "onboardingWelcomeTitle": "مرحباً بك في تدبيري",
+  "onboardingWelcomeBody": "لنُعدّ متجرك في بضع خطوات. تبقى كل البيانات على هاتفك: لا حاجة لاتصال بالإنترنت.",
+  "onboardingStepLanguage": "اللغة",
+  "onboardingStepShop": "المتجر",
+  "onboardingStepPin": "الأمان",
+  "onboardingStepLicense": "الرخصة",
+  "onboardingShopName": "اسم المتجر",
+  "onboardingPhone": "الهاتف",
+  "onboardingCity": "المدينة",
+  "onboardingAddress": "العنوان",
+  "onboardingIce": "ICE",
+  "onboardingRc": "السجل التجاري",
+  "onboardingIf": "المعرّف الضريبي",
+  "onboardingPatente": "الضريبة المهنية",
+  "onboardingFiscalHint": "اختياري — ستظهر هذه المعلومات على وثائقك التجارية.",
+  "onboardingPinTitle": "أنشئ رمزك السري",
+  "onboardingPinBody": "يحمي هذا الرمز الوصول إلى متجرك. من 4 إلى 6 أرقام.",
+  "onboardingPinConfirm": "أكّد الرمز السري",
+  "onboardingPinMismatch": "الرمزان غير متطابقين",
+  "onboardingPinLength": "يجب أن يتكون الرمز من 4 إلى 6 أرقام",
+  "onboardingShopSaved": "تم حفظ المتجر",
+
+  "pinEnterTitle": "أدخل رمزك السري",
+  "pinWrong": "رمز غير صحيح",
+  "pinAttemptsLeft": "بقيت {count} محاولة",
+  "@pinAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedFor": "محاولات كثيرة. أعد المحاولة بعد {seconds} ثانية.",
+  "@pinLockedFor": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinUnlock": "إلغاء القفل",
+  "lockSubtitle": "التطبيق مقفل",
+
+  "licenseTitle": "تفعيل الرخصة",
+  "licenseBody": "الصق المفتاح الذي تلقيته عند الشراء. يتم التحقق على هاتفك دون اتصال بالإنترنت.",
+  "licenseField": "مفتاح الرخصة",
+  "licenseActivate": "تفعيل",
+  "licenseInvalid": "هذا المفتاح غير صالح",
+  "licenseExpired": "انتهت صلاحية هذه الرخصة",
+  "licenseDeviceMismatch": "هذه الرخصة مرتبطة بجهاز آخر",
+  "licenseBadSignature": "توقيع الرخصة غير صالح",
+  "licenseUnsupported": "نسخة الرخصة غير مدعومة",
+  "licenseActive": "الرخصة سارية",
+  "licenseEdition": "الإصدار",
+  "licenseProductVersion": "النسخة المشتراة",
+  "licenseExpires": "تنتهي في",
+  "licensePerpetual": "رخصة دائمة",
+  "licenseActivatedAt": "تم التفعيل في",
+  "licenseInstallation": "معرّف التثبيت",
+  "licenseChange": "تفعيل مفتاح آخر",
+  "licenseNoKey": "ليس لدي مفتاح بعد",
+  "licenseNoKeyBody": "اتصل بناشر تدبيري للحصول على رخصة. لا يمكن استخدام التطبيق دون رخصة صالحة.",
+  "licenseRequired": "الرخصة مطلوبة",
+  "licenseActivationSuccess": "تم تفعيل الرخصة",
+
   "language": "اللغة",
   "languageFrench": "Français",
   "languageArabic": "العربية",
   "settings": "الإعدادات",
   "settingsLanguageSubtitle": "لغة الواجهة واتجاه العرض",
+  "settingsShop": "معلومات المتجر",
+  "settingsShopSubtitle": "الاسم والعنوان ومعلومات الاتصال والضرائب",
+  "settingsSecurity": "الأمان",
+  "settingsSecuritySubtitle": "الرمز السري والقفل",
+  "settingsLicense": "الرخصة",
+  "settingsLicenseSubtitle": "حالة الرخصة والتفعيل",
+  "settingsAbout": "حول التطبيق",
+  "settingsAboutSubtitle": "الإصدار والمعلومات القانونية",
+  "settingsLockNow": "اقفل الآن",
+  "shopSaved": "تم حفظ المعلومات",
+  "securityChangePin": "تغيير الرمز السري",
+  "securityCurrentPin": "الرمز السري الحالي",
+  "securityNewPin": "الرمز السري الجديد",
+  "pinChanged": "تم تغيير الرمز السري",
+  "aboutOffline": "يعمل بالكامل دون اتصال",
+  "aboutFonts": "الخطوط: Inter و Noto Sans Arabic (رخصة OFL)",
+  "aboutLicence": "رخصة الاستخدام",
   "version": "الإصدار",
 
   "retry": "إعادة المحاولة",

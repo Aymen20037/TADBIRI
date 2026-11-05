@@ -20,7 +20,8 @@ class Products extends Table {
   IntColumn get unitsPerCarton => integer().nullable()();
 
   // Quatre niveaux de prix : chaque commerce n'en utilise qu'une partie.
-  IntColumn get priceRetailCentimes => integer().withDefault(const Constant(0))();
+  IntColumn get priceRetailCentimes =>
+      integer().withDefault(const Constant(0))();
   IntColumn get priceSemiWholesaleCentimes => integer().nullable()();
   IntColumn get priceWholesaleCentimes => integer().nullable()();
   IntColumn get priceCartonCentimes => integer().nullable()();
@@ -29,7 +30,8 @@ class Products extends Table {
   IntColumn get costAvgCentimes => integer().withDefault(const Constant(0))();
 
   TextColumn get taxRateId => text().nullable().references(TaxRates, #id)();
-  BoolColumn get priceIncludesTax => boolean().withDefault(const Constant(true))();
+  BoolColumn get priceIncludesTax =>
+      boolean().withDefault(const Constant(true))();
 
   IntColumn get minStockMilli => integer().withDefault(const Constant(0))();
   BoolColumn get trackStock => boolean().withDefault(const Constant(true))();

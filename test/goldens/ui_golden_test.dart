@@ -1,12 +1,21 @@
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tadbiri/core/database/app_database.dart';
+import 'package:tadbiri/core/database/database_providers.dart';
 import 'package:tadbiri/core/localization/gen/app_localizations.dart';
 import 'package:tadbiri/core/localization/locale_controller.dart';
 import 'package:tadbiri/core/theme/app_theme.dart';
 import 'package:tadbiri/features/dashboard/presentation/dashboard_screen.dart';
+import 'package:tadbiri/features/licensing/domain/license.dart';
 import 'package:tadbiri/features/more/presentation/more_screen.dart';
+import 'package:tadbiri/features/startup/application/app_session.dart';
+import 'package:tadbiri/features/startup/presentation/lock_screen.dart';
+import 'package:tadbiri/features/startup/presentation/onboarding_screen.dart';
+
+import '../helpers/test_database.dart';
 
 /// Captures de reference de l'interface (rendu reel, polices embarquées).
 ///
@@ -19,14 +28,30 @@ import 'package:tadbiri/features/more/presentation/more_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  late AppDatabase database;
+
   setUpAll(() async {
     await _loadFonts();
+    database = await _seedDatabase();
+  });
+
+  tearDownAll(() async {
+    await database.close();
   });
 
   Widget harness(Locale locale, Widget child) {
     return ProviderScope(
       overrides: [
+        appDatabaseProvider.overrideWithValue(database),
         initialLocaleProvider.overrideWithValue(locale),
+        initialSessionProvider.overrideWithValue(
+          const AppSessionState(
+            onboardingCompleted: true,
+            license: LicenseState(status: LicenseStateStatus.active),
+            hasAdminPin: true,
+            locked: false,
+          ),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -48,6 +73,15 @@ void main() {
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.resetPhysicalSize);
     await tester.pumpWidget(harness(locale, child));
+
+    // Les images sont decodees en asynchrone reel : sans precache, la capture
+    // montre un emplacement vide a la place du logo.
+    await tester.runAsync(() async {
+      await precacheImage(
+        const AssetImage('assets/images/logo.png'),
+        tester.element(find.byType(MaterialApp)),
+      );
+    });
     await tester.pumpAndSettle();
   }
 
@@ -82,13 +116,105 @@ void main() {
       matchesGoldenFile('more_ar.png'),
     );
   });
+
+  testWidgets('assistant de demarrage - francais', (tester) async {
+    await pumpScreen(tester, const Locale('fr'), const OnboardingScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('onboarding_fr.png'),
+    );
+  });
+
+  testWidgets('ecran de verrouillage - francais', (tester) async {
+    await pumpScreen(tester, const Locale('fr'), const LockScreen());
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('lock_fr.png'),
+    );
+  });
+}
+
+/// Jeu de donnees minimal mais realiste : des produits avec un cout moyen et du
+/// stock, pour que le tableau de bord affiche des valeurs calculees et non zero.
+Future<AppDatabase> _seedDatabase() async {
+  final db = createTestDatabase();
+  await db.customSelect('SELECT 1').get();
+
+  Future<void> addProduct({
+    required String id,
+    required String name,
+    required String unitId,
+    required int price,
+    required int cost,
+    required int stockMilli,
+    int minStockMilli = 0,
+  }) async {
+    await db
+        .into(db.products)
+        .insert(
+          ProductsCompanion.insert(
+            id: id,
+            name: name,
+            unitId: unitId,
+            priceRetailCentimes: Value(price),
+            costAvgCentimes: Value(cost),
+            minStockMilli: Value(minStockMilli),
+          ),
+        );
+    await db
+        .into(db.productVariants)
+        .insert(
+          ProductVariantsCompanion.insert(
+            id: 'variant_$id',
+            productId: id,
+            stockMilli: Value(stockMilli),
+            isDefault: const Value(true),
+          ),
+        );
+  }
+
+  await addProduct(
+    id: 'p_huile',
+    name: 'Huile 5L',
+    unitId: 'unit_l',
+    price: 7500,
+    cost: 5800,
+    stockMilli: 24000,
+    minStockMilli: 6000,
+  );
+  await addProduct(
+    id: 'p_sucre',
+    name: 'Sucre 1kg',
+    unitId: 'unit_kg',
+    price: 1200,
+    cost: 900,
+    stockMilli: 15000,
+    minStockMilli: 5000,
+  );
+  await addProduct(
+    id: 'p_farine',
+    name: 'Farine 1kg',
+    unitId: 'unit_kg',
+    price: 900,
+    cost: 650,
+    stockMilli: 2000,
+    minStockMilli: 5000,
+  );
+  await addProduct(
+    id: 'p_the',
+    name: 'Thé vert 200g',
+    unitId: 'unit_pack',
+    price: 3500,
+    cost: 2600,
+    stockMilli: 0,
+  );
+
+  return db;
 }
 
 /// Charge les vraies polices : sans cela, `flutter test` rend des rectangles
 /// a la place du texte et les captures n'ont aucune valeur.
 Future<void> _loadFonts() async {
-  // Icones Material : indispensables pour que les captures montrent les icones
-  // reelles et non des carres "tofu".
   final icons = FontLoader('MaterialIcons');
   icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
   await icons.load();

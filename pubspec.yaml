@@ -34,6 +34,9 @@ dependencies:
   logging: ^1.3.0
   collection: ^1.19.1
 
+  # Securite : PBKDF2 (PIN) et Ed25519 (licence signee)
+  cryptography: ^2.9.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

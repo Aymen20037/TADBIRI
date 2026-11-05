@@ -21,6 +21,17 @@
   "moreBackup": "Sauvegarde",
   "moreUsers": "Utilisateurs",
 
+  "commonContinue": "Continuer",
+  "commonBack": "Retour",
+  "commonCancel": "Annuler",
+  "commonSave": "Enregistrer",
+  "commonNext": "Suivant",
+  "commonFinish": "Terminer",
+  "commonRequired": "Ce champ est obligatoire",
+  "commonOptional": "Facultatif",
+  "commonRetry": "Réessayer",
+  "commonClose": "Fermer",
+
   "phaseChip": "Phase {phase}",
   "@phaseChip": {
     "placeholders": {
@@ -48,11 +59,101 @@
   "emptyInventoryBody": "Les entrées, sorties et ajustements de stock seront disponibles à la phase 3, avec un historique complet.",
   "emptyMoreBody": "Les modules ci-dessous seront activés au fur et à mesure. Aucun bouton inactif n'est présenté comme fonctionnel.",
 
+  "dashboardCatalog": "Catalogue",
+  "dashboardProducts": "Produits",
+  "dashboardStockValue": "Valeur du stock",
+  "dashboardOutOfStock": "En rupture",
+  "dashboardLowStock": "Stock faible",
+  "dashboardSalesPending": "Les indicateurs de ventes, bénéfices et créances s'activeront en phase 4, quand les ventes existeront réellement.",
+  "dashboardNoProducts": "Aucun produit enregistré pour le moment.",
+
+  "onboardingWelcomeTitle": "Bienvenue dans TADBIRI",
+  "onboardingWelcomeBody": "Configurons votre commerce en quelques étapes. Tout reste sur votre téléphone : aucune connexion n'est nécessaire.",
+  "onboardingStepLanguage": "Langue",
+  "onboardingStepShop": "Commerce",
+  "onboardingStepPin": "Sécurité",
+  "onboardingStepLicense": "Licence",
+  "onboardingShopName": "Nom du commerce",
+  "onboardingPhone": "Téléphone",
+  "onboardingCity": "Ville",
+  "onboardingAddress": "Adresse",
+  "onboardingIce": "ICE",
+  "onboardingRc": "Registre de commerce",
+  "onboardingIf": "Identifiant fiscal",
+  "onboardingPatente": "Patente",
+  "onboardingFiscalHint": "Facultatif — ces informations apparaîtront sur vos documents commerciaux.",
+  "onboardingPinTitle": "Créez votre code PIN",
+  "onboardingPinBody": "Ce code protège l'accès à votre commerce. 4 à 6 chiffres.",
+  "onboardingPinConfirm": "Confirmez le code PIN",
+  "onboardingPinMismatch": "Les deux codes ne correspondent pas",
+  "onboardingPinLength": "Le code doit contenir de 4 à 6 chiffres",
+  "onboardingShopSaved": "Commerce enregistré",
+
+  "pinEnterTitle": "Entrez votre code PIN",
+  "pinWrong": "Code incorrect",
+  "pinAttemptsLeft": "{count} essai(s) restant(s)",
+  "@pinAttemptsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLockedFor": "Trop d'essais. Réessayez dans {seconds} s.",
+  "@pinLockedFor": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "pinUnlock": "Déverrouiller",
+  "lockSubtitle": "Application verrouillée",
+
+  "licenseTitle": "Activation de la licence",
+  "licenseBody": "Collez la clé reçue lors de l'achat. La vérification se fait sur votre téléphone, sans connexion Internet.",
+  "licenseField": "Clé de licence",
+  "licenseActivate": "Activer",
+  "licenseInvalid": "Cette clé n'est pas valide",
+  "licenseExpired": "Cette licence a expiré",
+  "licenseDeviceMismatch": "Cette licence est liée à un autre appareil",
+  "licenseBadSignature": "Signature de licence invalide",
+  "licenseUnsupported": "Version de licence non prise en charge",
+  "licenseActive": "Licence active",
+  "licenseEdition": "Édition",
+  "licenseProductVersion": "Version achetée",
+  "licenseExpires": "Expire le",
+  "licensePerpetual": "Licence perpétuelle",
+  "licenseActivatedAt": "Activée le",
+  "licenseInstallation": "Identifiant de l'installation",
+  "licenseChange": "Activer une autre clé",
+  "licenseNoKey": "Je n'ai pas encore de clé",
+  "licenseNoKeyBody": "Contactez l'éditeur de TADBIRI pour obtenir une licence. L'application ne peut pas être utilisée sans licence valide.",
+  "licenseRequired": "Licence requise",
+  "licenseActivationSuccess": "Licence activée",
+
   "language": "Langue",
   "languageFrench": "Français",
   "languageArabic": "العربية",
   "settings": "Paramètres",
   "settingsLanguageSubtitle": "Langue de l'interface et sens d'affichage",
+  "settingsShop": "Informations du commerce",
+  "settingsShopSubtitle": "Nom, adresse, coordonnées et informations fiscales",
+  "settingsSecurity": "Sécurité",
+  "settingsSecuritySubtitle": "Code PIN et verrouillage",
+  "settingsLicense": "Licence",
+  "settingsLicenseSubtitle": "État de la licence et activation",
+  "settingsAbout": "À propos",
+  "settingsAboutSubtitle": "Version et informations légales",
+  "settingsLockNow": "Verrouiller maintenant",
+  "shopSaved": "Informations enregistrées",
+  "securityChangePin": "Modifier le code PIN",
+  "securityCurrentPin": "Code PIN actuel",
+  "securityNewPin": "Nouveau code PIN",
+  "pinChanged": "Code PIN modifié",
+  "aboutOffline": "Fonctionne entièrement hors ligne",
+  "aboutFonts": "Polices : Inter et Noto Sans Arabic (licence OFL)",
+  "aboutLicence": "Licence d'utilisation",
   "version": "Version",
 
   "retry": "Réessayer",

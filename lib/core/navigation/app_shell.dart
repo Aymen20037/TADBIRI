@@ -14,7 +14,7 @@ class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
   static const List<({String path, IconData icon, IconData selectedIcon})>
-      _tabs = [
+  _tabs = [
     (
       path: Routes.dashboard,
       icon: Icons.space_dashboard_outlined,

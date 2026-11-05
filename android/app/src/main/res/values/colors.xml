@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Couleur de fond de l'icone adaptative Android (echantillonnee sur le logo) -->
+    <color name="ic_launcher_background">#0651D8</color>
+    <!-- Fond du splash natif : identique au fond de l'application pour eviter
+         tout flash blanc au demarrage. -->
+    <color name="splash_background">#F5F7FB</color>
+</resources>

@@ -12,25 +12,32 @@ abstract final class AppTheme {
     final family = AppTypography.familyFor(locale);
     final textTheme = AppTypography.textTheme(family);
 
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      secondary: AppColors.success,
-      error: AppColors.error,
-      surface: AppColors.surface,
-      onSurface: AppColors.textPrimary,
-      outline: AppColors.border,
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.primary,
+          onPrimary: Colors.white,
+          secondary: AppColors.success,
+          error: AppColors.error,
+          surface: AppColors.surface,
+          onSurface: AppColors.textPrimary,
+          outline: AppColors.border,
+        );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.background,
       fontFamily: family,
-      fontFamilyFallback: const [AppTypography.latinFamily],
+      // Un commercant francophone saisit souvent des noms de produits en arabe
+      // (et inversement) : la police de secours doit couvrir les deux ecritures,
+      // sinon ces textes s'affichent en carres vides.
+      fontFamilyFallback: const [
+        AppTypography.arabicFamily,
+        AppTypography.latinFamily,
+      ],
       textTheme: textTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,

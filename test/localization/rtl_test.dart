@@ -35,8 +35,9 @@ void main() {
     expect(Directionality.of(element), TextDirection.ltr);
   });
 
-  testWidgets('l arabe est affiche en RTL avec la bonne traduction',
-      (tester) async {
+  testWidgets('l arabe est affiche en RTL avec la bonne traduction', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       wrap(
         const Locale('ar'),

@@ -64,6 +64,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreUsers => 'المستخدمون';
 
   @override
+  String get commonContinue => 'متابعة';
+
+  @override
+  String get commonBack => 'رجوع';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonSave => 'حفظ';
+
+  @override
+  String get commonNext => 'التالي';
+
+  @override
+  String get commonFinish => 'إنهاء';
+
+  @override
+  String get commonRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get commonOptional => 'اختياري';
+
+  @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonClose => 'إغلاق';
+
+  @override
   String phaseChip(int phase) {
     return 'المرحلة $phase';
   }
@@ -106,6 +136,181 @@ class AppLocalizationsAr extends AppLocalizations {
       'سيتم تفعيل الوحدات التالية تدريجياً. لا يتم تقديم أي زر غير فعّال على أنه يعمل.';
 
   @override
+  String get dashboardCatalog => 'الكتالوج';
+
+  @override
+  String get dashboardProducts => 'المنتجات';
+
+  @override
+  String get dashboardStockValue => 'قيمة المخزون';
+
+  @override
+  String get dashboardOutOfStock => 'نفد المخزون';
+
+  @override
+  String get dashboardLowStock => 'مخزون منخفض';
+
+  @override
+  String get dashboardSalesPending =>
+      'ستُفعّل مؤشرات المبيعات والأرباح والديون في المرحلة 4، عندما تصبح المبيعات حقيقية.';
+
+  @override
+  String get dashboardNoProducts => 'لا توجد منتجات مسجلة حالياً.';
+
+  @override
+  String get onboardingWelcomeTitle => 'مرحباً بك في تدبيري';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'لنُعدّ متجرك في بضع خطوات. تبقى كل البيانات على هاتفك: لا حاجة لاتصال بالإنترنت.';
+
+  @override
+  String get onboardingStepLanguage => 'اللغة';
+
+  @override
+  String get onboardingStepShop => 'المتجر';
+
+  @override
+  String get onboardingStepPin => 'الأمان';
+
+  @override
+  String get onboardingStepLicense => 'الرخصة';
+
+  @override
+  String get onboardingShopName => 'اسم المتجر';
+
+  @override
+  String get onboardingPhone => 'الهاتف';
+
+  @override
+  String get onboardingCity => 'المدينة';
+
+  @override
+  String get onboardingAddress => 'العنوان';
+
+  @override
+  String get onboardingIce => 'ICE';
+
+  @override
+  String get onboardingRc => 'السجل التجاري';
+
+  @override
+  String get onboardingIf => 'المعرّف الضريبي';
+
+  @override
+  String get onboardingPatente => 'الضريبة المهنية';
+
+  @override
+  String get onboardingFiscalHint =>
+      'اختياري — ستظهر هذه المعلومات على وثائقك التجارية.';
+
+  @override
+  String get onboardingPinTitle => 'أنشئ رمزك السري';
+
+  @override
+  String get onboardingPinBody =>
+      'يحمي هذا الرمز الوصول إلى متجرك. من 4 إلى 6 أرقام.';
+
+  @override
+  String get onboardingPinConfirm => 'أكّد الرمز السري';
+
+  @override
+  String get onboardingPinMismatch => 'الرمزان غير متطابقين';
+
+  @override
+  String get onboardingPinLength => 'يجب أن يتكون الرمز من 4 إلى 6 أرقام';
+
+  @override
+  String get onboardingShopSaved => 'تم حفظ المتجر';
+
+  @override
+  String get pinEnterTitle => 'أدخل رمزك السري';
+
+  @override
+  String get pinWrong => 'رمز غير صحيح';
+
+  @override
+  String pinAttemptsLeft(int count) {
+    return 'بقيت $count محاولة';
+  }
+
+  @override
+  String pinLockedFor(int seconds) {
+    return 'محاولات كثيرة. أعد المحاولة بعد $seconds ثانية.';
+  }
+
+  @override
+  String get pinUnlock => 'إلغاء القفل';
+
+  @override
+  String get lockSubtitle => 'التطبيق مقفل';
+
+  @override
+  String get licenseTitle => 'تفعيل الرخصة';
+
+  @override
+  String get licenseBody =>
+      'الصق المفتاح الذي تلقيته عند الشراء. يتم التحقق على هاتفك دون اتصال بالإنترنت.';
+
+  @override
+  String get licenseField => 'مفتاح الرخصة';
+
+  @override
+  String get licenseActivate => 'تفعيل';
+
+  @override
+  String get licenseInvalid => 'هذا المفتاح غير صالح';
+
+  @override
+  String get licenseExpired => 'انتهت صلاحية هذه الرخصة';
+
+  @override
+  String get licenseDeviceMismatch => 'هذه الرخصة مرتبطة بجهاز آخر';
+
+  @override
+  String get licenseBadSignature => 'توقيع الرخصة غير صالح';
+
+  @override
+  String get licenseUnsupported => 'نسخة الرخصة غير مدعومة';
+
+  @override
+  String get licenseActive => 'الرخصة سارية';
+
+  @override
+  String get licenseEdition => 'الإصدار';
+
+  @override
+  String get licenseProductVersion => 'النسخة المشتراة';
+
+  @override
+  String get licenseExpires => 'تنتهي في';
+
+  @override
+  String get licensePerpetual => 'رخصة دائمة';
+
+  @override
+  String get licenseActivatedAt => 'تم التفعيل في';
+
+  @override
+  String get licenseInstallation => 'معرّف التثبيت';
+
+  @override
+  String get licenseChange => 'تفعيل مفتاح آخر';
+
+  @override
+  String get licenseNoKey => 'ليس لدي مفتاح بعد';
+
+  @override
+  String get licenseNoKeyBody =>
+      'اتصل بناشر تدبيري للحصول على رخصة. لا يمكن استخدام التطبيق دون رخصة صالحة.';
+
+  @override
+  String get licenseRequired => 'الرخصة مطلوبة';
+
+  @override
+  String get licenseActivationSuccess => 'تم تفعيل الرخصة';
+
+  @override
   String get language => 'اللغة';
 
   @override
@@ -119,6 +324,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsLanguageSubtitle => 'لغة الواجهة واتجاه العرض';
+
+  @override
+  String get settingsShop => 'معلومات المتجر';
+
+  @override
+  String get settingsShopSubtitle => 'الاسم والعنوان ومعلومات الاتصال والضرائب';
+
+  @override
+  String get settingsSecurity => 'الأمان';
+
+  @override
+  String get settingsSecuritySubtitle => 'الرمز السري والقفل';
+
+  @override
+  String get settingsLicense => 'الرخصة';
+
+  @override
+  String get settingsLicenseSubtitle => 'حالة الرخصة والتفعيل';
+
+  @override
+  String get settingsAbout => 'حول التطبيق';
+
+  @override
+  String get settingsAboutSubtitle => 'الإصدار والمعلومات القانونية';
+
+  @override
+  String get settingsLockNow => 'اقفل الآن';
+
+  @override
+  String get shopSaved => 'تم حفظ المعلومات';
+
+  @override
+  String get securityChangePin => 'تغيير الرمز السري';
+
+  @override
+  String get securityCurrentPin => 'الرمز السري الحالي';
+
+  @override
+  String get securityNewPin => 'الرمز السري الجديد';
+
+  @override
+  String get pinChanged => 'تم تغيير الرمز السري';
+
+  @override
+  String get aboutOffline => 'يعمل بالكامل دون اتصال';
+
+  @override
+  String get aboutFonts => 'الخطوط: Inter و Noto Sans Arabic (رخصة OFL)';
+
+  @override
+  String get aboutLicence => 'رخصة الاستخدام';
 
   @override
   String get version => 'الإصدار';

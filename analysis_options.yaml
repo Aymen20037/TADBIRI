@@ -19,6 +19,9 @@ analyzer:
     - android/**
     - ios/**
     - windows/**
+    # Code genere par `drift_dev schema generate` (verificateur de migration) :
+    # il utilise volontairement des types bruts.
+    - test/generated_migrations/**
 
 linter:
   rules:
@@ -34,3 +37,7 @@ linter:
     use_super_parameters: true
     avoid_unnecessary_containers: true
     sized_box_for_whitespace: true
+    # Desactive : les parametres nommes ne peuvent pas commencer par "_" en
+    # Dart, donc un champ prive ne peut pas utiliser de "initializing formal"
+    # avec un parametre nomme. La regle est inapplicable a ce style.
+    prefer_initializing_formals: false

@@ -9,7 +9,8 @@ class Units extends Table {
   TextColumn get nameFr => text()();
   TextColumn get nameAr => text().nullable()();
   TextColumn get symbol => text()();
-  BoolColumn get allowsDecimals => boolean().withDefault(const Constant(false))();
+  BoolColumn get allowsDecimals =>
+      boolean().withDefault(const Constant(false))();
   BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   IntColumn get position => integer().withDefault(const Constant(0))();
 
@@ -83,8 +84,8 @@ class NumberingSequences extends Table {
 
   @override
   List<Set<Column<Object>>> get uniqueKeys => [
-        {docType, year, prefix},
-      ];
+    {docType, year, prefix},
+  ];
 }
 
 /// Reglages de l'installation (une seule ligne, `id = 1`).
@@ -110,7 +111,8 @@ class ShopSettings extends Table {
 
   BoolColumn get taxEnabled => boolean().withDefault(const Constant(true))();
   TextColumn get defaultTaxRateId => text().nullable()();
-  BoolColumn get pricesIncludeTax => boolean().withDefault(const Constant(true))();
+  BoolColumn get pricesIncludeTax =>
+      boolean().withDefault(const Constant(true))();
 
   BoolColumn get blockSaleWhenNoStock =>
       boolean().withDefault(const Constant(false))();
@@ -121,7 +123,8 @@ class ShopSettings extends Table {
   IntColumn get defaultLowStockThresholdMilli =>
       integer().withDefault(const Constant(5000))();
 
-  IntColumn get numberDecimalDigits => integer().withDefault(const Constant(2))();
+  IntColumn get numberDecimalDigits =>
+      integer().withDefault(const Constant(2))();
   IntColumn get updatedAt => integer().withDefault(const Constant(0))();
 
   @override

@@ -50,7 +50,9 @@ void main() {
 
   test('les cles etrangeres sont verifiees', () async {
     await expectLater(
-      database.into(database.products).insert(
+      database
+          .into(database.products)
+          .insert(
             ProductsCompanion.insert(
               id: 'p_invalid',
               name: 'Produit invalide',
@@ -62,37 +64,46 @@ void main() {
     );
   });
 
-  test('un produit valide peut etre cree avec sa variante par defaut', () async {
-    await database.into(database.products).insert(
-          ProductsCompanion.insert(
-            id: 'p_1',
-            name: 'Huile 5L',
-            unitId: 'unit_l',
-            priceRetailCentimes: const Value(6500),
-          ),
-        );
-    await database.into(database.productVariants).insert(
-          ProductVariantsCompanion.insert(
-            id: 'v_1',
-            productId: 'p_1',
-            isDefault: const Value(true),
-          ),
-        );
+  test(
+    'un produit valide peut etre cree avec sa variante par defaut',
+    () async {
+      await database
+          .into(database.products)
+          .insert(
+            ProductsCompanion.insert(
+              id: 'p_1',
+              name: 'Huile 5L',
+              unitId: 'unit_l',
+              priceRetailCentimes: const Value(6500),
+            ),
+          );
+      await database
+          .into(database.productVariants)
+          .insert(
+            ProductVariantsCompanion.insert(
+              id: 'v_1',
+              productId: 'p_1',
+              isDefault: const Value(true),
+            ),
+          );
 
-    final product = await (database.select(database.products)
-          ..where((t) => t.id.equals('p_1')))
-        .getSingle();
-    expect(product.priceRetailCentimes, 6500);
+      final product = await (database.select(
+        database.products,
+      )..where((t) => t.id.equals('p_1'))).getSingle();
+      expect(product.priceRetailCentimes, 6500);
 
-    final variant = await (database.select(database.productVariants)
-          ..where((t) => t.productId.equals('p_1')))
-        .getSingle();
-    expect(variant.isDefault, isTrue);
-    expect(variant.stockMilli, 0);
-  });
+      final variant = await (database.select(
+        database.productVariants,
+      )..where((t) => t.productId.equals('p_1'))).getSingle();
+      expect(variant.isDefault, isTrue);
+      expect(variant.stockMilli, 0);
+    },
+  );
 
   test('le code-barres est unique quand il est renseigne', () async {
-    Future<void> insertProduct(String id) => database.into(database.products).insert(
+    Future<void> insertProduct(String id) => database
+        .into(database.products)
+        .insert(
           ProductsCompanion.insert(
             id: id,
             name: 'Produit $id',
@@ -105,29 +116,36 @@ void main() {
     await expectLater(insertProduct('p_b'), throwsA(anything));
   });
 
-  test('la suppression d\'un produit supprime ses variantes (cascade)', () async {
-    await database.into(database.products).insert(
-          ProductsCompanion.insert(
-            id: 'p_cascade',
-            name: 'Produit cascade',
-            unitId: 'unit_piece',
-          ),
-        );
-    await database.into(database.productVariants).insert(
-          ProductVariantsCompanion.insert(
-            id: 'v_cascade',
-            productId: 'p_cascade',
-            isDefault: const Value(true),
-          ),
-        );
+  test(
+    'la suppression d\'un produit supprime ses variantes (cascade)',
+    () async {
+      await database
+          .into(database.products)
+          .insert(
+            ProductsCompanion.insert(
+              id: 'p_cascade',
+              name: 'Produit cascade',
+              unitId: 'unit_piece',
+            ),
+          );
+      await database
+          .into(database.productVariants)
+          .insert(
+            ProductVariantsCompanion.insert(
+              id: 'v_cascade',
+              productId: 'p_cascade',
+              isDefault: const Value(true),
+            ),
+          );
 
-    await (database.delete(database.products)
-          ..where((t) => t.id.equals('p_cascade')))
-        .go();
+      await (database.delete(
+        database.products,
+      )..where((t) => t.id.equals('p_cascade'))).go();
 
-    final variants = await database.select(database.productVariants).get();
-    expect(variants, isEmpty);
-  });
+      final variants = await database.select(database.productVariants).get();
+      expect(variants, isEmpty);
+    },
+  );
 
   test('app_kv persiste et met a jour une valeur', () async {
     final dao = AppSettingsDao(database);

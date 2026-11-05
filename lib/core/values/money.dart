@@ -44,7 +44,8 @@ final class Money implements Comparable<Money> {
   int compareTo(Money other) => centimes.compareTo(other.centimes);
 
   @override
-  bool operator ==(Object other) => other is Money && other.centimes == centimes;
+  bool operator ==(Object other) =>
+      other is Money && other.centimes == centimes;
 
   @override
   int get hashCode => centimes.hashCode;
@@ -59,7 +60,10 @@ final class Money implements Comparable<Money> {
         .replaceAll(RegExp(r'[\s\u00A0\u202F]'), '')
         .replaceAll(RegExp(r'[^\d,.\-]'), '');
 
-    if (normalized.isEmpty || normalized == '-' || normalized == '.' || normalized == ',') {
+    if (normalized.isEmpty ||
+        normalized == '-' ||
+        normalized == '.' ||
+        normalized == ',') {
       throw const FormatException('Montant vide ou invalide');
     }
 

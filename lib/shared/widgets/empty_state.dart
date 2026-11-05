@@ -83,9 +83,9 @@ class PhaseChip extends StatelessWidget {
       child: Text(
         label,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: const Color(0xFF9A5B00),
-              fontWeight: FontWeight.w600,
-            ),
+          color: const Color(0xFF9A5B00),
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
