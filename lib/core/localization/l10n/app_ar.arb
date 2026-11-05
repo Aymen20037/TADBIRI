@@ -1,0 +1,64 @@
+{
+  "@@locale": "ar",
+  "appName": "تدبيري",
+  "appTagline": "التدبير التجاري",
+
+  "navDashboard": "الرئيسية",
+  "navSales": "المبيعات",
+  "navProducts": "المنتجات",
+  "navInventory": "المخزون",
+  "navMore": "المزيد",
+
+  "moreTitle": "المزيد",
+  "morePurchases": "المشتريات",
+  "moreCustomers": "العملاء",
+  "moreSuppliers": "الموردون",
+  "moreExpenses": "المصروفات",
+  "moreCash": "الصندوق",
+  "moreInvoices": "الفواتير",
+  "moreReports": "التقارير",
+  "moreSettings": "الإعدادات",
+  "moreBackup": "النسخ الاحتياطي",
+  "moreUsers": "المستخدمون",
+
+  "phaseChip": "المرحلة {phase}",
+  "@phaseChip": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "modulePlanned": "الوحدة مبرمجة في المرحلة {phase}",
+  "@modulePlanned": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+
+  "emptyDashboardTitle": "لا توجد مبيعات مسجلة",
+  "emptyDashboardBody": "ستعرض لوحة المعلومات رقم معاملاتك وأرباحك وديونك بعد أول عملية بيع مؤكدة. لا يتم إنشاء أي أرقام وهمية.",
+  "emptySalesTitle": "لا توجد مبيعات",
+  "emptySalesBody": "ستتوفر نقطة البيع في المرحلة 4. ستظهر المبيعات المسجلة هنا.",
+  "emptyProductsTitle": "لا توجد منتجات",
+  "emptyProductsBody": "ستتوفر قائمة المنتجات (المنتجات، المتغيرات، الأسعار المتعددة، الرموز الشريطية) في المرحلة 3.",
+  "emptyInventoryTitle": "لا توجد حركات مخزون",
+  "emptyInventoryBody": "ستتوفر عمليات الإدخال والإخراج والتعديل في المرحلة 3، مع سجل كامل للحركات.",
+  "emptyMoreBody": "سيتم تفعيل الوحدات التالية تدريجياً. لا يتم تقديم أي زر غير فعّال على أنه يعمل.",
+
+  "language": "اللغة",
+  "languageFrench": "Français",
+  "languageArabic": "العربية",
+  "settings": "الإعدادات",
+  "settingsLanguageSubtitle": "لغة الواجهة واتجاه العرض",
+  "version": "الإصدار",
+
+  "retry": "إعادة المحاولة",
+  "loading": "جارٍ التحميل…",
+  "errorTitle": "حدث خطأ",
+  "startupErrorBody": "تعذر تشغيل التطبيق بشكل صحيح.",
+  "databaseErrorBody": "تعذر فتح قاعدة البيانات المحلية.",
+  "lockedFeature": "غير متوفر"
+}

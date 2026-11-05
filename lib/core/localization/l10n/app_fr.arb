@@ -1,0 +1,64 @@
+{
+  "@@locale": "fr",
+  "appName": "TADBIRI",
+  "appTagline": "Gestion commerciale",
+
+  "navDashboard": "Accueil",
+  "navSales": "Ventes",
+  "navProducts": "Produits",
+  "navInventory": "Stock",
+  "navMore": "Plus",
+
+  "moreTitle": "Plus",
+  "morePurchases": "Achats",
+  "moreCustomers": "Clients",
+  "moreSuppliers": "Fournisseurs",
+  "moreExpenses": "Dépenses",
+  "moreCash": "Caisse",
+  "moreInvoices": "Factures",
+  "moreReports": "Rapports",
+  "moreSettings": "Paramètres",
+  "moreBackup": "Sauvegarde",
+  "moreUsers": "Utilisateurs",
+
+  "phaseChip": "Phase {phase}",
+  "@phaseChip": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "modulePlanned": "Module prévu en phase {phase}",
+  "@modulePlanned": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+
+  "emptyDashboardTitle": "Aucune vente enregistrée",
+  "emptyDashboardBody": "Le tableau de bord affichera votre chiffre d'affaires, vos bénéfices et vos créances dès la première vente validée. Aucun chiffre n'est inventé.",
+  "emptySalesTitle": "Aucune vente",
+  "emptySalesBody": "Le point de vente sera disponible à la phase 4. Les ventes enregistrées apparaîtront ici.",
+  "emptyProductsTitle": "Aucun produit",
+  "emptyProductsBody": "Le catalogue (produits, variantes, prix multiples, codes-barres) sera disponible à la phase 3.",
+  "emptyInventoryTitle": "Aucun mouvement de stock",
+  "emptyInventoryBody": "Les entrées, sorties et ajustements de stock seront disponibles à la phase 3, avec un historique complet.",
+  "emptyMoreBody": "Les modules ci-dessous seront activés au fur et à mesure. Aucun bouton inactif n'est présenté comme fonctionnel.",
+
+  "language": "Langue",
+  "languageFrench": "Français",
+  "languageArabic": "العربية",
+  "settings": "Paramètres",
+  "settingsLanguageSubtitle": "Langue de l'interface et sens d'affichage",
+  "version": "Version",
+
+  "retry": "Réessayer",
+  "loading": "Chargement…",
+  "errorTitle": "Une erreur est survenue",
+  "startupErrorBody": "L'application n'a pas pu démarrer correctement.",
+  "databaseErrorBody": "La base de données locale n'a pas pu être ouverte.",
+  "lockedFeature": "Non disponible"
+}

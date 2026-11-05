@@ -1,0 +1,55 @@
+# --- TADBIRI spécifique ---
+# Toolchain locale (Flutter, JDK, Android SDK, caches) - jamais versionnée
+.toolchain/
+# Journaux et fichiers temporaires locaux
+*.log
+/local_props.env
+
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+*.iml
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Code généré (régénérable : dart run build_runner build)
+# On garde drift_schemas/ (source des tests de migration), on ignore les .g.dart
+*.g.dart
+*.freezed.dart
+*.drift.dart
+
+# --- Android ---
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties
+*.jks
+*.keystore
+android/**/GeneratedPluginRegistrant.java
+
+# --- iOS / macOS ---
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/ephemeral/
+ios/Runner/GeneratedPluginRegistrant.*
+**/xcuserdata/
+**/DerivedData/
+
+# --- Divers ---
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

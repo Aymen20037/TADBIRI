@@ -1,0 +1,208 @@
+# TADBIRI — Décisions techniques (ADR)
+
+Chaque décision est datée, motivée, et accompagnée de ses conséquences. Une décision se remplace par une
+nouvelle ADR, jamais par un changement silencieux du code.
+
+---
+
+## ADR-01 — Une seule base de code Flutter (Android + iOS)
+
+**Décision** : un projet Flutter unique (`tadbiri`), plateformes générées `android` et `ios` (+ `windows`
+uniquement comme cible de test de bureau, désactivable).
+**Pourquoi** : le cahier des charges exige Android et iOS ; Flutter garantit un code métier commun.
+**Conséquence** : pas de fonctionnalité dépendant d'une API Android-only ; tout plugin doit déclarer les
+deux plateformes. La compilation iOS exigera un Mac ou une CI macOS (contrainte Apple).
+
+---
+
+## ADR-02 — Riverpod **sans génération de code**
+
+**Décision** : `flutter_riverpod` 3.x, providers écrits à la main (`Provider`, `NotifierProvider`,
+`AsyncNotifierProvider`). Pas de `riverpod_generator`.
+**Pourquoi** : `build_runner` est déjà imposé par Drift. Ajouter une seconde chaîne de génération
+complique la boucle de développement pour un gain (autoDispose/familles typées) qui s'obtient aussi à la
+main. Moins de magie = plus facile à comprendre et à déboguer.
+**Conséquence** : quelques lignes de plus par provider. Si le projet dépasse ~200 providers, la question
+pourra être réévaluée (nouvelle ADR).
+
+---
+
+## ADR-03 — Drift + `drift_flutter`, sans `sqlite3_flutter_libs`
+
+**Décision** : `drift` 2.x, ouverture via `drift_flutter` (`driftDatabase(name: 'tadbiri')`), tests via
+`NativeDatabase.memory()`.
+**Pourquoi** : requêtes typées, migrations versionnées, streams réactifs, excellent support des
+transactions. `drift_flutter` gère le chemin de la base (documents) et l'isolate.
+**Important (vérifié le 05/11/2026)** : `sqlite3_flutter_libs` est en fin de vie
+(`0.6.0+eol`, « Not used anymore, update to version 3.x of package:sqlite3 »). On **n'ajoute pas**
+cette dépendance : `sqlite3` 3.x embarque les bibliothèques natives via les native assets.
+**Conséquence** : à valider au premier `flutter test` (SQLite natif sous Windows). En cas d'échec,
+plan B documenté : provider de test qui charge `sqlite3.dll` explicitement.
+
+---
+
+## ADR-04 — Clés primaires TEXT UUID v7
+
+**Décision** : `id TEXT` contenant un UUID v7 pour toutes les entités métier.
+**Pourquoi** : générables **hors ligne** sans coordination, ordonnées dans le temps (bon pour les index
+B-tree), et prêtes pour une future synchronisation multi-appareils. Les entiers auto-incrémentés
+provoquent des collisions dès qu'on ajoute un second appareil.
+**Conséquence** : index un peu plus volumineux qu'un INTEGER ; toute jointure reste néanmoins sur un
+index unique. Les migrations ne doivent jamais dépendre des valeurs d'`id`.
+
+---
+
+## ADR-05 — Montants en centimes (`INTEGER`), quantités en milli-unités (`INTEGER`)
+
+**Décision** : aucun `REAL`/`double` pour l'argent ni les quantités stockées. `Money` (centimes),
+`Quantity` (milli-unités) sont des value objects avec parsing/formatage/arrondi centralisés.
+**Pourquoi** : `0.1 + 0.2 != 0.3` en binaire ; sur des milliers de lignes, les écarts deviennent des
+litiges de caisse. Les entiers sont exacts et indexables.
+**Conséquence** : conversions explicites aux frontières (saisie clavier, import Excel, PDF). Arrondi
+défini une seule fois : demi vers le haut (`divideRound`).
+
+---
+
+## ADR-06 — Valorisation du stock au CUMP
+
+**Décision** : coût moyen pondéré par produit, recalculé à chaque réception (voir `02-modele-de-donnees.md` §15).
+**Pourquoi** : standard, simple à expliquer au commerçant, robuste aux variations de prix fournisseurs,
+bien plus simple que FIFO (pas de suivi de lots) et plus stable que « dernier prix ».
+**Conséquence** : le CUMP est un champ `products.cost_avg_centimes` mis à jour dans la transaction de
+réception. Le coût est **figé** dans chaque ligne de vente (`cost_unit_centimes`) pour que l'historique ne
+change jamais rétroactivement.
+
+---
+
+## ADR-07 — Périmètre V1 : un magasin, une caisse ouverte à la fois
+
+**Décision** : mono-boutique, mono-session de caisse (index unique partiel `WHERE status='open'`).
+**Pourquoi** : cible réelle = commerce de détail avec un comptoir. Le multi-caisse/multi-dépôt multiplie
+les cas de bord (transferts, comptages partiels) sans nécessité immédiate.
+**Conséquence** : le schéma garde `cash_sessions.user_id` et `stock_movements.variant_id`, donc une
+évolution vers plusieurs caisses/dépôts reste possible par migration (ajout de `location_id`).
+
+---
+
+## ADR-08 — Immuabilité des transactions validées, correction par compensation
+
+**Décision** : aucune suppression physique, aucune modification silencieuse. Annulation = changement de
+statut + mouvements compensatoires + entrée d'audit.
+**Pourquoi** : exigence explicite du cahier des charges ; sans cela, un stock ou un solde ne sont plus
+explicables six mois plus tard.
+**Conséquence** : les écrans affichent l'historique complet (y compris annulations) ; les rapports
+excluent les ventes `cancelled` et intègrent les mouvements compensatoires.
+
+---
+
+## ADR-09 — Stock suivi au niveau de la variante, avec variante par défaut
+
+**Décision** : `product_variants` porte `stock_milli` ; chaque produit reçoit automatiquement une
+variante `is_default = 1`. Le POS et le catalogue agrègent au niveau produit.
+**Pourquoi** : les magasins de vêtements/chaussures ont besoin d'un stock par taille/couleur, alors
+qu'une épicerie n'a qu'un seul « modèle ». Un seul chemin de code évite les branches `if (hasVariants)`
+partout, sources de bugs.
+**Conséquence** : toute écriture de stock passe par `variant_id`. L'UI affiche le stock produit
+(Σ variantes) et permet d'ouvrir le détail par variante.
+
+---
+
+## ADR-10 — Licence hors ligne, signée, honnête sur ses limites
+
+**Décision** : licence = jeton **signé Ed25519** (payload : clé, édition, version, date d'émission,
+identifiant d'installation), vérifié par une **clé publique embarquée** dans l'app. L'activation peut se
+faire une fois en ligne (ou par code fourni avec l'achat) ; ensuite tout fonctionne hors ligne.
+Le jeton lie l'installation à une empreinte d'appareil (identifiant d'installation généré au premier
+lancement et conservé dans `flutter_secure_storage`, pas l'IMEI/IDFA).
+**Pourquoi** : une clé privée serveur ne peut pas être extraite d'un APK ; la signature empêche la
+fabrication de licences arbitraires. Une vérification 100 % locale reste contournable par un attaquant
+motivé (root, patch binaire) — c'est vrai de **toutes** les apps hors ligne.
+**Conséquence** : le système vise à empêcher le partage trivial de clés, pas à être inviolable. Le module
+`licensing` est isolé derrière une interface (`LicenseValidator`) pour changer de stratégie sans toucher
+au reste. Aucune fonctionnalité locale ne dépend d'un appel réseau **après** activation.
+**Ce qu'on ne fera pas** : stocker une clé privée dans l'app, ou promettre une protection absolue.
+
+---
+
+## ADR-11 — Sauvegarde : archive ZIP vérifiable, restauration validée
+
+**Décision** : sauvegarde = ZIP contenant `tadbiri.sqlite` (copie cohérente obtenue par
+`VACUUM INTO` / API de backup SQLite), `manifest.json` (version de schéma, date, appareil, compteurs)
+et `checksums.sha256`. Restauration : vérification du checksum, contrôle de version de schéma, migration
+si nécessaire, sauvegarde préalable automatique de la base courante.
+**Pourquoi** : une simple copie de fichier pendant une écriture WAL peut produire une base corrompue.
+**Conséquence** : la restauration est une opération sensible protégée par PIN admin ; elle est testée
+automatiquement (créer → sauvegarder → modifier → restaurer → comparer).
+
+---
+
+## ADR-12 — Import CSV, export XLSX (`excel`)
+
+**Décision** : import de produits/clients en **CSV** (robuste, tolérant, modèle téléchargeable) ;
+export en **XLSX** via `excel` 4.0.6.
+**Pourquoi** : `excel` n'a pas été publié depuis 2024 et contraint `archive` en 3.x ; il sait néanmoins
+lire/écrire de vrais fichiers Excel, ce qui est attendu par les commerçants. Le CSV côté import évite de
+dépendre d'un parseur XLSX fragile pour une opération critique.
+**Conséquence** : `archive` restera résolu en 3.x (contrainte transitive). Tout accès à `excel` est isolé
+dans `shared/services/export_service.dart` ; s'il devient inmaintenable, on le remplace sans impact.
+
+---
+
+## ADR-13 — Localisation par ARB générés, polices embarquées
+
+**Décision** : `gen-l10n` (ARB fr/ar), `flutter: generate: true`, polices **embarquées**
+(`Inter` pour le latin, `Noto Sans Arabic` pour l'arabe). Pas de `google_fonts`.
+**Pourquoi** : exigence offline absolue ; `google_fonts` télécharge les polices à l'exécution — exclu.
+**Conséquence** : assets ~1–2 Mo, licence OFL à joindre. Le thème choisit la famille selon la locale, avec
+`fontFamilyFallback` pour les chiffres/dates.
+
+---
+
+## ADR-14 — Aucun serveur en V1 ; schéma prêt pour la synchronisation
+
+**Décision** : zéro backend, zéro compte. Sync = hors périmètre V1, mais : UUID, `updated_at`,
+`deleted_at`, numérotation par appareil sont en place.
+**Pourquoi** : respecte l'exigence offline-first et évite un coût d'exploitation avant d'avoir des
+utilisateurs.
+
+---
+
+## ADR-15 — Erreurs typées, messages localisés
+
+**Décision** : hiérarchie `AppFailure` + `failureMessages` (clé ARB). Les DAO ne lèvent jamais une
+`AppFailure` : la conversion se fait dans les repositories.
+**Pourquoi** : l'UI ne doit pas afficher un message SQLite brut, et les tests doivent pouvoir vérifier un
+type d'échec précis.
+
+---
+
+## ADR-16 — PIN : PBKDF2-HMAC-SHA256 (paquet `cryptography`)
+
+**Décision** : hachage PBKDF2-HMAC-SHA256, sel aléatoire 16 octets par utilisateur, ≥ 100 000 itérations,
+comparaison à temps constant. Clé maîtresse de chiffrement (si activée plus tard) dans
+`flutter_secure_storage`.
+**Pourquoi** : pas de dépendance native supplémentaire, disponible sur toutes les plateformes, suffisant
+pour un code PIN local à 4–6 chiffres couplé à une limitation des tentatives (verrouillage progressif).
+Argon2 serait préférable cryptographiquement mais ajoute une dépendance native à valider sur deux OS.
+**Conséquence** : `pin_iterations` est stocké par utilisateur → augmentation future possible sans casser
+les anciens hachages (re-hachage à la connexion).
+
+---
+
+## ADR-17 — PDF générés à la demande ; arabe à valider tôt
+
+**Décision** : documents PDF générés depuis la base via `pdf` + impression via `printing`, polices
+embarquées (Noto Sans Arabic pour l'arabe).
+**Risque identifié** : le rendu de l'arabe (ligatures, RTL) dans la génération PDF Dart doit être
+**vérifié par un test visuel dès la Phase 5**, pas supposé. Si le rendu est incorrect, options : autre
+moteur de rendu, ou génération côté natif. Ce point est consigné comme risque, pas comme acquis.
+
+---
+
+## ADR-18 — Pas de `freezed` / `json_serializable` pour l'instant
+
+**Décision** : entités écrites à la main (constructeurs `const`, `copyWith` ciblés), pas de générateur
+`freezed`.
+**Pourquoi** : `build_runner` est déjà sollicité par Drift ; les entités du domain sont peu nombreuses au
+début. On évite la triple génération (drift + freezed + json).
+**Conséquence** : réévaluer si le nombre d'entités explose ; c'est une décision réversible.
