@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/inventory/presentation/inventory_screen.dart';
+import '../../features/inventory/presentation/inventory_session_screen.dart';
 import '../../features/licensing/presentation/activation_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/products/presentation/products_screen.dart';
@@ -99,7 +100,11 @@ final Provider<GoRouter> appRouterProvider = Provider<GoRouter>((ref) {
         ],
       ),
 
-      // --- Reglages (plein ecran, hors coquille) ---
+      // --- Ecrans plein ecran hors coquille ---
+      GoRoute(
+        path: Routes.inventorySession,
+        builder: (context, state) => const InventorySessionScreen(),
+      ),
       GoRoute(
         path: Routes.settings,
         builder: (context, state) => const SettingsHubScreen(),

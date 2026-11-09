@@ -15,8 +15,8 @@ arabe (LTR/RTL), Android et iOS.
 | 0 — Environnement & architecture | analyse machine, toolchain locale, architecture, modèle de données, ADR | ✅ terminé |
 | 1 — Socle applicatif | projet Flutter, thème, localisation fr/ar, navigation, base Drift v1, value objects, tests | ✅ terminé |
 | 2 — Onboarding | identité visuelle, licence, configuration commerce, PIN, tableau de bord réel, réglages | ✅ terminé |
-| 3 — Catalogue & stock | produits, variantes, catégories, unités, mouvements, alertes, inventaire | ⏳ prochaine étape |
-| 4 — Opérations | POS, ventes, paiements, achats, clients, fournisseurs, créances | ⏳ |
+| 3 — Catalogue & stock | produits, variantes, catégories, unités, mouvements, alertes, inventaire | ✅ terminé |
+| 4 — Opérations | POS, ventes, paiements, achats, clients, fournisseurs, créances | ⏳ prochaine étape |
 | 5 — Finance | caisse, dépenses, factures/devis/reçus PDF, rapports | ⏳ |
 | 6 — Sécurité & commercialisation | utilisateurs/permissions, audit, sauvegarde, builds | ⏳ |
 
@@ -30,20 +30,27 @@ arabe (LTR/RTL), Android et iOS.
   date d'expiration. La clé privée n'est jamais dans l'application (`tools/license_tool.dart`).
 - **Sécurité locale** : PIN **PBKDF2-HMAC-SHA256** (100 000 itérations, sel par compte), verrouillage
   progressif après 5 échecs (30 s → 15 min), écran de verrouillage au démarrage, changement de PIN.
+- **Catalogue** : produits avec 4 niveaux de prix, photo, code-barres (avec scan caméra), carton,
+  variantes taille/couleur, catégories, unités personnalisées, recherche et filtres rupture/stock faible.
+- **Stock** : grand livre de mouvements (entrée, sortie, ajustement, perte) écrit **dans la même
+  transaction** que le cache de stock ; inventaire avec clôture générant un mouvement par écart ;
+  import CSV avec détection des colonnes par en-tête et aperçu avant import.
 - **Tableau de bord réel** : nombre de produits, valeur du stock au **CUMP**, ruptures, stock faible —
   calculés par SQL sur vos données. Les indicateurs de ventes restent explicitement en phase 4.
 - **Langue** : français ⇄ arabe persisté, **RTL complet** (mise en page, icônes directionnelles) et
   polices embarquées (Inter / Noto Sans Arabic). Un nom de produit arabe s'affiche correctement même
   dans une interface française.
-- **Base de données v2** : 13 tables, contraintes FK actives, index uniques partiels sur codes-barres,
-  **migration v1 → v2 testée** avec conservation des données.
+- **Base de données v3** : 16 tables, contraintes FK actives, index uniques partiels sur codes-barres,
+  **migrations v1 → v2 → v3 testées** avec conservation des données.
 - **Réglages** : commerce (nom, adresse, ICE/RC/IF/patente), langue, sécurité, licence, à propos.
 - **Montants et quantités exacts** : `Money` (centimes) et `Quantity` (milli-unités), saisie tolérante
   (virgule, chiffres arabo-indiens), arrondis centralisés.
-- **91 tests** : valeurs, base de données, migration, licence (signature falsifiée, contenu modifié,
-  expirée, autre appareil), PIN (verrouillage), parcours d'onboarding piloté, localisation (parité
-  FR/AR, RTL) et 6 captures de référence.
-- **Build Android** : APK debug produit avec succès par la toolchain locale.
+- **127 tests** : valeurs, base de données, migrations v1→v3, licence (signature falsifiée, contenu
+  modifié, expirée, autre appareil), PIN (verrouillage), parcours d'onboarding piloté, catalogue et
+  stock (mouvements transactionnels, cohérence grand livre/cache, inventaire, import CSV), localisation
+  (parité FR/AR, RTL) et 8 captures de référence.
+- **Build Android** : APK debug produit avec succès par la toolchain locale, plugins natifs compris
+  (caméra, galerie, sélecteur de fichiers).
 
 Les modules non développés affichent un état vide **explicite** avec leur phase. Aucun faux chiffre,
 aucun bouton inactif présenté comme fonctionnel.
@@ -55,6 +62,7 @@ Rendues par les tests (polices réelles, sans émulateur) :
 | Français | Arabe (RTL) |
 |---|---|
 | ![Accueil FR](test/goldens/dashboard_fr.png) | ![Accueil AR](test/goldens/dashboard_ar.png) |
+| ![Catalogue FR](test/goldens/products_fr.png) | ![Catalogue AR](test/goldens/products_ar.png) |
 | ![Plus FR](test/goldens/more_fr.png) | ![Plus AR](test/goldens/more_ar.png) |
 
 | Premier démarrage | Écran de verrouillage |
@@ -136,7 +144,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\setup_toolchain.ps1
 ### Dépendances applicatives (vérifiées sur pub.dev le 05/11/2026)
 
 `flutter_riverpod` 3.4.3 · `go_router` 18.1.3 · `drift` 2.35.3 · `drift_flutter` 0.3.1 ·
-`sqlite3` 3.9.0 · `intl` 0.20.3 · `uuid` 4.6.0 · `logging` 1.3.0 · `cryptography` 2.9.0
+`sqlite3` 3.9.0 · `intl` 0.20.3 · `uuid` 4.6.0 · `logging` 1.3.0 · `cryptography` 2.9.0 ·
+`image_picker` 1.2.4 · `mobile_scanner` 7.5.0 · `file_picker` 13.3.2 · `csv` 8.0.0
+
+> Les API de `csv` 8 et `file_picker` 13 ont changé (`Csv().decode`, `FilePicker.pickFiles` statique,
+> `PlatformFile.readAsBytes`) : le code est aligné sur ces versions, pas sur les anciennes.
+
 
 > `sqlite3_flutter_libs` n'est **pas** ajouté : le paquet est en fin de vie (`0.6.0+eol`) et
 > `sqlite3` 3.x embarque désormais les bibliothèques natives (ADR-03). Le build Android télécharge

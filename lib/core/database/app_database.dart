@@ -5,9 +5,16 @@ import 'daos/app_settings_dao.dart';
 import 'daos/audit_dao.dart';
 import 'daos/licenses_dao.dart';
 import 'daos/users_dao.dart';
+// Les DAO du catalogue et du stock vivent dans leur feature (couche data) et
+// sont declares ici uniquement pour la generation Drift. Le sens de dependance
+// reste data -> database ; ces imports sont le point de jonction technique.
+import '../../features/inventory/data/inventory_dao.dart';
+import '../../features/inventory/data/stock_dao.dart';
+import '../../features/products/data/products_dao.dart';
 import 'tables/catalog_tables.dart';
 import 'tables/reference_tables.dart';
 import 'tables/security_tables.dart';
+import 'tables/stock_tables.dart';
 
 part 'app_database.g.dart';
 
@@ -33,8 +40,19 @@ part 'app_database.g.dart';
     Users,
     Licenses,
     AuditLogs,
+    StockMovements,
+    InventorySessions,
+    InventoryEntries,
   ],
-  daos: [AppSettingsDao, UsersDao, LicensesDao, AuditDao],
+  daos: [
+    AppSettingsDao,
+    UsersDao,
+    LicensesDao,
+    AuditDao,
+    ProductsDao,
+    StockDao,
+    InventoryDao,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -43,7 +61,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.defaults() : super(driftDatabase(name: 'tadbiri'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -51,6 +69,7 @@ class AppDatabase extends _$AppDatabase {
       await m.createAll();
       await _createCoreIndexes();
       await _createSecurityIndexes();
+      await _createStockIndexes();
       await _seedReferenceData();
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -58,6 +77,9 @@ class AppDatabase extends _$AppDatabase {
       // (voir test/database/migration_test.dart).
       if (from < 2 && to >= 2) {
         await _migrateV1ToV2(m);
+      }
+      if (from < 3 && to >= 3) {
+        await _migrateV2ToV3(m);
       }
       if (from > to) {
         throw StateError(
@@ -89,6 +111,36 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_audit_occurred ON audit_logs(occurred_at)',
+    );
+  }
+
+  /// v2 -> v3 : mouvements de stock et inventaire (phase 3).
+  Future<void> _migrateV2ToV3(Migrator m) async {
+    await m.createTable(stockMovements);
+    await m.createTable(inventorySessions);
+    await m.createTable(inventoryEntries);
+    await _createStockIndexes();
+  }
+
+  Future<void> _createStockIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_stock_mv_variant '
+      'ON stock_movements(variant_id, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_stock_mv_product '
+      'ON stock_movements(product_id, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_stock_mv_ref '
+      'ON stock_movements(reference_type, reference_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_inventory_entries_session '
+      'ON inventory_entries(session_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_products_name ON products(name)',
     );
   }
 

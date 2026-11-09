@@ -13,6 +13,7 @@ abstract final class Routes {
   static const String sales = '/sales';
   static const String products = '/products';
   static const String inventory = '/inventory';
+  static const String inventorySession = '/inventory/session';
   static const String more = '/more';
 
   // Parametres.

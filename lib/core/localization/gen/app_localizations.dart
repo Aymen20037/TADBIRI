@@ -830,6 +830,678 @@ abstract class AppLocalizations {
   /// **'La base de données locale n\'a pas pu être ouverte.'**
   String get databaseErrorBody;
 
+  /// No description provided for @productNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau produit'**
+  String get productNew;
+
+  /// No description provided for @productEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le produit'**
+  String get productEdit;
+
+  /// No description provided for @productName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du produit'**
+  String get productName;
+
+  /// No description provided for @productNameAr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom en arabe (facultatif)'**
+  String get productNameAr;
+
+  /// No description provided for @productCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get productCategory;
+
+  /// No description provided for @productUnit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Unité de vente'**
+  String get productUnit;
+
+  /// No description provided for @productBarcode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code-barres'**
+  String get productBarcode;
+
+  /// No description provided for @productScan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner'**
+  String get productScan;
+
+  /// No description provided for @productCarton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carton'**
+  String get productCarton;
+
+  /// No description provided for @productUnitsPerCarton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Unités par carton'**
+  String get productUnitsPerCarton;
+
+  /// No description provided for @productCartonBarcode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code-barres du carton'**
+  String get productCartonBarcode;
+
+  /// No description provided for @productPrices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarifs'**
+  String get productPrices;
+
+  /// No description provided for @productPriceRetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de détail'**
+  String get productPriceRetail;
+
+  /// No description provided for @productPriceSemi.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix demi-gros'**
+  String get productPriceSemi;
+
+  /// No description provided for @productPriceWholesale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix de gros'**
+  String get productPriceWholesale;
+
+  /// No description provided for @productPriceCarton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix du carton'**
+  String get productPriceCarton;
+
+  /// No description provided for @productCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût moyen (CUMP)'**
+  String get productCost;
+
+  /// No description provided for @productMinStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seuil d\'alerte'**
+  String get productMinStock;
+
+  /// No description provided for @productTrackStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre le stock'**
+  String get productTrackStock;
+
+  /// No description provided for @productImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo'**
+  String get productImage;
+
+  /// No description provided for @productAddImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une photo'**
+  String get productAddImage;
+
+  /// No description provided for @productRemoveImage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer la photo'**
+  String get productRemoveImage;
+
+  /// No description provided for @productOpeningStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock initial'**
+  String get productOpeningStock;
+
+  /// No description provided for @productOpeningCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût d\'achat initial'**
+  String get productOpeningCost;
+
+  /// No description provided for @productSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le produit'**
+  String get productSave;
+
+  /// No description provided for @productCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit enregistré'**
+  String get productCreated;
+
+  /// No description provided for @productUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit mis à jour'**
+  String get productUpdated;
+
+  /// No description provided for @productArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produit archivé'**
+  String get productArchived;
+
+  /// No description provided for @productArchive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get productArchive;
+
+  /// No description provided for @productArchiveConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver ce produit ? Il disparaîtra des listes, mais son historique de stock et ses ventes seront conservés.'**
+  String get productArchiveConfirm;
+
+  /// No description provided for @productSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom, code-barres ou référence'**
+  String get productSearchHint;
+
+  /// No description provided for @productFilterAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous'**
+  String get productFilterAll;
+
+  /// No description provided for @productFilterLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock faible'**
+  String get productFilterLow;
+
+  /// No description provided for @productFilterOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rupture'**
+  String get productFilterOut;
+
+  /// No description provided for @productStandardVariant.
+  ///
+  /// In fr, this message translates to:
+  /// **'Standard'**
+  String get productStandardVariant;
+
+  /// No description provided for @productVariants.
+  ///
+  /// In fr, this message translates to:
+  /// **'Variantes'**
+  String get productVariants;
+
+  /// No description provided for @productVariantAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une variante'**
+  String get productVariantAdd;
+
+  /// No description provided for @productVariantSize.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get productVariantSize;
+
+  /// No description provided for @productVariantColor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Couleur'**
+  String get productVariantColor;
+
+  /// No description provided for @productVariantLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Libellé'**
+  String get productVariantLabel;
+
+  /// No description provided for @productVariantBarcode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code-barres'**
+  String get productVariantBarcode;
+
+  /// No description provided for @productVariantStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock'**
+  String get productVariantStock;
+
+  /// No description provided for @productDetailStock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock'**
+  String get productDetailStock;
+
+  /// No description provided for @productDetailHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des mouvements'**
+  String get productDetailHistory;
+
+  /// No description provided for @productDetailPrices.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarifs'**
+  String get productDetailPrices;
+
+  /// No description provided for @productDetailInfo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Informations'**
+  String get productDetailInfo;
+
+  /// No description provided for @productDetailAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster le stock'**
+  String get productDetailAdjust;
+
+  /// No description provided for @productNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mouvement enregistré'**
+  String get productNoHistory;
+
+  /// No description provided for @productNoResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit ne correspond à la recherche'**
+  String get productNoResults;
+
+  /// No description provided for @productStockOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock'**
+  String get productStockOf;
+
+  /// No description provided for @productAddFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un produit'**
+  String get productAddFirst;
+
+  /// No description provided for @stockAlerts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Alertes de stock'**
+  String get stockAlerts;
+
+  /// No description provided for @stockNoAlerts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune alerte : tous les produits sont au-dessus de leur seuil.'**
+  String get stockNoAlerts;
+
+  /// No description provided for @stockRecent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Derniers mouvements'**
+  String get stockRecent;
+
+  /// No description provided for @stockEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée de stock'**
+  String get stockEntry;
+
+  /// No description provided for @stockExit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortie de stock'**
+  String get stockExit;
+
+  /// No description provided for @stockAdjust.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajuster'**
+  String get stockAdjust;
+
+  /// No description provided for @stockQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get stockQuantity;
+
+  /// No description provided for @stockReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif'**
+  String get stockReason;
+
+  /// No description provided for @stockNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (facultatif)'**
+  String get stockNote;
+
+  /// No description provided for @stockSaveMovement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get stockSaveMovement;
+
+  /// No description provided for @stockMovementSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvement enregistré'**
+  String get stockMovementSaved;
+
+  /// No description provided for @stockInsufficient.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock insuffisant'**
+  String get stockInsufficient;
+
+  /// No description provided for @stockNoMovements.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mouvement de stock'**
+  String get stockNoMovements;
+
+  /// No description provided for @stockInventory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inventaire'**
+  String get stockInventory;
+
+  /// No description provided for @stockImport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer des produits'**
+  String get stockImport;
+
+  /// No description provided for @stockAdjustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvement de stock'**
+  String get stockAdjustTitle;
+
+  /// No description provided for @stockCurrent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock actuel'**
+  String get stockCurrent;
+
+  /// No description provided for @stockNewValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau stock'**
+  String get stockNewValue;
+
+  /// No description provided for @stockTypeOpening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Stock initial'**
+  String get stockTypeOpening;
+
+  /// No description provided for @stockTypePurchaseIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée (achat)'**
+  String get stockTypePurchaseIn;
+
+  /// No description provided for @stockTypeSaleOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortie (vente)'**
+  String get stockTypeSaleOut;
+
+  /// No description provided for @stockTypeAdjustmentIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement (+)'**
+  String get stockTypeAdjustmentIn;
+
+  /// No description provided for @stockTypeAdjustmentOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajustement (−)'**
+  String get stockTypeAdjustmentOut;
+
+  /// No description provided for @stockTypeDamageOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Perte / casse'**
+  String get stockTypeDamageOut;
+
+  /// No description provided for @stockTypeInventoryGain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gain d\'inventaire'**
+  String get stockTypeInventoryGain;
+
+  /// No description provided for @stockTypeInventoryLoss.
+  ///
+  /// In fr, this message translates to:
+  /// **'Perte d\'inventaire'**
+  String get stockTypeInventoryLoss;
+
+  /// No description provided for @inventoryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inventaire'**
+  String get inventoryTitle;
+
+  /// No description provided for @inventoryStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer un inventaire'**
+  String get inventoryStart;
+
+  /// No description provided for @inventoryInProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inventaire en cours'**
+  String get inventoryInProgress;
+
+  /// No description provided for @inventoryCounted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compté'**
+  String get inventoryCounted;
+
+  /// No description provided for @inventoryTheoretical.
+  ///
+  /// In fr, this message translates to:
+  /// **'Théorique'**
+  String get inventoryTheoretical;
+
+  /// No description provided for @inventoryDifference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart'**
+  String get inventoryDifference;
+
+  /// No description provided for @inventoryClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clôturer l\'inventaire'**
+  String get inventoryClose;
+
+  /// No description provided for @inventoryCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l\'inventaire'**
+  String get inventoryCancel;
+
+  /// No description provided for @inventoryClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inventaire clôturé'**
+  String get inventoryClosed;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit à inventorier'**
+  String get inventoryEmpty;
+
+  /// No description provided for @inventoryConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les écarts seront enregistrés comme mouvements de stock. Continuer ?'**
+  String get inventoryConfirm;
+
+  /// No description provided for @inventoryStartConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un inventaire fige le stock théorique actuel. Démarrer ?'**
+  String get inventoryStartConfirm;
+
+  /// No description provided for @inventoryProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{counted} / {total} comptés'**
+  String inventoryProgress(int counted, int total);
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégories'**
+  String get categoriesTitle;
+
+  /// No description provided for @categoryNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle catégorie'**
+  String get categoryNew;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la catégorie'**
+  String get categoryName;
+
+  /// No description provided for @categoryNameAr.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom en arabe (facultatif)'**
+  String get categoryNameAr;
+
+  /// No description provided for @categoryArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie archivée'**
+  String get categoryArchived;
+
+  /// No description provided for @categoryArchive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get categoryArchive;
+
+  /// No description provided for @categoryCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} produit(s)'**
+  String categoryCount(int count);
+
+  /// No description provided for @importTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer des produits'**
+  String get importTitle;
+
+  /// No description provided for @importPickFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un fichier CSV'**
+  String get importPickFile;
+
+  /// No description provided for @importColumns.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colonnes attendues : nom, unite, prix_detail, prix_gros, code_barres, stock, seuil. La première ligne peut contenir les en-têtes.'**
+  String get importColumns;
+
+  /// No description provided for @importPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu'**
+  String get importPreview;
+
+  /// No description provided for @importApply.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer'**
+  String get importApply;
+
+  /// No description provided for @importDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{imported} produit(s) importé(s), {skipped} ligne(s) ignorée(s)'**
+  String importDone(int imported, int skipped);
+
+  /// No description provided for @importEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune ligne exploitable dans ce fichier'**
+  String get importEmpty;
+
+  /// No description provided for @importInvalidQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'quantité invalide'**
+  String get importInvalidQuantity;
+
+  /// No description provided for @importInvalidPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'prix invalide'**
+  String get importInvalidPrice;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scanner un code-barres'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Placez le code-barres dans le cadre'**
+  String get scanHint;
+
+  /// No description provided for @scanPermission.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès à la caméra impossible. Saisissez le code manuellement.'**
+  String get scanPermission;
+
+  /// No description provided for @scanSearching.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche…'**
+  String get scanSearching;
+
+  /// No description provided for @scanNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit avec ce code-barres'**
+  String get scanNotFound;
+
+  /// No description provided for @search.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get search;
+
   /// No description provided for @lockedFeature.
   ///
   /// In fr, this message translates to:

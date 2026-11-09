@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>TADBIRI utilise la caméra pour lire les codes-barres des produits.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>TADBIRI utilise vos photos pour illustrer les produits du catalogue.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

@@ -400,5 +400,353 @@ class AppLocalizationsFr extends AppLocalizations {
       'La base de données locale n\'a pas pu être ouverte.';
 
   @override
+  String get productNew => 'Nouveau produit';
+
+  @override
+  String get productEdit => 'Modifier le produit';
+
+  @override
+  String get productName => 'Nom du produit';
+
+  @override
+  String get productNameAr => 'Nom en arabe (facultatif)';
+
+  @override
+  String get productCategory => 'Catégorie';
+
+  @override
+  String get productUnit => 'Unité de vente';
+
+  @override
+  String get productBarcode => 'Code-barres';
+
+  @override
+  String get productScan => 'Scanner';
+
+  @override
+  String get productCarton => 'Carton';
+
+  @override
+  String get productUnitsPerCarton => 'Unités par carton';
+
+  @override
+  String get productCartonBarcode => 'Code-barres du carton';
+
+  @override
+  String get productPrices => 'Tarifs';
+
+  @override
+  String get productPriceRetail => 'Prix de détail';
+
+  @override
+  String get productPriceSemi => 'Prix demi-gros';
+
+  @override
+  String get productPriceWholesale => 'Prix de gros';
+
+  @override
+  String get productPriceCarton => 'Prix du carton';
+
+  @override
+  String get productCost => 'Coût moyen (CUMP)';
+
+  @override
+  String get productMinStock => 'Seuil d\'alerte';
+
+  @override
+  String get productTrackStock => 'Suivre le stock';
+
+  @override
+  String get productImage => 'Photo';
+
+  @override
+  String get productAddImage => 'Ajouter une photo';
+
+  @override
+  String get productRemoveImage => 'Retirer la photo';
+
+  @override
+  String get productOpeningStock => 'Stock initial';
+
+  @override
+  String get productOpeningCost => 'Coût d\'achat initial';
+
+  @override
+  String get productSave => 'Enregistrer le produit';
+
+  @override
+  String get productCreated => 'Produit enregistré';
+
+  @override
+  String get productUpdated => 'Produit mis à jour';
+
+  @override
+  String get productArchived => 'Produit archivé';
+
+  @override
+  String get productArchive => 'Archiver';
+
+  @override
+  String get productArchiveConfirm =>
+      'Archiver ce produit ? Il disparaîtra des listes, mais son historique de stock et ses ventes seront conservés.';
+
+  @override
+  String get productSearchHint => 'Nom, code-barres ou référence';
+
+  @override
+  String get productFilterAll => 'Tous';
+
+  @override
+  String get productFilterLow => 'Stock faible';
+
+  @override
+  String get productFilterOut => 'Rupture';
+
+  @override
+  String get productStandardVariant => 'Standard';
+
+  @override
+  String get productVariants => 'Variantes';
+
+  @override
+  String get productVariantAdd => 'Ajouter une variante';
+
+  @override
+  String get productVariantSize => 'Taille';
+
+  @override
+  String get productVariantColor => 'Couleur';
+
+  @override
+  String get productVariantLabel => 'Libellé';
+
+  @override
+  String get productVariantBarcode => 'Code-barres';
+
+  @override
+  String get productVariantStock => 'Stock';
+
+  @override
+  String get productDetailStock => 'Stock';
+
+  @override
+  String get productDetailHistory => 'Historique des mouvements';
+
+  @override
+  String get productDetailPrices => 'Tarifs';
+
+  @override
+  String get productDetailInfo => 'Informations';
+
+  @override
+  String get productDetailAdjust => 'Ajuster le stock';
+
+  @override
+  String get productNoHistory => 'Aucun mouvement enregistré';
+
+  @override
+  String get productNoResults => 'Aucun produit ne correspond à la recherche';
+
+  @override
+  String get productStockOf => 'Stock';
+
+  @override
+  String get productAddFirst => 'Ajouter un produit';
+
+  @override
+  String get stockAlerts => 'Alertes de stock';
+
+  @override
+  String get stockNoAlerts =>
+      'Aucune alerte : tous les produits sont au-dessus de leur seuil.';
+
+  @override
+  String get stockRecent => 'Derniers mouvements';
+
+  @override
+  String get stockEntry => 'Entrée de stock';
+
+  @override
+  String get stockExit => 'Sortie de stock';
+
+  @override
+  String get stockAdjust => 'Ajuster';
+
+  @override
+  String get stockQuantity => 'Quantité';
+
+  @override
+  String get stockReason => 'Motif';
+
+  @override
+  String get stockNote => 'Note (facultatif)';
+
+  @override
+  String get stockSaveMovement => 'Enregistrer';
+
+  @override
+  String get stockMovementSaved => 'Mouvement enregistré';
+
+  @override
+  String get stockInsufficient => 'Stock insuffisant';
+
+  @override
+  String get stockNoMovements => 'Aucun mouvement de stock';
+
+  @override
+  String get stockInventory => 'Inventaire';
+
+  @override
+  String get stockImport => 'Importer des produits';
+
+  @override
+  String get stockAdjustTitle => 'Mouvement de stock';
+
+  @override
+  String get stockCurrent => 'Stock actuel';
+
+  @override
+  String get stockNewValue => 'Nouveau stock';
+
+  @override
+  String get stockTypeOpening => 'Stock initial';
+
+  @override
+  String get stockTypePurchaseIn => 'Entrée (achat)';
+
+  @override
+  String get stockTypeSaleOut => 'Sortie (vente)';
+
+  @override
+  String get stockTypeAdjustmentIn => 'Ajustement (+)';
+
+  @override
+  String get stockTypeAdjustmentOut => 'Ajustement (−)';
+
+  @override
+  String get stockTypeDamageOut => 'Perte / casse';
+
+  @override
+  String get stockTypeInventoryGain => 'Gain d\'inventaire';
+
+  @override
+  String get stockTypeInventoryLoss => 'Perte d\'inventaire';
+
+  @override
+  String get inventoryTitle => 'Inventaire';
+
+  @override
+  String get inventoryStart => 'Démarrer un inventaire';
+
+  @override
+  String get inventoryInProgress => 'Inventaire en cours';
+
+  @override
+  String get inventoryCounted => 'Compté';
+
+  @override
+  String get inventoryTheoretical => 'Théorique';
+
+  @override
+  String get inventoryDifference => 'Écart';
+
+  @override
+  String get inventoryClose => 'Clôturer l\'inventaire';
+
+  @override
+  String get inventoryCancel => 'Annuler l\'inventaire';
+
+  @override
+  String get inventoryClosed => 'Inventaire clôturé';
+
+  @override
+  String get inventoryEmpty => 'Aucun produit à inventorier';
+
+  @override
+  String get inventoryConfirm =>
+      'Les écarts seront enregistrés comme mouvements de stock. Continuer ?';
+
+  @override
+  String get inventoryStartConfirm =>
+      'Un inventaire fige le stock théorique actuel. Démarrer ?';
+
+  @override
+  String inventoryProgress(int counted, int total) {
+    return '$counted / $total comptés';
+  }
+
+  @override
+  String get categoriesTitle => 'Catégories';
+
+  @override
+  String get categoryNew => 'Nouvelle catégorie';
+
+  @override
+  String get categoryName => 'Nom de la catégorie';
+
+  @override
+  String get categoryNameAr => 'Nom en arabe (facultatif)';
+
+  @override
+  String get categoryArchived => 'Catégorie archivée';
+
+  @override
+  String get categoryArchive => 'Archiver';
+
+  @override
+  String categoryCount(int count) {
+    return '$count produit(s)';
+  }
+
+  @override
+  String get importTitle => 'Importer des produits';
+
+  @override
+  String get importPickFile => 'Choisir un fichier CSV';
+
+  @override
+  String get importColumns =>
+      'Colonnes attendues : nom, unite, prix_detail, prix_gros, code_barres, stock, seuil. La première ligne peut contenir les en-têtes.';
+
+  @override
+  String get importPreview => 'Aperçu';
+
+  @override
+  String get importApply => 'Importer';
+
+  @override
+  String importDone(int imported, int skipped) {
+    return '$imported produit(s) importé(s), $skipped ligne(s) ignorée(s)';
+  }
+
+  @override
+  String get importEmpty => 'Aucune ligne exploitable dans ce fichier';
+
+  @override
+  String get importInvalidQuantity => 'quantité invalide';
+
+  @override
+  String get importInvalidPrice => 'prix invalide';
+
+  @override
+  String get scanTitle => 'Scanner un code-barres';
+
+  @override
+  String get scanHint => 'Placez le code-barres dans le cadre';
+
+  @override
+  String get scanPermission =>
+      'Accès à la caméra impossible. Saisissez le code manuellement.';
+
+  @override
+  String get scanSearching => 'Recherche…';
+
+  @override
+  String get scanNotFound => 'Aucun produit avec ce code-barres';
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
   String get lockedFeature => 'Non disponible';
 }

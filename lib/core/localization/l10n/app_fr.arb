@@ -161,5 +161,151 @@
   "errorTitle": "Une erreur est survenue",
   "startupErrorBody": "L'application n'a pas pu démarrer correctement.",
   "databaseErrorBody": "La base de données locale n'a pas pu être ouverte.",
+  "productNew": "Nouveau produit",
+  "productEdit": "Modifier le produit",
+  "productName": "Nom du produit",
+  "productNameAr": "Nom en arabe (facultatif)",
+  "productCategory": "Catégorie",
+  "productUnit": "Unité de vente",
+  "productBarcode": "Code-barres",
+  "productScan": "Scanner",
+  "productCarton": "Carton",
+  "productUnitsPerCarton": "Unités par carton",
+  "productCartonBarcode": "Code-barres du carton",
+  "productPrices": "Tarifs",
+  "productPriceRetail": "Prix de détail",
+  "productPriceSemi": "Prix demi-gros",
+  "productPriceWholesale": "Prix de gros",
+  "productPriceCarton": "Prix du carton",
+  "productCost": "Coût moyen (CUMP)",
+  "productMinStock": "Seuil d'alerte",
+  "productTrackStock": "Suivre le stock",
+  "productImage": "Photo",
+  "productAddImage": "Ajouter une photo",
+  "productRemoveImage": "Retirer la photo",
+  "productOpeningStock": "Stock initial",
+  "productOpeningCost": "Coût d'achat initial",
+  "productSave": "Enregistrer le produit",
+  "productCreated": "Produit enregistré",
+  "productUpdated": "Produit mis à jour",
+  "productArchived": "Produit archivé",
+  "productArchive": "Archiver",
+  "productArchiveConfirm": "Archiver ce produit ? Il disparaîtra des listes, mais son historique de stock et ses ventes seront conservés.",
+  "productSearchHint": "Nom, code-barres ou référence",
+  "productFilterAll": "Tous",
+  "productFilterLow": "Stock faible",
+  "productFilterOut": "Rupture",
+  "productStandardVariant": "Standard",
+  "productVariants": "Variantes",
+  "productVariantAdd": "Ajouter une variante",
+  "productVariantSize": "Taille",
+  "productVariantColor": "Couleur",
+  "productVariantLabel": "Libellé",
+  "productVariantBarcode": "Code-barres",
+  "productVariantStock": "Stock",
+  "productDetailStock": "Stock",
+  "productDetailHistory": "Historique des mouvements",
+  "productDetailPrices": "Tarifs",
+  "productDetailInfo": "Informations",
+  "productDetailAdjust": "Ajuster le stock",
+  "productNoHistory": "Aucun mouvement enregistré",
+  "productNoResults": "Aucun produit ne correspond à la recherche",
+  "productStockOf": "Stock",
+  "productAddFirst": "Ajouter un produit",
+
+  "stockAlerts": "Alertes de stock",
+  "stockNoAlerts": "Aucune alerte : tous les produits sont au-dessus de leur seuil.",
+  "stockRecent": "Derniers mouvements",
+  "stockEntry": "Entrée de stock",
+  "stockExit": "Sortie de stock",
+  "stockAdjust": "Ajuster",
+  "stockQuantity": "Quantité",
+  "stockReason": "Motif",
+  "stockNote": "Note (facultatif)",
+  "stockSaveMovement": "Enregistrer",
+  "stockMovementSaved": "Mouvement enregistré",
+  "stockInsufficient": "Stock insuffisant",
+  "stockNoMovements": "Aucun mouvement de stock",
+  "stockInventory": "Inventaire",
+  "stockImport": "Importer des produits",
+  "stockAdjustTitle": "Mouvement de stock",
+  "stockCurrent": "Stock actuel",
+  "stockNewValue": "Nouveau stock",
+  "stockTypeOpening": "Stock initial",
+  "stockTypePurchaseIn": "Entrée (achat)",
+  "stockTypeSaleOut": "Sortie (vente)",
+  "stockTypeAdjustmentIn": "Ajustement (+)",
+  "stockTypeAdjustmentOut": "Ajustement (−)",
+  "stockTypeDamageOut": "Perte / casse",
+  "stockTypeInventoryGain": "Gain d'inventaire",
+  "stockTypeInventoryLoss": "Perte d'inventaire",
+
+  "inventoryTitle": "Inventaire",
+  "inventoryStart": "Démarrer un inventaire",
+  "inventoryInProgress": "Inventaire en cours",
+  "inventoryCounted": "Compté",
+  "inventoryTheoretical": "Théorique",
+  "inventoryDifference": "Écart",
+  "inventoryClose": "Clôturer l'inventaire",
+  "inventoryCancel": "Annuler l'inventaire",
+  "inventoryClosed": "Inventaire clôturé",
+  "inventoryEmpty": "Aucun produit à inventorier",
+  "inventoryConfirm": "Les écarts seront enregistrés comme mouvements de stock. Continuer ?",
+  "inventoryStartConfirm": "Un inventaire fige le stock théorique actuel. Démarrer ?",
+  "inventoryProgress": "{counted} / {total} comptés",
+  "@inventoryProgress": {
+    "placeholders": {
+      "counted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "categoriesTitle": "Catégories",
+  "categoryNew": "Nouvelle catégorie",
+  "categoryName": "Nom de la catégorie",
+  "categoryNameAr": "Nom en arabe (facultatif)",
+  "categoryArchived": "Catégorie archivée",
+  "categoryArchive": "Archiver",
+  "categoryCount": "{count} produit(s)",
+  "@categoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "importTitle": "Importer des produits",
+  "importPickFile": "Choisir un fichier CSV",
+  "importColumns": "Colonnes attendues : nom, unite, prix_detail, prix_gros, code_barres, stock, seuil. La première ligne peut contenir les en-têtes.",
+  "importPreview": "Aperçu",
+  "importApply": "Importer",
+  "importDone": "{imported} produit(s) importé(s), {skipped} ligne(s) ignorée(s)",
+  "@importDone": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importEmpty": "Aucune ligne exploitable dans ce fichier",
+  "importInvalidQuantity": "quantité invalide",
+  "importInvalidPrice": "prix invalide",
+
+  "scanTitle": "Scanner un code-barres",
+  "scanHint": "Placez le code-barres dans le cadre",
+  "scanPermission": "Accès à la caméra impossible. Saisissez le code manuellement.",
+  "scanSearching": "Recherche…",
+  "scanNotFound": "Aucun produit avec ce code-barres",
+
+  "search": "Rechercher",
+
   "lockedFeature": "Non disponible"
 }

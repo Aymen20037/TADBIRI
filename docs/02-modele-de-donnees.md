@@ -448,16 +448,17 @@ Inventaire: open ──close──► closed   (génère gains/pertes)
 |---|---|---|---|
 | **v1** | 05/11/2026 | `units`, `categories`, `tax_rates`, `payment_methods`, `expense_categories`, `numbering_sequences`, `shop_settings`, `app_kv`, `products`, `product_variants` | livrée |
 | **v2** | 09/11/2026 | + `users`, `licenses`, `audit_logs` (sécurité, licence, audit) | livrée |
+| **v3** | 09/11/2026 | + `stock_movements`, `inventory_sessions`, `inventory_entries` (catalogue et stock) | livrée |
 
-**Migration v1 → v2** : purement additive (création de trois tables + deux index), donc sans perte de
-données. Elle est **testée automatiquement** :
+**Migrations** : additives à chaque étape (création de tables + index, aucune colonne existante
+modifiée), donc sans perte de données. Elles sont **testées automatiquement** :
 
-- `drift_schemas/drift_schema_v1.json` et `drift_schema_v2.json` sont versionnés dans Git : ils permettent
+- `drift_schemas/drift_schema_v1.json`, `_v2.json` et `_v3.json` sont versionnés dans Git : ils permettent
   de reconstituer une base d'ancienne version, ce qui est indispensable pour tester une migration ;
 - `test/generated_migrations/` contient le vérificateur généré par `drift_dev schema generate` ;
-- `test/database/migration_test.dart` vérifie deux choses : (a) une base v1 atteint bien le schéma v2,
+- `test/database/migration_test.dart` vérifie trois choses : (a) une base v1 atteint le schéma courant,
   (b) les données existantes (unités, catégories, produits avec leurs prix et leur CUMP) **survivent**
-  à la migration.
+  à la migration, (c) une base v2 migre vers v3 en conservant le catalogue et son stock.
 
 Commande de régénération après une nouvelle migration :
 

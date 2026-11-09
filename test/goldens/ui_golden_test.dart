@@ -11,13 +11,14 @@ import 'package:tadbiri/core/theme/app_theme.dart';
 import 'package:tadbiri/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:tadbiri/features/licensing/domain/license.dart';
 import 'package:tadbiri/features/more/presentation/more_screen.dart';
+import 'package:tadbiri/features/products/presentation/products_screen.dart';
 import 'package:tadbiri/features/startup/application/app_session.dart';
 import 'package:tadbiri/features/startup/presentation/lock_screen.dart';
 import 'package:tadbiri/features/startup/presentation/onboarding_screen.dart';
 
 import '../helpers/test_database.dart';
 
-/// Captures de reference de l'interface (rendu reel, polices embarquées).
+/// Captures de reference de l'interface (rendu reel, polices embarquees).
 ///
 /// Elles servent a deux choses :
 /// 1. produire des images verifiables sans telephone ni emulateur ;
@@ -64,14 +65,21 @@ void main() {
     );
   }
 
+  /// Prepare l'ecran et active les vraies ombres pour la duree du test.
+  ///
+  /// Flutter exige que les variables de debug soient restaurees **avant la fin
+  /// du corps du test** : la restauration est donc faite par [capture] et non
+  /// dans un `tearDown` (qui s'execute trop tard).
   Future<void> pumpScreen(
     WidgetTester tester,
     Locale locale,
     Widget child,
   ) async {
+    debugDisableShadows = false;
     tester.view.physicalSize = const Size(1080, 1920);
     tester.view.devicePixelRatio = 2.0;
     addTearDown(tester.view.resetPhysicalSize);
+
     await tester.pumpWidget(harness(locale, child));
 
     // Les images sont decodees en asynchrone reel : sans precache, la capture
@@ -85,57 +93,58 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> capture(WidgetTester tester, String file) async {
+    try {
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile(file));
+    } finally {
+      debugDisableShadows = true;
+    }
+  }
+
   testWidgets('tableau de bord - francais', (tester) async {
     await pumpScreen(tester, const Locale('fr'), const DashboardScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('dashboard_fr.png'),
-    );
+    await capture(tester, 'dashboard_fr.png');
   });
 
   testWidgets('tableau de bord - arabe (RTL)', (tester) async {
     await pumpScreen(tester, const Locale('ar'), const DashboardScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('dashboard_ar.png'),
-    );
+    await capture(tester, 'dashboard_ar.png');
   });
 
   testWidgets('menu Plus - francais', (tester) async {
     await pumpScreen(tester, const Locale('fr'), const MoreScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('more_fr.png'),
-    );
+    await capture(tester, 'more_fr.png');
   });
 
   testWidgets('menu Plus - arabe (RTL)', (tester) async {
     await pumpScreen(tester, const Locale('ar'), const MoreScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('more_ar.png'),
-    );
+    await capture(tester, 'more_ar.png');
   });
 
   testWidgets('assistant de demarrage - francais', (tester) async {
     await pumpScreen(tester, const Locale('fr'), const OnboardingScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('onboarding_fr.png'),
-    );
+    await capture(tester, 'onboarding_fr.png');
+  });
+
+  testWidgets('catalogue produits - francais', (tester) async {
+    await pumpScreen(tester, const Locale('fr'), const ProductsScreen());
+    await capture(tester, 'products_fr.png');
+  });
+
+  testWidgets('catalogue produits - arabe (RTL)', (tester) async {
+    await pumpScreen(tester, const Locale('ar'), const ProductsScreen());
+    await capture(tester, 'products_ar.png');
   });
 
   testWidgets('ecran de verrouillage - francais', (tester) async {
     await pumpScreen(tester, const Locale('fr'), const LockScreen());
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('lock_fr.png'),
-    );
+    await capture(tester, 'lock_fr.png');
   });
 }
 
 /// Jeu de donnees minimal mais realiste : des produits avec un cout moyen et du
-/// stock, pour que le tableau de bord affiche des valeurs calculees et non zero.
+/// stock, pour que le tableau de bord et le catalogue affichent des valeurs
+/// calculees et non zero.
 Future<AppDatabase> _seedDatabase() async {
   final db = createTestDatabase();
   await db.customSelect('SELECT 1').get();
@@ -148,6 +157,7 @@ Future<AppDatabase> _seedDatabase() async {
     required int cost,
     required int stockMilli,
     int minStockMilli = 0,
+    String? barcode,
   }) async {
     await db
         .into(db.products)
@@ -159,6 +169,7 @@ Future<AppDatabase> _seedDatabase() async {
             priceRetailCentimes: Value(price),
             costAvgCentimes: Value(cost),
             minStockMilli: Value(minStockMilli),
+            barcode: Value(barcode),
           ),
         );
     await db
@@ -181,6 +192,7 @@ Future<AppDatabase> _seedDatabase() async {
     cost: 5800,
     stockMilli: 24000,
     minStockMilli: 6000,
+    barcode: '6110000000017',
   );
   await addProduct(
     id: 'p_sucre',

@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 /// Tables de reference : petites, stables, saisies une fois puis reutilisees
 /// partout (unites, categories, taux de TVA, modes de paiement).
 
+@DataClassName('UnitRow')
 class Units extends Table {
   TextColumn get id => text()();
   TextColumn get code => text().unique()();
@@ -18,6 +19,7 @@ class Units extends Table {
   Set<Column<Object>> get primaryKey => {id};
 }
 
+@DataClassName('CategoryRow')
 class Categories extends Table {
   TextColumn get id => text()();
   TextColumn get parentId => text().nullable().references(Categories, #id)();

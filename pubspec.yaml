@@ -37,6 +37,12 @@ dependencies:
   # Securite : PBKDF2 (PIN) et Ed25519 (licence signee)
   cryptography: ^2.9.0
 
+  # Catalogue / stock : photo, scan de codes-barres, import de fichiers
+  image_picker: ^1.2.4
+  mobile_scanner: ^7.5.0
+  file_picker: ^13.3.2
+  csv: ^8.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

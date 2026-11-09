@@ -72,6 +72,17 @@ abstract final class AppTheme {
         thickness: 1,
         space: 1,
       ),
+      // Bouton flottant aux couleurs de la marque (le defaut Material 3 est un
+      // lavande derive de la graine, hors charte).
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        ),
+        extendedTextStyle: textTheme.labelLarge?.copyWith(color: Colors.white),
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(48),

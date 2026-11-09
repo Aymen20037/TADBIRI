@@ -60,14 +60,27 @@ bord, vérifié par tests (dont un test de parcours qui pilote réellement les �
 
 ---
 
-## Phase 3 — Catalogue et stock
+## Phase 3 — Catalogue et stock ✅ TERMINÉE
 
-Catégories, unités, produits (4 niveaux de prix, photo, code-barres, carton), variantes,
-recherche + scan, mouvements de stock (entrées/sorties/ajustements), seuils et alertes,
-inventaire, import CSV, historique des mouvements.
+- ✅ Produits : 4 niveaux de prix (détail, demi-gros, gros, carton), photo, code-barres + code-barres
+  carton, unités par carton, seuil d'alerte, suivi de stock optionnel.
+- ✅ Variantes (taille/couleur/format) avec stock propre et ajout depuis la fiche produit.
+- ✅ Catégories et unités : création, renommage, archivage ; unités personnalisées.
+- ✅ Recherche (nom, nom arabe, référence, code-barres) + filtres Tous / Stock faible / Rupture.
+- ✅ Scan de codes-barres (mobile_scanner) avec **repli manuel** si la caméra est indisponible.
+- ✅ Mouvements de stock historisés (entrée, sortie, ajustement, perte) : le cache et le grand livre
+  sont écrits dans la même transaction, avec contrôle de cohérence.
+- ✅ Inventaire : photographie du stock théorique, saisie du comptage, clôture générant **un mouvement
+  par écart** (aucune quantité écrasée en silence).
+- ✅ Import CSV avec détection des colonnes par en-tête (4, 5 ou 7 colonnes), aperçu avant import et
+  comptage des lignes rejetées.
+- ✅ Schéma v3 (mouvements, inventaire) + migrations v1→v3 et v2→v3 testées.
 
-**Critère de sortie** : scénario complet produit → entrée de stock → alerte de rupture, avec
-mouvements historisés et tests base de données.
+**Critère de sortie atteint** : produit → stock initial → sortie → alerte de rupture, historique complet
+et contrôle de cohérence, vérifiés par tests (dont un test de parcours complet du stock).
+
+**Reste ouvert** : stock négatif (autorisé par défaut), remise maximale par rôle, arrondi, numérotation —
+décisions métier à confirmer avant la phase 4.
 
 ---
 

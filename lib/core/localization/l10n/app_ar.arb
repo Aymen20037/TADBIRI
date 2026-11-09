@@ -161,5 +161,151 @@
   "errorTitle": "حدث خطأ",
   "startupErrorBody": "تعذر تشغيل التطبيق بشكل صحيح.",
   "databaseErrorBody": "تعذر فتح قاعدة البيانات المحلية.",
+  "productNew": "منتج جديد",
+  "productEdit": "تعديل المنتج",
+  "productName": "اسم المنتج",
+  "productNameAr": "الاسم بالعربية (اختياري)",
+  "productCategory": "الفئة",
+  "productUnit": "وحدة البيع",
+  "productBarcode": "الرمز الشريطي",
+  "productScan": "مسح",
+  "productCarton": "الكرتون",
+  "productUnitsPerCarton": "الوحدات في الكرتون",
+  "productCartonBarcode": "رمز الكرتون الشريطي",
+  "productPrices": "الأسعار",
+  "productPriceRetail": "سعر التقسيط",
+  "productPriceSemi": "سعر نصف الجملة",
+  "productPriceWholesale": "سعر الجملة",
+  "productPriceCarton": "سعر الكرتون",
+  "productCost": "التكلفة المتوسطة",
+  "productMinStock": "حد التنبيه",
+  "productTrackStock": "تتبع المخزون",
+  "productImage": "الصورة",
+  "productAddImage": "إضافة صورة",
+  "productRemoveImage": "إزالة الصورة",
+  "productOpeningStock": "المخزون الأولي",
+  "productOpeningCost": "تكلفة الشراء الأولية",
+  "productSave": "حفظ المنتج",
+  "productCreated": "تم حفظ المنتج",
+  "productUpdated": "تم تحديث المنتج",
+  "productArchived": "تمت أرشفة المنتج",
+  "productArchive": "أرشفة",
+  "productArchiveConfirm": "أرشفة هذا المنتج؟ سيختفي من القوائم، لكن سجل المخزون والمبيعات سيبقى محفوظاً.",
+  "productSearchHint": "الاسم أو الرمز الشريطي أو المرجع",
+  "productFilterAll": "الكل",
+  "productFilterLow": "مخزون منخفض",
+  "productFilterOut": "نفد",
+  "productStandardVariant": "عادي",
+  "productVariants": "المتغيرات",
+  "productVariantAdd": "إضافة متغير",
+  "productVariantSize": "المقاس",
+  "productVariantColor": "اللون",
+  "productVariantLabel": "التسمية",
+  "productVariantBarcode": "الرمز الشريطي",
+  "productVariantStock": "المخزون",
+  "productDetailStock": "المخزون",
+  "productDetailHistory": "سجل الحركات",
+  "productDetailPrices": "الأسعار",
+  "productDetailInfo": "معلومات",
+  "productDetailAdjust": "تعديل المخزون",
+  "productNoHistory": "لا توجد حركات مسجلة",
+  "productNoResults": "لا يوجد منتج يطابق البحث",
+  "productStockOf": "المخزون",
+  "productAddFirst": "إضافة منتج",
+
+  "stockAlerts": "تنبيهات المخزون",
+  "stockNoAlerts": "لا توجد تنبيهات: جميع المنتجات فوق حد التنبيه.",
+  "stockRecent": "آخر الحركات",
+  "stockEntry": "إدخال مخزون",
+  "stockExit": "إخراج مخزون",
+  "stockAdjust": "تعديل",
+  "stockQuantity": "الكمية",
+  "stockReason": "السبب",
+  "stockNote": "ملاحظة (اختياري)",
+  "stockSaveMovement": "حفظ",
+  "stockMovementSaved": "تم تسجيل الحركة",
+  "stockInsufficient": "المخزون غير كافٍ",
+  "stockNoMovements": "لا توجد حركات مخزون",
+  "stockInventory": "الجرد",
+  "stockImport": "استيراد منتجات",
+  "stockAdjustTitle": "حركة مخزون",
+  "stockCurrent": "المخزون الحالي",
+  "stockNewValue": "المخزون الجديد",
+  "stockTypeOpening": "المخزون الأولي",
+  "stockTypePurchaseIn": "إدخال (شراء)",
+  "stockTypeSaleOut": "إخراج (بيع)",
+  "stockTypeAdjustmentIn": "تعديل (+)",
+  "stockTypeAdjustmentOut": "تعديل (−)",
+  "stockTypeDamageOut": "تلف / خسارة",
+  "stockTypeInventoryGain": "فائض الجرد",
+  "stockTypeInventoryLoss": "عجز الجرد",
+
+  "inventoryTitle": "الجرد",
+  "inventoryStart": "بدء جرد",
+  "inventoryInProgress": "جرد جارٍ",
+  "inventoryCounted": "المحسوب",
+  "inventoryTheoretical": "النظري",
+  "inventoryDifference": "الفرق",
+  "inventoryClose": "إغلاق الجرد",
+  "inventoryCancel": "إلغاء الجرد",
+  "inventoryClosed": "تم إغلاق الجرد",
+  "inventoryEmpty": "لا توجد منتجات للجرد",
+  "inventoryConfirm": "سيتم تسجيل الفروق كحركات مخزون. المتابعة؟",
+  "inventoryStartConfirm": "الجرد يثبّت المخزون النظري الحالي. هل تريد البدء؟",
+  "inventoryProgress": "{counted} / {total} محسوب",
+  "@inventoryProgress": {
+    "placeholders": {
+      "counted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+
+  "categoriesTitle": "الفئات",
+  "categoryNew": "فئة جديدة",
+  "categoryName": "اسم الفئة",
+  "categoryNameAr": "الاسم بالعربية (اختياري)",
+  "categoryArchived": "تمت أرشفة الفئة",
+  "categoryArchive": "أرشفة",
+  "categoryCount": "{count} منتج",
+  "@categoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "importTitle": "استيراد منتجات",
+  "importPickFile": "اختيار ملف CSV",
+  "importColumns": "الأعمدة المتوقعة: nom, unite, prix_detail, prix_gros, code_barres, stock, seuil. يمكن أن يحتوي السطر الأول على العناوين.",
+  "importPreview": "معاينة",
+  "importApply": "استيراد",
+  "importDone": "تم استيراد {imported} منتج، وتجاهل {skipped} سطر",
+  "@importDone": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importEmpty": "لا يوجد سطر صالح في هذا الملف",
+  "importInvalidQuantity": "كمية غير صالحة",
+  "importInvalidPrice": "سعر غير صالح",
+
+  "scanTitle": "مسح رمز شريطي",
+  "scanHint": "ضع الرمز الشريطي داخل الإطار",
+  "scanPermission": "تعذر الوصول إلى الكاميرا. أدخل الرمز يدوياً.",
+  "scanSearching": "جارٍ البحث…",
+  "scanNotFound": "لا يوجد منتج بهذا الرمز",
+
+  "search": "بحث",
+
   "lockedFeature": "غير متوفر"
 }

@@ -6,6 +6,10 @@ import 'reference_tables.dart';
 ///
 /// Tous les montants sont en **centimes** et toutes les quantites en
 /// **milli-unites** : aucun `REAL` en base (voir docs/02-modele-de-donnees.md).
+///
+/// La classe de ligne generee est `ProductRow` (et non `Product`) pour ne pas
+/// entrer en collision avec l'entite metier `Product` du domaine.
+@DataClassName('ProductRow')
 class Products extends Table {
   TextColumn get id => text()();
   TextColumn get sku => text().nullable()();
@@ -52,6 +56,7 @@ class Products extends Table {
 /// minimum une variante `isDefault = true`, creee automatiquement : le code de
 /// gestion de stock n'a donc jamais besoin d'un cas particulier « produit sans
 /// variante », source classique de bugs.
+@DataClassName('ProductVariantRow')
 class ProductVariants extends Table {
   TextColumn get id => text()();
   TextColumn get productId =>
