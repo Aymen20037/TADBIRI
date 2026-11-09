@@ -122,6 +122,14 @@ motivé (root, patch binaire) — c'est vrai de **toutes** les apps hors ligne.
 au reste. Aucune fonctionnalité locale ne dépend d'un appel réseau **après** activation.
 **Ce qu'on ne fera pas** : stocker une clé privée dans l'app, ou promettre une protection absolue.
 
+> **Mise à jour (implémentation, phase 2)** : le jeton est au format
+> `TDB1.<payload base64url>.<signature Ed25519 base64url>`, la signature portant sur le texte du segment
+> payload (une re-sérialisation JSON ne peut donc pas invalider une licence valide). La clé publique est
+> dans `lib/core/security/license_keys.dart` ; la clé privée n'existe que dans `.keys/` (ignorée par Git)
+> et sert à `tools/license_tool.dart`. L'identifiant d'installation est stocké dans `app_kv` (et non
+> `flutter_secure_storage` pour l'instant — voir ADR-22). La vérification est testée contre : signature
+> falsifiée, contenu modifié, licence expirée, licence d'un autre appareil, jeton malformé.
+
 ---
 
 ## ADR-11 — Sauvegarde : archive ZIP vérifiable, restauration validée
@@ -206,3 +214,53 @@ moteur de rendu, ou génération côté natif. Ce point est consigné comme risq
 **Pourquoi** : `build_runner` est déjà sollicité par Drift ; les entités du domain sont peu nombreuses au
 début. On évite la triple génération (drift + freezed + json).
 **Conséquence** : réévaluer si le nombre d'entités explose ; c'est une décision réversible.
+
+---
+
+## ADR-19 — Verrouillage progressif du PIN appliqué dans le service, pas dans l'écran
+
+**Décision** : les règles d'échec (compteur, délai croissant 30 s → 15 min, plafond) vivent dans
+`AuthService`, jamais dans un widget. Le service écrit `failed_attempts` et `locked_until` en base.
+**Pourquoi** : un PIN de 4–6 chiffres est attaquable hors ligne (10⁶ combinaisons). La seule protection
+réelle est la limitation d'essais ; si elle est dans l'interface, elle est contournable et impossible à
+tester.
+**Conséquence** : le verrouillage survit à un redémarrage de l'application (il est en base, pas en
+mémoire). Un succès remet le compteur à zéro. Testé : 5 échecs → verrou, délai exponentiel, refus du bon
+PIN pendant le verrou, déblocage après expiration.
+
+---
+
+## ADR-20 — Porte de session unique : onboarding → licence → PIN → application
+
+**Décision** : une seule fonction pure (`resolveSessionRedirect`) décide de la destination autorisée,
+et `GoRouter.redirect` l'applique. Les écrans de démarrage sont hors de la coquille de navigation.
+**Pourquoi** : il suffit d'un écran oublié pour laisser entrer un utilisateur sans licence ou sans PIN.
+Centraliser la règle évite cette classe de bug et la rend testable sans interface.
+**Conséquence** : tant que la configuration n'est pas terminée, même l'écran d'activation est inaccessible
+(on ne peut pas activer une licence avant d'avoir un commerce). Après un démarrage à froid, une
+application protégée par PIN est verrouillée.
+
+---
+
+## ADR-21 — Assets de marque générés par script, source unique
+
+**Décision** : un seul fichier source (`tools/brand/logo_source.png`) et un script
+(`tools/generate_brand_assets.py`) produisent : logo in-app, icônes Android (legacy + adaptive), icônes
+iOS (toutes tailles, opaques), logo du splash natif.
+**Pourquoi** : régénérer 25 fichiers à la main est une source d'incohérence ; le script documente aussi les
+pièges (fond transparent à composer sur blanc, coins à recadrer, zone sûre de l'icône adaptative).
+**Conséquence** : après un changement de logo, lancer le script puis `flutter test --update-goldens`.
+Les captures de référence (golden tests) servent de garde-fou visuel.
+
+---
+
+## ADR-22 — Pas de `flutter_secure_storage` en phase 2
+
+**Décision** : l'identifiant d'installation et la licence sont stockés dans la base / `app_kv`.
+**Pourquoi** : ces valeurs ne sont pas secrètes (la licence est signée, l'identifiant n'est pas une donnée
+personnelle). Ajouter un plugin natif maintenant obligerait à le configurer sur deux plateformes sans
+bénéfice de sécurité démontrable.
+**Conséquence** : `flutter_secure_storage` reste prévu pour un futur secret réellement sensible
+(chiffrement de la base, clé de synchronisation). Décision réversible, documentée pour ne pas laisser
+croire que la sécurité est « déjà terminée ».
+

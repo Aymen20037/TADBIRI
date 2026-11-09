@@ -38,16 +38,25 @@ validation de la précédente.
 
 ---
 
-## Phase 2 — Onboarding et cadre de l'application (prochaine étape proposée)
+## Phase 2 — Onboarding et cadre de l'application ✅ TERMINÉE
 
-- Écran de démarrage (logo, chargement).
-- Assistant de configuration du commerce (nom, logo, adresse, téléphone, ICE/RC/IF, devise, langue).
-- Activation de licence : interface + validation cryptographique réelle (jeton signé Ed25519).
-- Authentification locale : création du PIN admin, verrouillage, verrouillage progressif après échecs.
-- Tableau de bord : cartes d'indicateurs branchées sur des requêtes réelles (vides au départ).
-- Menu secondaire complet.
+- ✅ Splash natif (Android, y compris Android 12) + logo de marque ; icônes Android/iOS générées.
+- ✅ Assistant en 4 étapes : langue → commerce (nom, téléphone, adresse, ville, ICE/RC/IF/patente) →
+  PIN → licence. Chaque étape est persistée dès sa validation.
+- ✅ Activation de licence Ed25519 **réelle**, hors ligne, avec clé privée hors application
+  (`tools/license_tool.dart`) et tests des cas d'échec.
+- ✅ PIN administrateur (PBKDF2 100 000 itérations) + verrouillage progressif + écran de déverrouillage.
+- ✅ Porte de session unique : onboarding → licence → verrou → application (fonction pure testée).
+- ✅ Tableau de bord branché sur des **requêtes réelles** : produits, valeur du stock (CUMP), ruptures,
+  stock faible. Les indicateurs de vente restent explicitement en phase 4.
+- ✅ Réglages fonctionnels : informations du commerce, langue, sécurité (PIN), licence, à propos.
+- ✅ Schéma v2 (users, licenses, audit_logs) + migration v1→v2 testée avec conservation des données.
 
-**Critère de sortie** : parcours complet première ouverture → configuration → PIN → tableau de bord.
+**Critère de sortie atteint** : parcours première ouverture → configuration → PIN → licence → tableau de
+bord, vérifié par tests (dont un test de parcours qui pilote réellement les écrans) et par captures.
+
+**Point ouvert** : licence obligatoire dès l'installation (pas de période d'essai) — décision commerciale
+à confirmer par le client.
 
 ---
 

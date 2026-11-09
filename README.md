@@ -12,28 +12,37 @@ arabe (LTR/RTL), Android et iOS.
 
 | Phase | Contenu | État |
 |---|---|---|
-| 0 — Environnement & architecture | analyse machine, toolchain locale, architecture, modèle de données, 18 ADR | ✅ terminé |
+| 0 — Environnement & architecture | analyse machine, toolchain locale, architecture, modèle de données, ADR | ✅ terminé |
 | 1 — Socle applicatif | projet Flutter, thème, localisation fr/ar, navigation, base Drift v1, value objects, tests | ✅ terminé |
-| 2 — Onboarding | démarrage, licence, configuration commerce, PIN, tableau de bord | ⏳ à valider |
-| 3 — Catalogue & stock | produits, variantes, catégories, unités, mouvements, alertes, inventaire | ⏳ |
+| 2 — Onboarding | identité visuelle, licence, configuration commerce, PIN, tableau de bord réel, réglages | ✅ terminé |
+| 3 — Catalogue & stock | produits, variantes, catégories, unités, mouvements, alertes, inventaire | ⏳ prochaine étape |
 | 4 — Opérations | POS, ventes, paiements, achats, clients, fournisseurs, créances | ⏳ |
 | 5 — Finance | caisse, dépenses, factures/devis/reçus PDF, rapports | ⏳ |
-| 6 — Sécurité & commercialisation | utilisateurs/permissions, audit, sauvegarde, licence, builds | ⏳ |
+| 6 — Sécurité & commercialisation | utilisateurs/permissions, audit, sauvegarde, builds | ⏳ |
 
 ### Ce qui fonctionne réellement aujourd'hui
 
 - **Démarrage** : ouverture et vérification de la base SQLite avant affichage ; écran d'erreur explicite
   si la base ne s'ouvre pas (aucun démarrage « silencieux » sur des données vides).
-- **Langue** : français ⇄ arabe, persisté en base, avec **RTL complet** (mise en page, icônes
-  directionnelles) et polices embarquées (Inter / Noto Sans Arabic).
-- **Navigation** : 5 onglets (Accueil, Ventes, Produits, Stock, Plus) + menu secondaire.
-- **Base de données v1** : 10 tables (unités, catégories, TVA, modes de paiement, catégories de dépenses,
-  numérotation, paramètres du commerce, clé/valeur, produits, variantes), contraintes FK actives,
-  index uniques partiels sur codes-barres, données de référence (unités, TVA 20 %, modes de paiement).
+- **Parcours de première ouverture** : langue → informations du commerce → création du PIN → activation
+  de la licence → tableau de bord. Chaque étape est enregistrée en base dès sa validation.
+- **Licence** : jetons signés **Ed25519**, vérifiés hors ligne, avec liaison possible à l'installation et
+  date d'expiration. La clé privée n'est jamais dans l'application (`tools/license_tool.dart`).
+- **Sécurité locale** : PIN **PBKDF2-HMAC-SHA256** (100 000 itérations, sel par compte), verrouillage
+  progressif après 5 échecs (30 s → 15 min), écran de verrouillage au démarrage, changement de PIN.
+- **Tableau de bord réel** : nombre de produits, valeur du stock au **CUMP**, ruptures, stock faible —
+  calculés par SQL sur vos données. Les indicateurs de ventes restent explicitement en phase 4.
+- **Langue** : français ⇄ arabe persisté, **RTL complet** (mise en page, icônes directionnelles) et
+  polices embarquées (Inter / Noto Sans Arabic). Un nom de produit arabe s'affiche correctement même
+  dans une interface française.
+- **Base de données v2** : 13 tables, contraintes FK actives, index uniques partiels sur codes-barres,
+  **migration v1 → v2 testée** avec conservation des données.
+- **Réglages** : commerce (nom, adresse, ICE/RC/IF/patente), langue, sécurité, licence, à propos.
 - **Montants et quantités exacts** : `Money` (centimes) et `Quantity` (milli-unités), saisie tolérante
   (virgule, chiffres arabo-indiens), arrondis centralisés.
-- **39 tests** : 35 tests de valeurs, de base de données (intégrité référentielle, cascade) et de
-  localisation (parité FR/AR, RTL) + 4 captures de référence.
+- **91 tests** : valeurs, base de données, migration, licence (signature falsifiée, contenu modifié,
+  expirée, autre appareil), PIN (verrouillage), parcours d'onboarding piloté, localisation (parité
+  FR/AR, RTL) et 6 captures de référence.
 - **Build Android** : APK debug produit avec succès par la toolchain locale.
 
 Les modules non développés affichent un état vide **explicite** avec leur phase. Aucun faux chiffre,
@@ -48,8 +57,13 @@ Rendues par les tests (polices réelles, sans émulateur) :
 | ![Accueil FR](test/goldens/dashboard_fr.png) | ![Accueil AR](test/goldens/dashboard_ar.png) |
 | ![Plus FR](test/goldens/more_fr.png) | ![Plus AR](test/goldens/more_ar.png) |
 
+| Premier démarrage | Écran de verrouillage |
+|---|---|
+| ![Assistant](test/goldens/onboarding_fr.png) | ![Verrou](test/goldens/lock_fr.png) |
+
 Régénérer après un changement volontaire de l'interface :
 `flutter test --update-goldens test/goldens`
+
 
 ---
 
@@ -58,8 +72,32 @@ Régénérer après un changement volontaire de l'interface :
 - [Environnement](docs/00-environnement.md) — machine, toolchain installée, contraintes réseau/sandbox.
 - [Architecture](docs/01-architecture.md) — couches, arborescence, navigation, i18n, transactions.
 - [Modèle de données](docs/02-modele-de-donnees.md) — tables, contraintes, index, CUMP, immuabilité.
-- [Décisions techniques](docs/03-decisions.md) — 18 ADR motivées.
+- [Décisions techniques](docs/03-decisions.md) — 22 ADR motivées.
 - [Plan de développement](docs/04-plan.md) — phases et critères de sortie.
+
+---
+
+## Licence (émission d'une clé)
+
+L'application **exige une licence valide** pour être utilisée (aucune période d'essai pour l'instant).
+La clé privée qui signe les licences vit dans `.keys/` (ignorée par Git) et **ne doit jamais** être
+embarquée dans l'application.
+
+```powershell
+# Première fois : générer la paire de clés (puis reporter la clé publique dans
+# lib/core/security/license_keys.dart)
+dart run tools/license_tool.dart init
+
+# Licence perpétuelle, utilisable sur n'importe quel appareil
+dart run tools/license_tool.dart issue --days 0
+
+# Licence liée à une installation précise (identifiant affiché dans
+# Réglages > Licence), valable 365 jours
+dart run tools/license_tool.dart issue --installation <id> --days 365 --customer "Nom du client"
+```
+
+> ⚠️ Régénérer la paire de clés invalide **toutes** les licences déjà émises. Sauvegardez
+> `.keys/license_private.key` hors du dépôt (gestionnaire de secrets, sauvegarde chiffrée).
 
 ---
 
@@ -98,7 +136,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\setup_toolchain.ps1
 ### Dépendances applicatives (vérifiées sur pub.dev le 05/11/2026)
 
 `flutter_riverpod` 3.4.3 · `go_router` 18.1.3 · `drift` 2.35.3 · `drift_flutter` 0.3.1 ·
-`sqlite3` 3.9.0 · `intl` 0.20.3 · `uuid` 4.6.0 · `logging` 1.3.0
+`sqlite3` 3.9.0 · `intl` 0.20.3 · `uuid` 4.6.0 · `logging` 1.3.0 · `cryptography` 2.9.0
 
 > `sqlite3_flutter_libs` n'est **pas** ajouté : le paquet est en fin de vie (`0.6.0+eol`) et
 > `sqlite3` 3.x embarque désormais les bibliothèques natives (ADR-03). Le build Android télécharge
@@ -127,6 +165,13 @@ flutter test --update-goldens test/goldens     # régénérer les captures
 dart run build_runner build                    # régénérer le code Drift
 flutter run -d <device>                        # appareil Android connecté en USB
 flutter build apk --debug
+
+# Après une migration de schéma
+dart run drift_dev schema dump lib/core/database/app_database.dart drift_schemas/
+dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
+
+# Marque (icônes + splash) depuis tools/brand/logo_source.png
+python tools/generate_brand_assets.py
 ```
 
 ---

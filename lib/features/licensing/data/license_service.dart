@@ -17,13 +17,22 @@ class LicenseService {
     required LicensesDao licensesDao,
     required AuditDao auditDao,
     required InstallationService installation,
+    LicenseVerifier Function(String installationId)? verifierFactory,
   }) : _licensesDao = licensesDao,
        _auditDao = auditDao,
-       _installation = installation;
+       _installation = installation,
+       _verifierFactory =
+           verifierFactory ??
+           ((installationId) =>
+               LicenseVerifier(installationId: installationId));
 
   final LicensesDao _licensesDao;
   final AuditDao _auditDao;
   final InstallationService _installation;
+
+  /// Fabrique de verificateur, injectable pour les tests (paire de cles
+  /// jetable) sans jamais modifier la cle publique de production.
+  final LicenseVerifier Function(String installationId) _verifierFactory;
 
   String? _cachedInstallationId;
 
@@ -38,7 +47,7 @@ class LicenseService {
       return const LicenseState.none();
     }
 
-    final verifier = LicenseVerifier(installationId: await installationId());
+    final verifier = _verifierFactory(await installationId());
     final validation = await verifier.verify(_tokenFromRow(row));
 
     if (validation.isValid) {
@@ -63,7 +72,7 @@ class LicenseService {
   /// rien n'est ecrit en base.
   Future<LicenseActivationResult> activate(String rawToken) async {
     final installId = await installationId();
-    final verifier = LicenseVerifier(installationId: installId);
+    final verifier = _verifierFactory(installId);
     final validation = await verifier.verify(rawToken);
 
     if (!validation.isValid) {

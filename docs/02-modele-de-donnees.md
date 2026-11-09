@@ -439,3 +439,34 @@ Inventaire: open ──close──► closed   (génère gains/pertes)
 3. **Arrondi du total** : arrondi à 2 décimales, ou au dirham pour les espèces ?
    → proposé : 2 décimales partout en V1.
 4. **Numérotation** : par année (proposé) ou continue ?
+
+---
+
+## 19. Versions de schéma effectivement implémentées
+
+| Version | Date | Contenu | Statut |
+|---|---|---|---|
+| **v1** | 05/11/2026 | `units`, `categories`, `tax_rates`, `payment_methods`, `expense_categories`, `numbering_sequences`, `shop_settings`, `app_kv`, `products`, `product_variants` | livrée |
+| **v2** | 09/11/2026 | + `users`, `licenses`, `audit_logs` (sécurité, licence, audit) | livrée |
+
+**Migration v1 → v2** : purement additive (création de trois tables + deux index), donc sans perte de
+données. Elle est **testée automatiquement** :
+
+- `drift_schemas/drift_schema_v1.json` et `drift_schema_v2.json` sont versionnés dans Git : ils permettent
+  de reconstituer une base d'ancienne version, ce qui est indispensable pour tester une migration ;
+- `test/generated_migrations/` contient le vérificateur généré par `drift_dev schema generate` ;
+- `test/database/migration_test.dart` vérifie deux choses : (a) une base v1 atteint bien le schéma v2,
+  (b) les données existantes (unités, catégories, produits avec leurs prix et leur CUMP) **survivent**
+  à la migration.
+
+Commande de régénération après une nouvelle migration :
+
+```powershell
+dart run drift_dev schema dump lib/core/database/app_database.dart drift_schemas/
+dart run drift_dev schema generate drift_schemas/ test/generated_migrations/
+```
+
+> Règle : toute nouvelle version incrémente `schemaVersion`, ajoute une étape nommée dans `onUpgrade`
+> (`_migrateV2ToV3`, …), puis on régénère les deux artefacts ci-dessus. Une migration destructive exige
+> une sauvegarde automatique préalable.
+
