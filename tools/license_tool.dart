@@ -21,6 +21,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:tadbiri/features/licensing/domain/license.dart';
 
 const String keyDirectory = '.keys';
 const String privateKeyFile = '$keyDirectory/license_private.key';
@@ -41,6 +42,8 @@ Future<void> main(List<String> args) async {
       await _init();
     case 'issue':
       await _issue(options);
+    case 'verify':
+      await _verify(options);
     default:
       _usage();
       exit(64);
@@ -52,8 +55,43 @@ void _usage() {
     'Usage:\n'
     '  dart run tools/license_tool.dart init\n'
     '  dart run tools/license_tool.dart issue [--edition standard] '
-    '[--days 3650] [--customer "Nom"] [--installation <id>]',
+    '[--days 3650] [--customer "Nom"] [--installation <id>]\n'
+    '  dart run tools/license_tool.dart verify --key <jeton> [--installation <id>]',
   );
+}
+
+/// Verifie une cle **avec la cle publique embarquee dans l'application**.
+///
+/// Sert au support : confirmer qu'une cle vendue est bien celle qui sera
+/// acceptee sur l'appareil du client (meme code de verification).
+Future<void> _verify(Map<String, String> options) async {
+  final token = options['key'];
+  if (token == null || token.isEmpty) {
+    stderr.writeln('Option --key <jeton> manquante');
+    exit(64);
+  }
+
+  final verifier = LicenseVerifier(
+    installationId: options['installation'] ?? 'verification',
+  );
+  final result = await verifier.verify(token);
+
+  if (result.isValid) {
+    final payload = result.payload!;
+    stdout.writeln('VALIDE');
+    stdout.writeln('  Licence     : ${payload.licenseId}');
+    stdout.writeln('  Edition     : ${payload.edition}');
+    stdout.writeln('  Version     : ${payload.purchasedVersion}');
+    stdout.writeln(
+      '  Expiration  : ${payload.expiresAt ?? 'jamais (perpetuelle)'}',
+    );
+    stdout.writeln('  Appareil    : ${payload.installationId ?? 'non lie'}');
+    exit(0);
+  }
+
+  stdout.writeln('INVALIDE');
+  stdout.writeln('  Raison : ${result.reason} (${result.message})');
+  exit(1);
 }
 
 Map<String, String> _parseOptions(List<String> args) {
