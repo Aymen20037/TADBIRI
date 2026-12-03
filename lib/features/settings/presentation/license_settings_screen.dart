@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
@@ -35,6 +36,7 @@ class _LicenseSettingsScreenState extends ConsumerState<LicenseSettingsScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final localeName = Localizations.localeOf(context).toLanguageTag();
+    final installationId = ref.watch(appSessionProvider).installationId;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsLicense)),
@@ -107,6 +109,39 @@ class _LicenseSettingsScreenState extends ConsumerState<LicenseSettingsScreen> {
                   ],
                 ),
               ),
+              const SizedBox(height: AppSpacing.md),
+              if (installationId != null)
+                AppCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.licenseInstallationId,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      SelectableText(installationId),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          await Clipboard.setData(
+                            ClipboardData(text: installationId),
+                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(l10n.licenseInstallationCopied),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.copy),
+                        label: Text(l10n.licenseCopyInstallationId),
+                      ),
+                      Text(l10n.licenseRecoveryHelp),
+                    ],
+                  ),
+                ),
               const SizedBox(height: AppSpacing.md),
               if (state.isUsable && !_showActivation)
                 OutlinedButton(

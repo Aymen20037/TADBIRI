@@ -299,8 +299,434 @@ abstract class AppLocalizations {
   /// No description provided for @emptySalesBody.
   ///
   /// In fr, this message translates to:
-  /// **'Le point de vente sera disponible à la phase 4. Les ventes enregistrées apparaîtront ici.'**
+  /// **'Les ventes validées apparaîtront ici avec leur paiement et leur reste dû.'**
   String get emptySalesBody;
+
+  /// No description provided for @saleCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get saleCancelled;
+
+  /// No description provided for @saleCredit.
+  ///
+  /// In fr, this message translates to:
+  /// **'À crédit'**
+  String get saleCredit;
+
+  /// No description provided for @salePaid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée'**
+  String get salePaid;
+
+  /// No description provided for @saleWalkInCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client de passage'**
+  String get saleWalkInCustomer;
+
+  /// No description provided for @saleTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total'**
+  String get saleTotal;
+
+  /// No description provided for @saleDue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reste dû'**
+  String get saleDue;
+
+  /// No description provided for @saleCollect.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encaisser'**
+  String get saleCollect;
+
+  /// No description provided for @salePaymentSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encaissement enregistré'**
+  String get salePaymentSaved;
+
+  /// No description provided for @saleInvalidPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant encaissé est invalide.'**
+  String get saleInvalidPayment;
+
+  /// No description provided for @saleCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler la vente'**
+  String get saleCancel;
+
+  /// No description provided for @saleCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulation de la vente'**
+  String get saleCancelTitle;
+
+  /// No description provided for @saleCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif obligatoire'**
+  String get saleCancelReason;
+
+  /// No description provided for @saleCancelledSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente annulée, stock et paiements compensés'**
+  String get saleCancelledSaved;
+
+  /// No description provided for @posTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point de vente'**
+  String get posTitle;
+
+  /// No description provided for @posNewSale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle vente'**
+  String get posNewSale;
+
+  /// No description provided for @posCart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Panier'**
+  String get posCart;
+
+  /// No description provided for @posAddProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get posAddProduct;
+
+  /// No description provided for @posEmptyCart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le panier est vide. Ajoutez un produit pour commencer.'**
+  String get posEmptyCart;
+
+  /// No description provided for @posCustomer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client'**
+  String get posCustomer;
+
+  /// No description provided for @posPriceTier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tarif'**
+  String get posPriceTier;
+
+  /// No description provided for @priceTierRetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Détail'**
+  String get priceTierRetail;
+
+  /// No description provided for @priceTierSemiWholesale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demi-gros'**
+  String get priceTierSemiWholesale;
+
+  /// No description provided for @priceTierWholesale.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gros'**
+  String get priceTierWholesale;
+
+  /// No description provided for @priceTierCarton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carton'**
+  String get priceTierCarton;
+
+  /// No description provided for @posQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get posQuantity;
+
+  /// No description provided for @posRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get posRemove;
+
+  /// No description provided for @posDiscountPercent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise globale'**
+  String get posDiscountPercent;
+
+  /// No description provided for @posDiscount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remise'**
+  String get posDiscount;
+
+  /// No description provided for @posPaymentMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de paiement'**
+  String get posPaymentMethod;
+
+  /// No description provided for @posPaidAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant encaissé'**
+  String get posPaidAmount;
+
+  /// No description provided for @posCreditHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Laissez vide pour une vente à crédit. Un client est alors obligatoire.'**
+  String get posCreditHint;
+
+  /// No description provided for @posPayFull.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régler le total'**
+  String get posPayFull;
+
+  /// No description provided for @posValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider la vente'**
+  String get posValidate;
+
+  /// No description provided for @posSelectProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir un produit'**
+  String get posSelectProduct;
+
+  /// No description provided for @posNoProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun produit disponible'**
+  String get posNoProducts;
+
+  /// No description provided for @posNoPaymentMethods.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun mode de paiement actif. Vérifiez les données de référence.'**
+  String get posNoPaymentMethods;
+
+  /// No description provided for @posWholeQuantityRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette unité n\'accepte que des quantités entières.'**
+  String get posWholeQuantityRequired;
+
+  /// No description provided for @posSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vente {number} enregistrée'**
+  String posSaved(String number);
+
+  /// No description provided for @customerNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau client'**
+  String get customerNew;
+
+  /// No description provided for @customerEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le client'**
+  String get customerEdit;
+
+  /// No description provided for @customerEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun client'**
+  String get customerEmpty;
+
+  /// No description provided for @customerEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un client pour suivre ses ventes à crédit et son solde.'**
+  String get customerEmptyBody;
+
+  /// No description provided for @customerNoPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun téléphone'**
+  String get customerNoPhone;
+
+  /// No description provided for @customerCreditLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Limite de crédit'**
+  String get customerCreditLimit;
+
+  /// No description provided for @supplierNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau fournisseur'**
+  String get supplierNew;
+
+  /// No description provided for @supplierEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier le fournisseur'**
+  String get supplierEdit;
+
+  /// No description provided for @supplierEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun fournisseur'**
+  String get supplierEmpty;
+
+  /// No description provided for @supplierEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un fournisseur pour suivre les achats et les règlements.'**
+  String get supplierEmptyBody;
+
+  /// No description provided for @supplierCompany.
+  ///
+  /// In fr, this message translates to:
+  /// **'Société'**
+  String get supplierCompany;
+
+  /// No description provided for @partyName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get partyName;
+
+  /// No description provided for @partyPhone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Téléphone'**
+  String get partyPhone;
+
+  /// No description provided for @partyCity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get partyCity;
+
+  /// No description provided for @partyBalance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde'**
+  String get partyBalance;
+
+  /// No description provided for @partyHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des opérations'**
+  String get partyHistory;
+
+  /// No description provided for @partyNoHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune opération enregistrée'**
+  String get partyNoHistory;
+
+  /// No description provided for @purchaseNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel achat'**
+  String get purchaseNew;
+
+  /// No description provided for @purchaseEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun achat'**
+  String get purchaseEmpty;
+
+  /// No description provided for @purchaseEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les commandes et réceptions fournisseurs apparaîtront ici.'**
+  String get purchaseEmptyBody;
+
+  /// No description provided for @purchaseNoSupplier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans fournisseur'**
+  String get purchaseNoSupplier;
+
+  /// No description provided for @purchaseAddProduct.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un produit'**
+  String get purchaseAddProduct;
+
+  /// No description provided for @purchaseUnitCost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût unitaire'**
+  String get purchaseUnitCost;
+
+  /// No description provided for @purchaseReceive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réceptionner le solde'**
+  String get purchaseReceive;
+
+  /// No description provided for @purchaseReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marchandises réceptionnées et stock mis à jour'**
+  String get purchaseReceived;
+
+  /// No description provided for @purchasePay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régler'**
+  String get purchasePay;
+
+  /// No description provided for @purchaseOrdered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commandé'**
+  String get purchaseOrdered;
+
+  /// No description provided for @purchasePartial.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partiellement reçu'**
+  String get purchasePartial;
+
+  /// No description provided for @purchaseReceivedStatus.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu'**
+  String get purchaseReceivedStatus;
+
+  /// No description provided for @purchaseCancelTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler l\'achat'**
+  String get purchaseCancelTitle;
+
+  /// No description provided for @purchaseCancelReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif obligatoire'**
+  String get purchaseCancelReason;
+
+  /// No description provided for @purchaseInvalidLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez le produit, la quantité et le coût.'**
+  String get purchaseInvalidLine;
+
+  /// No description provided for @purchaseInvalidPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le montant du règlement est invalide.'**
+  String get purchaseInvalidPayment;
 
   /// No description provided for @emptyProductsTitle.
   ///
@@ -367,6 +793,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les indicateurs de ventes, bénéfices et créances s\'activeront en phase 4, quand les ventes existeront réellement.'**
   String get dashboardSalesPending;
+
+  /// No description provided for @dashboardSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activité commerciale'**
+  String get dashboardSales;
+
+  /// No description provided for @dashboardTurnover.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre d\'affaires'**
+  String get dashboardTurnover;
+
+  /// No description provided for @dashboardCollected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Encaissé net'**
+  String get dashboardCollected;
+
+  /// No description provided for @dashboardReceivables.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créances clients'**
+  String get dashboardReceivables;
+
+  /// No description provided for @dashboardGrossMargin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marge brute'**
+  String get dashboardGrossMargin;
+
+  /// No description provided for @dashboardSupplierDebt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dettes fournisseurs'**
+  String get dashboardSupplierDebt;
 
   /// No description provided for @dashboardNoProducts.
   ///
@@ -1507,6 +1969,570 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Non disponible'**
   String get lockedFeature;
+
+  /// No description provided for @cashOpen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la caisse'**
+  String get cashOpen;
+
+  /// No description provided for @cashClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la caisse'**
+  String get cashClose;
+
+  /// No description provided for @cashClosed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caisse fermée'**
+  String get cashClosed;
+
+  /// No description provided for @cashNoSession.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune caisse ouverte'**
+  String get cashNoSession;
+
+  /// No description provided for @cashNoSessionBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez une session pour enregistrer les mouvements en espèces.'**
+  String get cashNoSessionBody;
+
+  /// No description provided for @cashOpeningFund.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fond de caisse'**
+  String get cashOpeningFund;
+
+  /// No description provided for @cashExpected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde théorique'**
+  String get cashExpected;
+
+  /// No description provided for @cashCounted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant compté'**
+  String get cashCounted;
+
+  /// No description provided for @cashDifference.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écart'**
+  String get cashDifference;
+
+  /// No description provided for @cashDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrée manuelle'**
+  String get cashDeposit;
+
+  /// No description provided for @cashWithdrawal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sortie manuelle'**
+  String get cashWithdrawal;
+
+  /// No description provided for @cashMovement.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mouvement de caisse'**
+  String get cashMovement;
+
+  /// No description provided for @cashHistory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des sessions'**
+  String get cashHistory;
+
+  /// No description provided for @expenseNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle dépense'**
+  String get expenseNew;
+
+  /// No description provided for @expenseEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune dépense'**
+  String get expenseEmpty;
+
+  /// No description provided for @expenseEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les dépenses enregistrées apparaîtront ici.'**
+  String get expenseEmptyBody;
+
+  /// No description provided for @expenseCategory.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get expenseCategory;
+
+  /// No description provided for @expenseMethod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode de paiement'**
+  String get expenseMethod;
+
+  /// No description provided for @expenseDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get expenseDescription;
+
+  /// No description provided for @financeAmount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get financeAmount;
+
+  /// No description provided for @financeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note (facultatif)'**
+  String get financeNote;
+
+  /// No description provided for @financeSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get financeSave;
+
+  /// No description provided for @financeReports.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rapports financiers'**
+  String get financeReports;
+
+  /// No description provided for @financeSales.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ventes'**
+  String get financeSales;
+
+  /// No description provided for @financePurchases.
+  ///
+  /// In fr, this message translates to:
+  /// **'Achats reçus'**
+  String get financePurchases;
+
+  /// No description provided for @financeExpenses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépenses'**
+  String get financeExpenses;
+
+  /// No description provided for @financeGrossProfit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marge brute'**
+  String get financeGrossProfit;
+
+  /// No description provided for @financeNetResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Résultat après dépenses'**
+  String get financeNetResult;
+
+  /// No description provided for @financeReceivables.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créances clients'**
+  String get financeReceivables;
+
+  /// No description provided for @financePayables.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dettes fournisseurs'**
+  String get financePayables;
+
+  /// No description provided for @documentsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents commerciaux'**
+  String get documentsTitle;
+
+  /// No description provided for @documentsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun document'**
+  String get documentsEmpty;
+
+  /// No description provided for @documentsEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez une facture, un devis, un bon ou un reçu à partir des données réelles.'**
+  String get documentsEmptyBody;
+
+  /// No description provided for @documentNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau document'**
+  String get documentNew;
+
+  /// No description provided for @documentType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de document'**
+  String get documentType;
+
+  /// No description provided for @documentInvoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facture'**
+  String get documentInvoice;
+
+  /// No description provided for @documentQuote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devis'**
+  String get documentQuote;
+
+  /// No description provided for @documentPurchaseOrder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon de commande'**
+  String get documentPurchaseOrder;
+
+  /// No description provided for @documentDeliveryNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bon de livraison'**
+  String get documentDeliveryNote;
+
+  /// No description provided for @documentReceipt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu de paiement'**
+  String get documentReceipt;
+
+  /// No description provided for @documentNoParty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tiers non renseigné'**
+  String get documentNoParty;
+
+  /// No description provided for @documentDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Désignation'**
+  String get documentDescription;
+
+  /// No description provided for @documentQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité'**
+  String get documentQuantity;
+
+  /// No description provided for @documentUnitPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix unitaire'**
+  String get documentUnitPrice;
+
+  /// No description provided for @documentPreview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aperçu du document'**
+  String get documentPreview;
+
+  /// No description provided for @documentNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Document introuvable'**
+  String get documentNotFound;
+
+  /// No description provided for @reportTopProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits les plus vendus'**
+  String get reportTopProducts;
+
+  /// No description provided for @reportFlopProducts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Produits les moins vendus'**
+  String get reportFlopProducts;
+
+  /// No description provided for @reportQuantity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quantité vendue'**
+  String get reportQuantity;
+
+  /// No description provided for @reportRevenue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre d’affaires'**
+  String get reportRevenue;
+
+  /// No description provided for @reportMargin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marge'**
+  String get reportMargin;
+
+  /// No description provided for @reportFromDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du'**
+  String get reportFromDate;
+
+  /// No description provided for @reportToDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au'**
+  String get reportToDate;
+
+  /// No description provided for @reportAllCategories.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les catégories'**
+  String get reportAllCategories;
+
+  /// No description provided for @reportExportXlsx.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter en XLSX'**
+  String get reportExportXlsx;
+
+  /// No description provided for @reportExported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fichier XLSX enregistré'**
+  String get reportExported;
+
+  /// No description provided for @securityUsers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateurs et permissions'**
+  String get securityUsers;
+
+  /// No description provided for @securityUsersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes locaux, rôles et accès'**
+  String get securityUsersSubtitle;
+
+  /// No description provided for @securityUser.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur'**
+  String get securityUser;
+
+  /// No description provided for @securityUserNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvel utilisateur'**
+  String get securityUserNew;
+
+  /// No description provided for @securityUserEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l’utilisateur'**
+  String get securityUserEdit;
+
+  /// No description provided for @securityUserName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom complet'**
+  String get securityUserName;
+
+  /// No description provided for @securityUsername.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant (facultatif)'**
+  String get securityUsername;
+
+  /// No description provided for @securityUserPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'PIN'**
+  String get securityUserPin;
+
+  /// No description provided for @securityUserNewPin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau PIN (facultatif)'**
+  String get securityUserNewPin;
+
+  /// No description provided for @securityRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rôle'**
+  String get securityRole;
+
+  /// No description provided for @securityUserActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte actif'**
+  String get securityUserActive;
+
+  /// No description provided for @securityUserInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez le nom et le PIN (4 à 6 chiffres).'**
+  String get securityUserInvalid;
+
+  /// No description provided for @securityUserSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisateur enregistré'**
+  String get securityUserSaved;
+
+  /// No description provided for @securityRoleAdmin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Administrateur'**
+  String get securityRoleAdmin;
+
+  /// No description provided for @securityRoleManager.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérant'**
+  String get securityRoleManager;
+
+  /// No description provided for @securityRoleCashier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caissier'**
+  String get securityRoleCashier;
+
+  /// No description provided for @securityRoleEmployee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Employé'**
+  String get securityRoleEmployee;
+
+  /// No description provided for @securityAudit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journal d’audit'**
+  String get securityAudit;
+
+  /// No description provided for @securityAuditSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique des opérations sensibles'**
+  String get securityAuditSubtitle;
+
+  /// No description provided for @securityAuditSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher une action, un utilisateur ou une entité'**
+  String get securityAuditSearch;
+
+  /// No description provided for @securitySystem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get securitySystem;
+
+  /// No description provided for @securityBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant'**
+  String get securityBefore;
+
+  /// No description provided for @securityAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après'**
+  String get securityAfter;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde et restauration'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archive vérifiée de toutes les données'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez une archive complète avec manifeste et checksum SHA-256. Une restauration vérifie l’intégrité et conserve automatiquement une copie de sécurité.'**
+  String get backupDescription;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer une sauvegarde'**
+  String get backupCreate;
+
+  /// No description provided for @backupCreated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde enregistrée'**
+  String get backupCreated;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer'**
+  String get backupRestore;
+
+  /// No description provided for @backupConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restaurer la sauvegarde du {date} ? Les données actuelles seront remplacées après création d’une copie de sécurité.'**
+  String backupConfirm(String date);
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In fr, this message translates to:
+  /// **'Restauration terminée'**
+  String get backupRestored;
+
+  /// No description provided for @backupRestartRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'TADBIRI doit redémarrer pour ouvrir la base restaurée.'**
+  String get backupRestartRequired;
+
+  /// No description provided for @backupSafetyCopy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copie de sécurité'**
+  String get backupSafetyCopy;
+
+  /// No description provided for @backupRestart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer et redémarrer'**
+  String get backupRestart;
+
+  /// No description provided for @licenseInstallationId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant d’installation'**
+  String get licenseInstallationId;
+
+  /// No description provided for @licenseCopyInstallationId.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copier l’identifiant'**
+  String get licenseCopyInstallationId;
+
+  /// No description provided for @licenseInstallationCopied.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identifiant copié'**
+  String get licenseInstallationCopied;
+
+  /// No description provided for @licenseRecoveryHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour un changement d’appareil, communiquez ce nouvel identifiant à l’émetteur afin de recevoir un jeton signé de remplacement.'**
+  String get licenseRecoveryHelp;
 }
 
 class _AppLocalizationsDelegate

@@ -115,7 +115,224 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emptySalesBody =>
-      'ستتوفر نقطة البيع في المرحلة 4. ستظهر المبيعات المسجلة هنا.';
+      'ستظهر هنا المبيعات المؤكدة مع المدفوع والمبلغ المتبقي.';
+
+  @override
+  String get saleCancelled => 'ملغاة';
+
+  @override
+  String get saleCredit => 'بالدين';
+
+  @override
+  String get salePaid => 'مدفوعة';
+
+  @override
+  String get saleWalkInCustomer => 'زبون عابر';
+
+  @override
+  String get saleTotal => 'المجموع';
+
+  @override
+  String get saleDue => 'المتبقي';
+
+  @override
+  String get saleCollect => 'تحصيل';
+
+  @override
+  String get salePaymentSaved => 'تم تسجيل التحصيل';
+
+  @override
+  String get saleInvalidPayment => 'المبلغ المحصل غير صالح.';
+
+  @override
+  String get saleCancel => 'إلغاء البيع';
+
+  @override
+  String get saleCancelTitle => 'إلغاء عملية البيع';
+
+  @override
+  String get saleCancelReason => 'السبب إجباري';
+
+  @override
+  String get saleCancelledSaved => 'تم إلغاء البيع وتعويض المخزون والمدفوعات';
+
+  @override
+  String get posTitle => 'نقطة البيع';
+
+  @override
+  String get posNewSale => 'بيع جديد';
+
+  @override
+  String get posCart => 'السلة';
+
+  @override
+  String get posAddProduct => 'إضافة';
+
+  @override
+  String get posEmptyCart => 'السلة فارغة. أضف منتجاً للبدء.';
+
+  @override
+  String get posCustomer => 'الزبون';
+
+  @override
+  String get posPriceTier => 'التسعيرة';
+
+  @override
+  String get priceTierRetail => 'التقسيط';
+
+  @override
+  String get priceTierSemiWholesale => 'نصف الجملة';
+
+  @override
+  String get priceTierWholesale => 'الجملة';
+
+  @override
+  String get priceTierCarton => 'الكرتون';
+
+  @override
+  String get posQuantity => 'الكمية';
+
+  @override
+  String get posRemove => 'إزالة';
+
+  @override
+  String get posDiscountPercent => 'التخفيض العام';
+
+  @override
+  String get posDiscount => 'التخفيض';
+
+  @override
+  String get posPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get posPaidAmount => 'المبلغ المدفوع';
+
+  @override
+  String get posCreditHint =>
+      'اتركه فارغاً للبيع بالدين. يجب حينها اختيار زبون.';
+
+  @override
+  String get posPayFull => 'دفع المجموع';
+
+  @override
+  String get posValidate => 'تأكيد البيع';
+
+  @override
+  String get posSelectProduct => 'اختيار منتج';
+
+  @override
+  String get posNoProducts => 'لا يوجد منتج متاح';
+
+  @override
+  String get posNoPaymentMethods =>
+      'لا توجد طريقة دفع مفعلة. تحقق من البيانات المرجعية.';
+
+  @override
+  String get posWholeQuantityRequired => 'هذه الوحدة تقبل الكميات الصحيحة فقط.';
+
+  @override
+  String posSaved(String number) {
+    return 'تم تسجيل البيع $number';
+  }
+
+  @override
+  String get customerNew => 'عميل جديد';
+
+  @override
+  String get customerEdit => 'تعديل العميل';
+
+  @override
+  String get customerEmpty => 'لا يوجد عملاء';
+
+  @override
+  String get customerEmptyBody => 'أضف عميلاً لتتبع المبيعات بالدين ورصيده.';
+
+  @override
+  String get customerNoPhone => 'لا يوجد هاتف';
+
+  @override
+  String get customerCreditLimit => 'حد الائتمان';
+
+  @override
+  String get supplierNew => 'مورد جديد';
+
+  @override
+  String get supplierEdit => 'تعديل المورد';
+
+  @override
+  String get supplierEmpty => 'لا يوجد موردون';
+
+  @override
+  String get supplierEmptyBody => 'أضف مورداً لتتبع المشتريات والتسديدات.';
+
+  @override
+  String get supplierCompany => 'الشركة';
+
+  @override
+  String get partyName => 'الاسم';
+
+  @override
+  String get partyPhone => 'الهاتف';
+
+  @override
+  String get partyCity => 'المدينة';
+
+  @override
+  String get partyBalance => 'الرصيد';
+
+  @override
+  String get partyHistory => 'سجل العمليات';
+
+  @override
+  String get partyNoHistory => 'لا توجد عمليات مسجلة';
+
+  @override
+  String get purchaseNew => 'شراء جديد';
+
+  @override
+  String get purchaseEmpty => 'لا توجد مشتريات';
+
+  @override
+  String get purchaseEmptyBody => 'ستظهر هنا طلبات واستلامات الموردين.';
+
+  @override
+  String get purchaseNoSupplier => 'بدون مورد';
+
+  @override
+  String get purchaseAddProduct => 'إضافة منتج';
+
+  @override
+  String get purchaseUnitCost => 'تكلفة الوحدة';
+
+  @override
+  String get purchaseReceive => 'استلام الباقي';
+
+  @override
+  String get purchaseReceived => 'تم استلام السلع وتحديث المخزون';
+
+  @override
+  String get purchasePay => 'تسديد';
+
+  @override
+  String get purchaseOrdered => 'مطلوب';
+
+  @override
+  String get purchasePartial => 'مستلم جزئياً';
+
+  @override
+  String get purchaseReceivedStatus => 'مستلم';
+
+  @override
+  String get purchaseCancelTitle => 'إلغاء الشراء';
+
+  @override
+  String get purchaseCancelReason => 'السبب إجباري';
+
+  @override
+  String get purchaseInvalidLine => 'تحقق من المنتج والكمية والتكلفة.';
+
+  @override
+  String get purchaseInvalidPayment => 'مبلغ التسديد غير صالح.';
 
   @override
   String get emptyProductsTitle => 'لا توجد منتجات';
@@ -153,6 +370,24 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dashboardSalesPending =>
       'ستُفعّل مؤشرات المبيعات والأرباح والديون في المرحلة 4، عندما تصبح المبيعات حقيقية.';
+
+  @override
+  String get dashboardSales => 'النشاط التجاري';
+
+  @override
+  String get dashboardTurnover => 'رقم المعاملات';
+
+  @override
+  String get dashboardCollected => 'المحصّل الصافي';
+
+  @override
+  String get dashboardReceivables => 'ديون العملاء';
+
+  @override
+  String get dashboardGrossMargin => 'الهامش الإجمالي';
+
+  @override
+  String get dashboardSupplierDebt => 'ديون الموردين';
 
   @override
   String get dashboardNoProducts => 'لا توجد منتجات مسجلة حالياً.';
@@ -741,4 +976,293 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lockedFeature => 'غير متوفر';
+
+  @override
+  String get cashOpen => 'فتح الصندوق';
+
+  @override
+  String get cashClose => 'إغلاق الصندوق';
+
+  @override
+  String get cashClosed => 'الصندوق مغلق';
+
+  @override
+  String get cashNoSession => 'لا توجد جلسة صندوق مفتوحة';
+
+  @override
+  String get cashNoSessionBody => 'افتح جلسة لتسجيل الحركات النقدية.';
+
+  @override
+  String get cashOpeningFund => 'رصيد الافتتاح';
+
+  @override
+  String get cashExpected => 'الرصيد النظري';
+
+  @override
+  String get cashCounted => 'المبلغ المحسوب';
+
+  @override
+  String get cashDifference => 'الفرق';
+
+  @override
+  String get cashDeposit => 'إدخال يدوي';
+
+  @override
+  String get cashWithdrawal => 'إخراج يدوي';
+
+  @override
+  String get cashMovement => 'حركة الصندوق';
+
+  @override
+  String get cashHistory => 'سجل الجلسات';
+
+  @override
+  String get expenseNew => 'مصروف جديد';
+
+  @override
+  String get expenseEmpty => 'لا توجد مصاريف';
+
+  @override
+  String get expenseEmptyBody => 'ستظهر المصاريف المسجلة هنا.';
+
+  @override
+  String get expenseCategory => 'الفئة';
+
+  @override
+  String get expenseMethod => 'طريقة الدفع';
+
+  @override
+  String get expenseDescription => 'الوصف';
+
+  @override
+  String get financeAmount => 'المبلغ';
+
+  @override
+  String get financeNote => 'ملاحظة (اختياري)';
+
+  @override
+  String get financeSave => 'حفظ';
+
+  @override
+  String get financeReports => 'التقارير المالية';
+
+  @override
+  String get financeSales => 'المبيعات';
+
+  @override
+  String get financePurchases => 'المشتريات المستلمة';
+
+  @override
+  String get financeExpenses => 'المصاريف';
+
+  @override
+  String get financeGrossProfit => 'هامش الربح الإجمالي';
+
+  @override
+  String get financeNetResult => 'النتيجة بعد المصاريف';
+
+  @override
+  String get financeReceivables => 'ديون الزبائن';
+
+  @override
+  String get financePayables => 'ديون الموردين';
+
+  @override
+  String get documentsTitle => 'الوثائق التجارية';
+
+  @override
+  String get documentsEmpty => 'لا توجد وثائق';
+
+  @override
+  String get documentsEmptyBody =>
+      'أنشئ فاتورة أو عرض سعر أو وصلاً انطلاقاً من البيانات الحقيقية.';
+
+  @override
+  String get documentNew => 'وثيقة جديدة';
+
+  @override
+  String get documentType => 'نوع الوثيقة';
+
+  @override
+  String get documentInvoice => 'فاتورة';
+
+  @override
+  String get documentQuote => 'عرض سعر';
+
+  @override
+  String get documentPurchaseOrder => 'طلب شراء';
+
+  @override
+  String get documentDeliveryNote => 'وصل تسليم';
+
+  @override
+  String get documentReceipt => 'وصل أداء';
+
+  @override
+  String get documentNoParty => 'الطرف غير محدد';
+
+  @override
+  String get documentDescription => 'البيان';
+
+  @override
+  String get documentQuantity => 'الكمية';
+
+  @override
+  String get documentUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get documentPreview => 'معاينة الوثيقة';
+
+  @override
+  String get documentNotFound => 'الوثيقة غير موجودة';
+
+  @override
+  String get reportTopProducts => 'المنتجات الأكثر مبيعاً';
+
+  @override
+  String get reportFlopProducts => 'المنتجات الأقل مبيعاً';
+
+  @override
+  String get reportQuantity => 'الكمية المباعة';
+
+  @override
+  String get reportRevenue => 'رقم المعاملات';
+
+  @override
+  String get reportMargin => 'الهامش';
+
+  @override
+  String get reportFromDate => 'من';
+
+  @override
+  String get reportToDate => 'إلى';
+
+  @override
+  String get reportAllCategories => 'كل الفئات';
+
+  @override
+  String get reportExportXlsx => 'تصدير XLSX';
+
+  @override
+  String get reportExported => 'تم حفظ ملف XLSX';
+
+  @override
+  String get securityUsers => 'المستخدمون والصلاحيات';
+
+  @override
+  String get securityUsersSubtitle => 'الحسابات المحلية والأدوار والصلاحيات';
+
+  @override
+  String get securityUser => 'المستخدم';
+
+  @override
+  String get securityUserNew => 'مستخدم جديد';
+
+  @override
+  String get securityUserEdit => 'تعديل المستخدم';
+
+  @override
+  String get securityUserName => 'الاسم الكامل';
+
+  @override
+  String get securityUsername => 'اسم الدخول (اختياري)';
+
+  @override
+  String get securityUserPin => 'الرمز السري';
+
+  @override
+  String get securityUserNewPin => 'رمز سري جديد (اختياري)';
+
+  @override
+  String get securityRole => 'الدور';
+
+  @override
+  String get securityUserActive => 'الحساب نشط';
+
+  @override
+  String get securityUserInvalid =>
+      'تحقق من الاسم والرمز السري (من 4 إلى 6 أرقام).';
+
+  @override
+  String get securityUserSaved => 'تم حفظ المستخدم';
+
+  @override
+  String get securityRoleAdmin => 'مدير النظام';
+
+  @override
+  String get securityRoleManager => 'المسير';
+
+  @override
+  String get securityRoleCashier => 'أمين الصندوق';
+
+  @override
+  String get securityRoleEmployee => 'موظف';
+
+  @override
+  String get securityAudit => 'سجل التدقيق';
+
+  @override
+  String get securityAuditSubtitle => 'سجل العمليات الحساسة';
+
+  @override
+  String get securityAuditSearch => 'البحث عن عملية أو مستخدم أو عنصر';
+
+  @override
+  String get securitySystem => 'النظام';
+
+  @override
+  String get securityBefore => 'قبل';
+
+  @override
+  String get securityAfter => 'بعد';
+
+  @override
+  String get backupTitle => 'النسخ الاحتياطي والاستعادة';
+
+  @override
+  String get backupSubtitle => 'أرشيف موثوق لجميع البيانات';
+
+  @override
+  String get backupDescription =>
+      'أنشئ أرشيفاً كاملاً مع بيان وتحقق SHA-256. يتم التحقق من سلامة الاستعادة وإنشاء نسخة أمان تلقائياً.';
+
+  @override
+  String get backupCreate => 'إنشاء نسخة احتياطية';
+
+  @override
+  String get backupCreated => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupRestore => 'استعادة';
+
+  @override
+  String backupConfirm(String date) {
+    return 'هل تريد استعادة نسخة $date؟ سيتم استبدال البيانات الحالية بعد إنشاء نسخة أمان.';
+  }
+
+  @override
+  String get backupRestored => 'اكتملت الاستعادة';
+
+  @override
+  String get backupRestartRequired =>
+      'يجب إعادة تشغيل تدبيري لفتح قاعدة البيانات المستعادة.';
+
+  @override
+  String get backupSafetyCopy => 'نسخة الأمان';
+
+  @override
+  String get backupRestart => 'إغلاق وإعادة التشغيل';
+
+  @override
+  String get licenseInstallationId => 'معرّف التثبيت';
+
+  @override
+  String get licenseCopyInstallationId => 'نسخ المعرّف';
+
+  @override
+  String get licenseInstallationCopied => 'تم نسخ المعرّف';
+
+  @override
+  String get licenseRecoveryHelp =>
+      'عند تغيير الجهاز، أرسل المعرّف الجديد إلى مُصدر الترخيص للحصول على رمز بديل موقّع.';
 }

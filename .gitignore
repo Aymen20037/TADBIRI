@@ -53,3 +53,6 @@ ios/Runner/GeneratedPluginRegistrant.*
 *.tmp
 .DS_Store
 Thumbs.db
+
+# APK build files
+/output/*.apk

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/localization/direction.dart';
 import '../../../core/localization/l10n_extensions.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/security/permissions.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../startup/application/app_session.dart';
@@ -17,6 +18,7 @@ class SettingsHubScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final session = ref.watch(appSessionProvider);
+    final role = session.currentUserRole;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings)),
@@ -47,13 +49,51 @@ class SettingsHubScreen extends ConsumerWidget {
                   subtitle: l10n.settingsSecuritySubtitle,
                   onTap: () => context.push(Routes.securitySettings),
                 ),
-                const Divider(height: 1),
-                _SettingsTile(
-                  icon: Icons.verified_outlined,
-                  title: l10n.settingsLicense,
-                  subtitle: l10n.settingsLicenseSubtitle,
-                  onTap: () => context.push(Routes.licenseSettings),
-                ),
+                if (RolePermissions.allows(
+                  role,
+                  AppPermission.manageUsers,
+                )) ...[
+                  const Divider(height: 1),
+                  _SettingsTile(
+                    icon: Icons.manage_accounts_outlined,
+                    title: l10n.securityUsers,
+                    subtitle: l10n.securityUsersSubtitle,
+                    onTap: () => context.push(Routes.users),
+                  ),
+                ],
+                if (RolePermissions.allows(role, AppPermission.viewAudit)) ...[
+                  const Divider(height: 1),
+                  _SettingsTile(
+                    icon: Icons.history_outlined,
+                    title: l10n.securityAudit,
+                    subtitle: l10n.securityAuditSubtitle,
+                    onTap: () => context.push(Routes.audit),
+                  ),
+                ],
+                if (RolePermissions.allows(
+                  role,
+                  AppPermission.backupRestore,
+                )) ...[
+                  const Divider(height: 1),
+                  _SettingsTile(
+                    icon: Icons.backup_outlined,
+                    title: l10n.backupTitle,
+                    subtitle: l10n.backupSubtitle,
+                    onTap: () => context.push(Routes.backup),
+                  ),
+                ],
+                if (RolePermissions.allows(
+                  role,
+                  AppPermission.manageLicense,
+                )) ...[
+                  const Divider(height: 1),
+                  _SettingsTile(
+                    icon: Icons.verified_outlined,
+                    title: l10n.settingsLicense,
+                    subtitle: l10n.settingsLicenseSubtitle,
+                    onTap: () => context.push(Routes.licenseSettings),
+                  ),
+                ],
                 const Divider(height: 1),
                 _SettingsTile(
                   icon: Icons.info_outline,

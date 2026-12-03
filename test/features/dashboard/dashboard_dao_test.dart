@@ -88,6 +88,67 @@ void main() {
   });
 
   test(
+    'distingue chiffre d affaires, encaissements, marge et dettes',
+    () async {
+      final now = DateTime(2026, 1, 2).millisecondsSinceEpoch;
+      await database
+          .into(database.sales)
+          .insert(
+            SalesCompanion.insert(
+              id: 'sale_dashboard',
+              number: 'V-TEST',
+              subtotalCentimes: const Value(10000),
+              taxCentimes: const Value(1000),
+              totalCentimes: const Value(10000),
+              costTotalCentimes: const Value(6000),
+              paidCentimes: const Value(4000),
+              dueCentimes: const Value(6000),
+              soldAt: now,
+              businessDate: 20260102,
+            ),
+          );
+      await database
+          .into(database.payments)
+          .insert(
+            PaymentsCompanion.insert(
+              id: 'payment_dashboard',
+              number: 'P-TEST',
+              direction: 'in',
+              methodId: 'pm_cash',
+              amountCentimes: 4000,
+              saleId: const Value('sale_dashboard'),
+              occurredAt: now,
+              businessDate: 20260102,
+            ),
+          );
+      await database
+          .into(database.purchases)
+          .insert(
+            PurchasesCompanion.insert(
+              id: 'purchase_dashboard',
+              number: 'A-TEST',
+              status: const Value('received'),
+              subtotalCentimes: const Value(5000),
+              totalCentimes: const Value(5000),
+              receivedTotalCentimes: const Value(5000),
+              paidCentimes: const Value(2000),
+              dueCentimes: const Value(3000),
+              orderedAt: now,
+              businessDate: 20260102,
+            ),
+          );
+
+      final summary = await dao.catalogSummary();
+
+      expect(summary.turnoverCentimes, 10000);
+      expect(summary.collectedCentimes, 4000);
+      expect(summary.receivablesCentimes, 6000);
+      expect(summary.grossMarginCentimes, 3000);
+      expect(summary.supplierDebtCentimes, 3000);
+    },
+  );
+
+  test(
     'ignore les produits non suivis en stock et les produits supprimes',
     () async {
       await addProduct(

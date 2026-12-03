@@ -46,6 +46,17 @@ class StockDao extends DatabaseAccessor<AppDatabase> with _$StockDaoMixin {
     return row?.stockMilli;
   }
 
+  /// Stock total d'un produit (somme de ses variantes), en milli-unites.
+  Future<int> productStockMilli(String productId) async {
+    final row = await customSelect(
+      'SELECT COALESCE(SUM(stock_milli), 0) AS total '
+      'FROM product_variants WHERE product_id = ?',
+      variables: [Variable<String>(productId)],
+      readsFrom: {productVariants},
+    ).getSingle();
+    return row.read<int>('total');
+  }
+
   /// Contexte necessaire pour valider un mouvement (produit + suivi de stock).
   Future<VariantContext?> variantContext(String variantId) async {
     final row = await (select(productVariants).join([
@@ -109,6 +120,7 @@ class StockDao extends DatabaseAccessor<AppDatabase> with _$StockDaoMixin {
             note: row.readTable(stockMovements).note,
             referenceType: row.readTable(stockMovements).referenceType,
             referenceId: row.readTable(stockMovements).referenceId,
+            unitCostCentimes: row.readTable(stockMovements).unitCostCentimes,
           ),
         )
         .toList();

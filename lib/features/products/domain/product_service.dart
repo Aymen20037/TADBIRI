@@ -114,6 +114,12 @@ class ProductService {
         }
       }
 
+      // Le cout d'achat initial devient le CUMP de depart. Sans cela, le stock
+      // serait valorise a zero et la marge apparaitrait a 100 %.
+      if (openingUnitCostCentimes != null && openingUnitCostCentimes >= 0) {
+        await _productsDao.updateCost(productId, openingUnitCostCentimes);
+      }
+
       await _auditDao.record(
         action: 'product.created',
         userId: _userId,

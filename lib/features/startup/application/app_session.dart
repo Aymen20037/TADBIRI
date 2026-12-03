@@ -33,6 +33,8 @@ class AppSessionState {
     required this.locked,
     this.adminUserId,
     this.installationId,
+    this.currentUserId,
+    this.currentUserRole = 'admin',
   });
 
   final bool onboardingCompleted;
@@ -41,6 +43,8 @@ class AppSessionState {
   final bool locked;
   final String? adminUserId;
   final String? installationId;
+  final String? currentUserId;
+  final String currentUserRole;
 
   SessionPhase get phase {
     if (!onboardingCompleted) {
@@ -62,6 +66,8 @@ class AppSessionState {
     bool? locked,
     String? adminUserId,
     String? installationId,
+    String? currentUserId,
+    String? currentUserRole,
   }) {
     return AppSessionState(
       onboardingCompleted: onboardingCompleted ?? this.onboardingCompleted,
@@ -70,6 +76,8 @@ class AppSessionState {
       locked: locked ?? this.locked,
       adminUserId: adminUserId ?? this.adminUserId,
       installationId: installationId ?? this.installationId,
+      currentUserId: currentUserId ?? this.currentUserId,
+      currentUserRole: currentUserRole ?? this.currentUserRole,
     );
   }
 }
@@ -133,8 +141,12 @@ class AppSessionController extends Notifier<AppSessionState> {
     state = state.copyWith(hasAdminPin: true, adminUserId: adminUserId);
   }
 
-  void unlock() {
-    state = state.copyWith(locked: false);
+  void unlock({String? userId, String? role}) {
+    state = state.copyWith(
+      locked: false,
+      currentUserId: userId ?? state.adminUserId,
+      currentUserRole: role ?? state.currentUserRole,
+    );
   }
 
   void lock() {

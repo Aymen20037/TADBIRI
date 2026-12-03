@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
 import 'core/database/app_database.dart';
@@ -47,6 +49,8 @@ Future<void> bootstrap() async {
     final license = await licenseService.load();
     final admin = await usersDao.findActiveAdmin();
     final installationId = await installation.resolve();
+    final documentsDirectory = await getApplicationDocumentsDirectory();
+    final databasePath = p.join(documentsDirectory.path, 'tadbiri.sqlite');
 
     final session = AppSessionState(
       onboardingCompleted: onboardingCompleted,
@@ -62,6 +66,7 @@ Future<void> bootstrap() async {
       ProviderScope(
         overrides: [
           appDatabaseProvider.overrideWithValue(database),
+          databaseFilePathProvider.overrideWithValue(databasePath),
           initialLocaleProvider.overrideWithValue(locale),
           initialSessionProvider.overrideWithValue(session),
           currencySymbolProvider.overrideWithValue(settings.currencySymbol),

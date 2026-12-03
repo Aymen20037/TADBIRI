@@ -303,6 +303,16 @@ class ProductsDao extends DatabaseAccessor<AppDatabase>
     }
   }
 
+  /// Met a jour le CUMP du produit (appele dans la transaction de reception).
+  Future<void> updateCost(String productId, int costCentimes) {
+    return (update(products)..where((t) => t.id.equals(productId))).write(
+      ProductsCompanion(
+        costAvgCentimes: Value(costCentimes),
+        updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+      ),
+    );
+  }
+
   /// Archive (suppression logique) : un produit deja utilise dans des ventes ne
   /// doit jamais disparaitre de l'historique.
   Future<void> archiveProduct(String id) async {
@@ -435,6 +445,9 @@ class ProductsDao extends DatabaseAccessor<AppDatabase>
 
     final unitRows = await select(units).get();
     final unitSymbols = {for (final row in unitRows) row.id: row.symbol};
+    final unitAllowsDecimals = {
+      for (final row in unitRows) row.id: row.allowsDecimals,
+    };
 
     final variantsByProduct = <String, List<ProductVariant>>{};
     for (final variant in variantRows) {
@@ -468,6 +481,7 @@ class ProductsDao extends DatabaseAccessor<AppDatabase>
                 : categoryNames[row.categoryId],
             unitId: row.unitId,
             unitSymbol: unitSymbols[row.unitId] ?? '',
+            allowsDecimals: unitAllowsDecimals[row.unitId] ?? true,
             barcode: row.barcode,
             barcodeCarton: row.barcodeCarton,
             unitsPerCarton: row.unitsPerCarton,

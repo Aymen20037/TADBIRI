@@ -85,7 +85,12 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(48),
+          // Une largeur infinie (`Size.fromHeight`) casse tout bouton place
+          // dans une Row : la Row lui transmet une largeur non bornee et le
+          // moteur de rendu leve "BoxConstraints forces an infinite width".
+          // Les formulaires qui etirent leurs enfants restent pleine largeur,
+          // tandis que les boutons inline peuvent enfin se dimensionner.
+          minimumSize: const Size(64, 48),
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           textStyle: textTheme.labelLarge?.copyWith(color: Colors.white),

@@ -8,7 +8,10 @@ import '../database/daos/users_dao.dart';
 import '../security/auth_service.dart';
 import '../security/installation.dart';
 import '../security/pin_hasher.dart';
+import '../security/user_administration_service.dart';
 import '../../features/licensing/data/license_service.dart';
+import '../../features/startup/application/app_session.dart';
+import '../../shared/services/backup_service.dart';
 
 // --- Base de donnees -------------------------------------------------------
 
@@ -19,6 +22,12 @@ import '../../features/licensing/data/license_service.dart';
 final Provider<AppDatabase> appDatabaseProvider = Provider<AppDatabase>(
   (ref) => throw UnimplementedError(
     'appDatabaseProvider doit etre surcharge dans bootstrap.dart',
+  ),
+);
+
+final Provider<String> databaseFilePathProvider = Provider<String>(
+  (ref) => throw UnimplementedError(
+    'databaseFilePathProvider doit être surchargé dans bootstrap.dart',
   ),
 );
 
@@ -65,5 +74,24 @@ final Provider<AuthService> authServiceProvider = Provider<AuthService>((ref) {
     usersDao: ref.watch(usersDaoProvider),
     auditDao: ref.watch(auditDaoProvider),
     hasher: const PinHasher(),
+  );
+});
+
+final Provider<UserAdministrationService> userAdministrationServiceProvider =
+    Provider<UserAdministrationService>((ref) {
+      return UserAdministrationService(
+        usersDao: ref.watch(usersDaoProvider),
+        auditDao: ref.watch(auditDaoProvider),
+      );
+    });
+
+final Provider<BackupService> backupServiceProvider = Provider<BackupService>((
+  ref,
+) {
+  return BackupService(
+    database: ref.watch(appDatabaseProvider),
+    auditDao: ref.watch(auditDaoProvider),
+    databasePath: ref.watch(databaseFilePathProvider),
+    installationId: ref.watch(appSessionProvider).installationId ?? 'unknown',
   );
 });

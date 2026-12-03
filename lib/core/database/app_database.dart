@@ -10,9 +10,18 @@ import 'daos/users_dao.dart';
 // reste data -> database ; ces imports sont le point de jonction technique.
 import '../../features/inventory/data/inventory_dao.dart';
 import '../../features/inventory/data/stock_dao.dart';
+import '../../features/finance/data/finance_dao.dart';
+import '../../features/documents/data/documents_dao.dart';
 import '../../features/products/data/products_dao.dart';
+import '../../features/purchases/data/purchases_dao.dart';
+import '../../features/sales/data/sales_dao.dart';
+import 'daos/numbering_dao.dart';
+import 'daos/parties_dao.dart';
+import 'daos/payments_dao.dart';
 import 'tables/catalog_tables.dart';
+import 'tables/finance_tables.dart';
 import 'tables/reference_tables.dart';
+import 'tables/sales_tables.dart';
 import 'tables/security_tables.dart';
 import 'tables/stock_tables.dart';
 
@@ -43,6 +52,18 @@ part 'app_database.g.dart';
     StockMovements,
     InventorySessions,
     InventoryEntries,
+    Customers,
+    Suppliers,
+    Sales,
+    SaleItems,
+    Purchases,
+    PurchaseItems,
+    Payments,
+    CashSessions,
+    CashMovements,
+    Expenses,
+    Documents,
+    DocumentItems,
   ],
   daos: [
     AppSettingsDao,
@@ -52,6 +73,13 @@ part 'app_database.g.dart';
     ProductsDao,
     StockDao,
     InventoryDao,
+    NumberingDao,
+    PartiesDao,
+    SalesDao,
+    PurchasesDao,
+    PaymentsDao,
+    FinanceDao,
+    DocumentsDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -61,7 +89,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.defaults() : super(driftDatabase(name: 'tadbiri'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -70,6 +98,10 @@ class AppDatabase extends _$AppDatabase {
       await _createCoreIndexes();
       await _createSecurityIndexes();
       await _createStockIndexes();
+      await _createSalesIndexes();
+      await _createSalesGuards();
+      await _createFinanceIndexes();
+      await _createPhase6Indexes();
       await _seedReferenceData();
     },
     onUpgrade: (Migrator m, int from, int to) async {
@@ -80,6 +112,21 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 3 && to >= 3) {
         await _migrateV2ToV3(m);
+      }
+      if (from < 4 && to >= 4) {
+        await _migrateV3ToV4(m);
+      }
+      if (from < 5 && to >= 5) {
+        await _migrateV4ToV5(m);
+      }
+      // Les installations < v5 créent déjà `documents` avec la définition
+      // courante pendant _migrateV4ToV5 ; seules les bases réellement v5 ont
+      // besoin des ALTER TABLE ci-dessous.
+      if (from == 5 && to >= 6) {
+        await _migrateV5ToV6(m);
+      }
+      if (from < 7 && to >= 7) {
+        await _migrateV6ToV7();
       }
       if (from > to) {
         throw StateError(
@@ -141,6 +188,172 @@ class AppDatabase extends _$AppDatabase {
     );
     await customStatement(
       'CREATE INDEX IF NOT EXISTS idx_products_name ON products(name)',
+    );
+  }
+
+  /// v3 -> v4 : ventes, achats, clients, fournisseurs, paiements (phase 4).
+  Future<void> _migrateV3ToV4(Migrator m) async {
+    await m.createTable(customers);
+    await m.createTable(suppliers);
+    await m.createTable(sales);
+    await m.createTable(saleItems);
+    await m.createTable(purchases);
+    await m.createTable(purchaseItems);
+    await m.createTable(payments);
+    await _createSalesIndexes();
+    await _createSalesGuards();
+  }
+
+  Future<void> _createSalesIndexes() async {
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_business_date '
+      'ON sales(business_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_customer '
+      'ON sales(customer_id, status)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_status ON sales(status)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sale_items_sale ON sale_items(sale_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sale_items_product '
+      'ON sale_items(product_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchases_supplier '
+      'ON purchases(supplier_id, status)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchases_business_date '
+      'ON purchases(business_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchase_items_purchase '
+      'ON purchase_items(purchase_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_payments_sale ON payments(sale_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_payments_customer '
+      'ON payments(customer_id, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_payments_purchase '
+      'ON payments(purchase_id)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_payments_supplier '
+      'ON payments(supplier_id, occurred_at)',
+    );
+  }
+
+  Future<void> _createSalesGuards() async {
+    await customStatement('''
+      CREATE TRIGGER IF NOT EXISTS trg_sales_immutable_totals
+      BEFORE UPDATE ON sales
+      WHEN OLD.status = 'validated' AND (
+        NEW.subtotal_centimes <> OLD.subtotal_centimes OR
+        NEW.line_discount_centimes <> OLD.line_discount_centimes OR
+        NEW.discount_centimes <> OLD.discount_centimes OR
+        NEW.tax_centimes <> OLD.tax_centimes OR
+        NEW.total_centimes <> OLD.total_centimes OR
+        NEW.cost_total_centimes <> OLD.cost_total_centimes OR
+        NEW.sold_at <> OLD.sold_at
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'validated sale totals are immutable');
+      END
+    ''');
+  }
+
+  /// v4 -> v5 : caisse, dépenses et documents commerciaux (phase 5).
+  Future<void> _migrateV4ToV5(Migrator m) async {
+    await m.createTable(cashSessions);
+    await m.createTable(cashMovements);
+    await m.createTable(expenses);
+    await m.createTable(documents);
+    await m.createTable(documentItems);
+    await _createFinanceIndexes();
+  }
+
+  Future<void> _createFinanceIndexes() async {
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS ux_cash_session_open '
+      "ON cash_sessions(status) WHERE status = 'open'",
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_cash_movements_session '
+      'ON cash_movements(session_id, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_expenses_date '
+      'ON expenses(expense_date) WHERE deleted_at IS NULL',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_documents_type_date '
+      'ON documents(type, issue_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_document_items_document '
+      'ON document_items(document_id)',
+    );
+  }
+
+  /// v5 -> v6 : instantanés documentaires complets, sans modifier les ventes.
+  Future<void> _migrateV5ToV6(Migrator m) async {
+    await m.addColumn(documents, documents.partyName);
+    await m.addColumn(documents, documents.partyAddress);
+    await m.addColumn(documents, documents.partyPhone);
+    await m.addColumn(documents, documents.partyTaxId);
+    await m.addColumn(documents, documents.shopName);
+    await m.addColumn(documents, documents.shopAddress);
+    await m.addColumn(documents, documents.shopPhone);
+    await m.addColumn(documents, documents.shopTaxId);
+    await m.addColumn(documents, documents.currencySymbol);
+    await m.addColumn(documents, documents.paidCentimes);
+    await m.addColumn(documents, documents.dueCentimes);
+    await m.addColumn(documentItems, documentItems.unitSymbol);
+  }
+
+  /// v6 -> v7 : index de sécurité et de performance uniquement.
+  ///
+  /// Aucune table ni donnée métier n'est modifiée. L'identifiant utilisateur
+  /// devient unique lorsqu'il est renseigné, sans interdire plusieurs NULL.
+  Future<void> _migrateV6ToV7() => _createPhase6Indexes();
+
+  Future<void> _createPhase6Indexes() async {
+    await customStatement(
+      'CREATE UNIQUE INDEX IF NOT EXISTS ux_users_username '
+      'ON users(username) WHERE username IS NOT NULL AND deleted_at IS NULL',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_users_active_role '
+      'ON users(is_active, role) WHERE deleted_at IS NULL',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_audit_action_date '
+      'ON audit_logs(action, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_audit_entity '
+      'ON audit_logs(entity_type, entity_id, occurred_at)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_sales_status_date '
+      'ON sales(status, business_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_purchases_status_date '
+      'ON purchases(status, business_date)',
+    );
+    await customStatement(
+      'CREATE INDEX IF NOT EXISTS idx_payments_occurred '
+      'ON payments(occurred_at)',
     );
   }
 

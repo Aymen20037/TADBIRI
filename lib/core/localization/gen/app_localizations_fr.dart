@@ -115,7 +115,232 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emptySalesBody =>
-      'Le point de vente sera disponible à la phase 4. Les ventes enregistrées apparaîtront ici.';
+      'Les ventes validées apparaîtront ici avec leur paiement et leur reste dû.';
+
+  @override
+  String get saleCancelled => 'Annulée';
+
+  @override
+  String get saleCredit => 'À crédit';
+
+  @override
+  String get salePaid => 'Payée';
+
+  @override
+  String get saleWalkInCustomer => 'Client de passage';
+
+  @override
+  String get saleTotal => 'Total';
+
+  @override
+  String get saleDue => 'Reste dû';
+
+  @override
+  String get saleCollect => 'Encaisser';
+
+  @override
+  String get salePaymentSaved => 'Encaissement enregistré';
+
+  @override
+  String get saleInvalidPayment => 'Le montant encaissé est invalide.';
+
+  @override
+  String get saleCancel => 'Annuler la vente';
+
+  @override
+  String get saleCancelTitle => 'Annulation de la vente';
+
+  @override
+  String get saleCancelReason => 'Motif obligatoire';
+
+  @override
+  String get saleCancelledSaved =>
+      'Vente annulée, stock et paiements compensés';
+
+  @override
+  String get posTitle => 'Point de vente';
+
+  @override
+  String get posNewSale => 'Nouvelle vente';
+
+  @override
+  String get posCart => 'Panier';
+
+  @override
+  String get posAddProduct => 'Ajouter';
+
+  @override
+  String get posEmptyCart =>
+      'Le panier est vide. Ajoutez un produit pour commencer.';
+
+  @override
+  String get posCustomer => 'Client';
+
+  @override
+  String get posPriceTier => 'Tarif';
+
+  @override
+  String get priceTierRetail => 'Détail';
+
+  @override
+  String get priceTierSemiWholesale => 'Demi-gros';
+
+  @override
+  String get priceTierWholesale => 'Gros';
+
+  @override
+  String get priceTierCarton => 'Carton';
+
+  @override
+  String get posQuantity => 'Quantité';
+
+  @override
+  String get posRemove => 'Retirer';
+
+  @override
+  String get posDiscountPercent => 'Remise globale';
+
+  @override
+  String get posDiscount => 'Remise';
+
+  @override
+  String get posPaymentMethod => 'Mode de paiement';
+
+  @override
+  String get posPaidAmount => 'Montant encaissé';
+
+  @override
+  String get posCreditHint =>
+      'Laissez vide pour une vente à crédit. Un client est alors obligatoire.';
+
+  @override
+  String get posPayFull => 'Régler le total';
+
+  @override
+  String get posValidate => 'Valider la vente';
+
+  @override
+  String get posSelectProduct => 'Choisir un produit';
+
+  @override
+  String get posNoProducts => 'Aucun produit disponible';
+
+  @override
+  String get posNoPaymentMethods =>
+      'Aucun mode de paiement actif. Vérifiez les données de référence.';
+
+  @override
+  String get posWholeQuantityRequired =>
+      'Cette unité n\'accepte que des quantités entières.';
+
+  @override
+  String posSaved(String number) {
+    return 'Vente $number enregistrée';
+  }
+
+  @override
+  String get customerNew => 'Nouveau client';
+
+  @override
+  String get customerEdit => 'Modifier le client';
+
+  @override
+  String get customerEmpty => 'Aucun client';
+
+  @override
+  String get customerEmptyBody =>
+      'Ajoutez un client pour suivre ses ventes à crédit et son solde.';
+
+  @override
+  String get customerNoPhone => 'Aucun téléphone';
+
+  @override
+  String get customerCreditLimit => 'Limite de crédit';
+
+  @override
+  String get supplierNew => 'Nouveau fournisseur';
+
+  @override
+  String get supplierEdit => 'Modifier le fournisseur';
+
+  @override
+  String get supplierEmpty => 'Aucun fournisseur';
+
+  @override
+  String get supplierEmptyBody =>
+      'Ajoutez un fournisseur pour suivre les achats et les règlements.';
+
+  @override
+  String get supplierCompany => 'Société';
+
+  @override
+  String get partyName => 'Nom';
+
+  @override
+  String get partyPhone => 'Téléphone';
+
+  @override
+  String get partyCity => 'Ville';
+
+  @override
+  String get partyBalance => 'Solde';
+
+  @override
+  String get partyHistory => 'Historique des opérations';
+
+  @override
+  String get partyNoHistory => 'Aucune opération enregistrée';
+
+  @override
+  String get purchaseNew => 'Nouvel achat';
+
+  @override
+  String get purchaseEmpty => 'Aucun achat';
+
+  @override
+  String get purchaseEmptyBody =>
+      'Les commandes et réceptions fournisseurs apparaîtront ici.';
+
+  @override
+  String get purchaseNoSupplier => 'Sans fournisseur';
+
+  @override
+  String get purchaseAddProduct => 'Ajouter un produit';
+
+  @override
+  String get purchaseUnitCost => 'Coût unitaire';
+
+  @override
+  String get purchaseReceive => 'Réceptionner le solde';
+
+  @override
+  String get purchaseReceived =>
+      'Marchandises réceptionnées et stock mis à jour';
+
+  @override
+  String get purchasePay => 'Régler';
+
+  @override
+  String get purchaseOrdered => 'Commandé';
+
+  @override
+  String get purchasePartial => 'Partiellement reçu';
+
+  @override
+  String get purchaseReceivedStatus => 'Reçu';
+
+  @override
+  String get purchaseCancelTitle => 'Annuler l\'achat';
+
+  @override
+  String get purchaseCancelReason => 'Motif obligatoire';
+
+  @override
+  String get purchaseInvalidLine =>
+      'Vérifiez le produit, la quantité et le coût.';
+
+  @override
+  String get purchaseInvalidPayment => 'Le montant du règlement est invalide.';
 
   @override
   String get emptyProductsTitle => 'Aucun produit';
@@ -153,6 +378,24 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get dashboardSalesPending =>
       'Les indicateurs de ventes, bénéfices et créances s\'activeront en phase 4, quand les ventes existeront réellement.';
+
+  @override
+  String get dashboardSales => 'Activité commerciale';
+
+  @override
+  String get dashboardTurnover => 'Chiffre d\'affaires';
+
+  @override
+  String get dashboardCollected => 'Encaissé net';
+
+  @override
+  String get dashboardReceivables => 'Créances clients';
+
+  @override
+  String get dashboardGrossMargin => 'Marge brute';
+
+  @override
+  String get dashboardSupplierDebt => 'Dettes fournisseurs';
 
   @override
   String get dashboardNoProducts => 'Aucun produit enregistré pour le moment.';
@@ -749,4 +992,295 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lockedFeature => 'Non disponible';
+
+  @override
+  String get cashOpen => 'Ouvrir la caisse';
+
+  @override
+  String get cashClose => 'Fermer la caisse';
+
+  @override
+  String get cashClosed => 'Caisse fermée';
+
+  @override
+  String get cashNoSession => 'Aucune caisse ouverte';
+
+  @override
+  String get cashNoSessionBody =>
+      'Ouvrez une session pour enregistrer les mouvements en espèces.';
+
+  @override
+  String get cashOpeningFund => 'Fond de caisse';
+
+  @override
+  String get cashExpected => 'Solde théorique';
+
+  @override
+  String get cashCounted => 'Montant compté';
+
+  @override
+  String get cashDifference => 'Écart';
+
+  @override
+  String get cashDeposit => 'Entrée manuelle';
+
+  @override
+  String get cashWithdrawal => 'Sortie manuelle';
+
+  @override
+  String get cashMovement => 'Mouvement de caisse';
+
+  @override
+  String get cashHistory => 'Historique des sessions';
+
+  @override
+  String get expenseNew => 'Nouvelle dépense';
+
+  @override
+  String get expenseEmpty => 'Aucune dépense';
+
+  @override
+  String get expenseEmptyBody => 'Les dépenses enregistrées apparaîtront ici.';
+
+  @override
+  String get expenseCategory => 'Catégorie';
+
+  @override
+  String get expenseMethod => 'Mode de paiement';
+
+  @override
+  String get expenseDescription => 'Description';
+
+  @override
+  String get financeAmount => 'Montant';
+
+  @override
+  String get financeNote => 'Note (facultatif)';
+
+  @override
+  String get financeSave => 'Enregistrer';
+
+  @override
+  String get financeReports => 'Rapports financiers';
+
+  @override
+  String get financeSales => 'Ventes';
+
+  @override
+  String get financePurchases => 'Achats reçus';
+
+  @override
+  String get financeExpenses => 'Dépenses';
+
+  @override
+  String get financeGrossProfit => 'Marge brute';
+
+  @override
+  String get financeNetResult => 'Résultat après dépenses';
+
+  @override
+  String get financeReceivables => 'Créances clients';
+
+  @override
+  String get financePayables => 'Dettes fournisseurs';
+
+  @override
+  String get documentsTitle => 'Documents commerciaux';
+
+  @override
+  String get documentsEmpty => 'Aucun document';
+
+  @override
+  String get documentsEmptyBody =>
+      'Créez une facture, un devis, un bon ou un reçu à partir des données réelles.';
+
+  @override
+  String get documentNew => 'Nouveau document';
+
+  @override
+  String get documentType => 'Type de document';
+
+  @override
+  String get documentInvoice => 'Facture';
+
+  @override
+  String get documentQuote => 'Devis';
+
+  @override
+  String get documentPurchaseOrder => 'Bon de commande';
+
+  @override
+  String get documentDeliveryNote => 'Bon de livraison';
+
+  @override
+  String get documentReceipt => 'Reçu de paiement';
+
+  @override
+  String get documentNoParty => 'Tiers non renseigné';
+
+  @override
+  String get documentDescription => 'Désignation';
+
+  @override
+  String get documentQuantity => 'Quantité';
+
+  @override
+  String get documentUnitPrice => 'Prix unitaire';
+
+  @override
+  String get documentPreview => 'Aperçu du document';
+
+  @override
+  String get documentNotFound => 'Document introuvable';
+
+  @override
+  String get reportTopProducts => 'Produits les plus vendus';
+
+  @override
+  String get reportFlopProducts => 'Produits les moins vendus';
+
+  @override
+  String get reportQuantity => 'Quantité vendue';
+
+  @override
+  String get reportRevenue => 'Chiffre d’affaires';
+
+  @override
+  String get reportMargin => 'Marge';
+
+  @override
+  String get reportFromDate => 'Du';
+
+  @override
+  String get reportToDate => 'Au';
+
+  @override
+  String get reportAllCategories => 'Toutes les catégories';
+
+  @override
+  String get reportExportXlsx => 'Exporter en XLSX';
+
+  @override
+  String get reportExported => 'Fichier XLSX enregistré';
+
+  @override
+  String get securityUsers => 'Utilisateurs et permissions';
+
+  @override
+  String get securityUsersSubtitle => 'Comptes locaux, rôles et accès';
+
+  @override
+  String get securityUser => 'Utilisateur';
+
+  @override
+  String get securityUserNew => 'Nouvel utilisateur';
+
+  @override
+  String get securityUserEdit => 'Modifier l’utilisateur';
+
+  @override
+  String get securityUserName => 'Nom complet';
+
+  @override
+  String get securityUsername => 'Identifiant (facultatif)';
+
+  @override
+  String get securityUserPin => 'PIN';
+
+  @override
+  String get securityUserNewPin => 'Nouveau PIN (facultatif)';
+
+  @override
+  String get securityRole => 'Rôle';
+
+  @override
+  String get securityUserActive => 'Compte actif';
+
+  @override
+  String get securityUserInvalid =>
+      'Vérifiez le nom et le PIN (4 à 6 chiffres).';
+
+  @override
+  String get securityUserSaved => 'Utilisateur enregistré';
+
+  @override
+  String get securityRoleAdmin => 'Administrateur';
+
+  @override
+  String get securityRoleManager => 'Gérant';
+
+  @override
+  String get securityRoleCashier => 'Caissier';
+
+  @override
+  String get securityRoleEmployee => 'Employé';
+
+  @override
+  String get securityAudit => 'Journal d’audit';
+
+  @override
+  String get securityAuditSubtitle => 'Historique des opérations sensibles';
+
+  @override
+  String get securityAuditSearch =>
+      'Rechercher une action, un utilisateur ou une entité';
+
+  @override
+  String get securitySystem => 'Système';
+
+  @override
+  String get securityBefore => 'Avant';
+
+  @override
+  String get securityAfter => 'Après';
+
+  @override
+  String get backupTitle => 'Sauvegarde et restauration';
+
+  @override
+  String get backupSubtitle => 'Archive vérifiée de toutes les données';
+
+  @override
+  String get backupDescription =>
+      'Créez une archive complète avec manifeste et checksum SHA-256. Une restauration vérifie l’intégrité et conserve automatiquement une copie de sécurité.';
+
+  @override
+  String get backupCreate => 'Créer une sauvegarde';
+
+  @override
+  String get backupCreated => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupRestore => 'Restaurer';
+
+  @override
+  String backupConfirm(String date) {
+    return 'Restaurer la sauvegarde du $date ? Les données actuelles seront remplacées après création d’une copie de sécurité.';
+  }
+
+  @override
+  String get backupRestored => 'Restauration terminée';
+
+  @override
+  String get backupRestartRequired =>
+      'TADBIRI doit redémarrer pour ouvrir la base restaurée.';
+
+  @override
+  String get backupSafetyCopy => 'Copie de sécurité';
+
+  @override
+  String get backupRestart => 'Fermer et redémarrer';
+
+  @override
+  String get licenseInstallationId => 'Identifiant d’installation';
+
+  @override
+  String get licenseCopyInstallationId => 'Copier l’identifiant';
+
+  @override
+  String get licenseInstallationCopied => 'Identifiant copié';
+
+  @override
+  String get licenseRecoveryHelp =>
+      'Pour un changement d’appareil, communiquez ce nouvel identifiant à l’émetteur afin de recevoir un jeton signé de remplacement.';
 }

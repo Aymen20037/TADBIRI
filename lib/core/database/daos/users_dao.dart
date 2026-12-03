@@ -23,11 +23,54 @@ class UsersDao extends DatabaseAccessor<AppDatabase> with _$UsersDaoMixin {
     return (select(users)..where((t) => t.id.equals(id))).getSingleOrNull();
   }
 
+  Future<User?> findActiveById(String id) {
+    return (select(users)..where(
+          (t) =>
+              t.id.equals(id) & t.isActive.equals(true) & t.deletedAt.isNull(),
+        ))
+        .getSingleOrNull();
+  }
+
+  Future<User?> findByUsername(String username) {
+    return (select(users)..where(
+          (t) => t.username.lower().equals(username.trim().toLowerCase()),
+        ))
+        .getSingleOrNull();
+  }
+
   Future<List<User>> allActive() {
-    return (select(users)..where((t) => t.isActive.equals(true))).get();
+    return (select(users)
+          ..where((t) => t.isActive.equals(true) & t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.asc(t.fullName)]))
+        .get();
+  }
+
+  Future<List<User>> allUsers() {
+    return (select(users)
+          ..where((t) => t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.asc(t.fullName)]))
+        .get();
   }
 
   Future<void> insertUser(UsersCompanion user) => into(users).insert(user);
+
+  Future<void> updateProfile({
+    required String userId,
+    required String fullName,
+    required String? username,
+    required String role,
+    required bool isActive,
+  }) {
+    return (update(users)..where((t) => t.id.equals(userId))).write(
+      UsersCompanion(
+        fullName: Value(fullName),
+        username: Value(username),
+        role: Value(role),
+        isActive: Value(isActive),
+        updatedAt: Value(DateTime.now().millisecondsSinceEpoch),
+      ),
+    );
+  }
 
   Future<void> replacePin({
     required String userId,

@@ -11,10 +11,21 @@ abstract final class Routes {
   // Onglets principaux.
   static const String dashboard = '/dashboard';
   static const String sales = '/sales';
+  static const String pos = '/sales/new';
   static const String products = '/products';
   static const String inventory = '/inventory';
   static const String inventorySession = '/inventory/session';
   static const String more = '/more';
+  static const String purchases = '/purchases';
+  static const String customers = '/customers';
+  static const String suppliers = '/suppliers';
+  static const String cash = '/cash';
+  static const String expenses = '/expenses';
+  static const String reports = '/reports';
+  static const String documents = '/documents';
+  static const String users = '/security/users';
+  static const String audit = '/security/audit';
+  static const String backup = '/security/backup';
 
   // Parametres.
   static const String settings = '/settings';

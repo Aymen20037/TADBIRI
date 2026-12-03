@@ -16,9 +16,9 @@ arabe (LTR/RTL), Android et iOS.
 | 1 — Socle applicatif | projet Flutter, thème, localisation fr/ar, navigation, base Drift v1, value objects, tests | ✅ terminé |
 | 2 — Onboarding | identité visuelle, licence, configuration commerce, PIN, tableau de bord réel, réglages | ✅ terminé |
 | 3 — Catalogue & stock | produits, variantes, catégories, unités, mouvements, alertes, inventaire | ✅ terminé |
-| 4 — Opérations | POS, ventes, paiements, achats, clients, fournisseurs, créances | ⏳ prochaine étape |
-| 5 — Finance | caisse, dépenses, factures/devis/reçus PDF, rapports | ⏳ |
-| 6 — Sécurité & commercialisation | utilisateurs/permissions, audit, sauvegarde, builds | ⏳ |
+| 4 — Opérations | POS, ventes, paiements, achats, clients, fournisseurs, créances | ✅ terminé |
+| 5 — Finance | caisse, dépenses, factures/devis/reçus PDF, rapports | ✅ |
+| 6 — Sécurité & commercialisation | utilisateurs/permissions, audit, sauvegarde, builds | ✅ fonctionnel |
 
 ### Ce qui fonctionne réellement aujourd'hui
 
@@ -27,30 +27,45 @@ arabe (LTR/RTL), Android et iOS.
 - **Parcours de première ouverture** : langue → informations du commerce → création du PIN → activation
   de la licence → tableau de bord. Chaque étape est enregistrée en base dès sa validation.
 - **Licence** : jetons signés **Ed25519**, vérifiés hors ligne, avec liaison possible à l'installation et
-  date d'expiration. La clé privée n'est jamais dans l'application (`tools/license_tool.dart`).
+  date d'expiration. L'identifiant d'installation est affichable et copiable, et le parcours de récupération
+  après changement d'appareil est documenté. La clé privée n'est jamais dans l'application
+  (`tools/license_tool.dart`).
 - **Sécurité locale** : PIN **PBKDF2-HMAC-SHA256** (100 000 itérations, sel par compte), verrouillage
-  progressif après 5 échecs (30 s → 15 min), écran de verrouillage au démarrage, changement de PIN.
+  progressif après 5 échecs (30 s → 15 min), écran de verrouillage au démarrage, changement de PIN,
+  comptes administrateur/gérant/caissier/employé et permissions effectives sur la navigation.
+- **Administration et traçabilité** : création, modification, désactivation et réinitialisation du PIN
+  des utilisateurs, protection du dernier administrateur et journal d'audit consultable/recherchable.
+- **Sauvegarde/restauration** : archive `.tdbk` cohérente et vérifiable (manifest, SHA-256, contrôle
+  d'intégrité SQLite), copie de sécurité automatique et test réel sauvegarder → modifier → restaurer.
 - **Catalogue** : produits avec 4 niveaux de prix, photo, code-barres (avec scan caméra), carton,
   variantes taille/couleur, catégories, unités personnalisées, recherche et filtres rupture/stock faible.
 - **Stock** : grand livre de mouvements (entrée, sortie, ajustement, perte) écrit **dans la même
   transaction** que le cache de stock ; inventaire avec clôture générant un mouvement par écart ;
   import CSV avec détection des colonnes par en-tête et aperçu avant import.
-- **Tableau de bord réel** : nombre de produits, valeur du stock au **CUMP**, ruptures, stock faible —
-  calculés par SQL sur vos données. Les indicateurs de ventes restent explicitement en phase 4.
+- **Noyau des opérations commerciales** : ventes atomiques avec lignes, stock et paiements ; ventes à
+  crédit et encaissements ultérieurs ; annulations compensatoires ; commandes, réceptions partielles,
+  avances/paiements fournisseurs et CUMP. L'onglet Ventes affiche un historique réel et ouvre un POS
+  fonctionnel (recherche nom/code-barres, variantes, panier, quantités, tarifs, client, remise et
+  paiement). Les écrans clients, fournisseurs et achats donnent accès aux soldes, historiques,
+  commandes, réceptions et règlements réels.
+- **Tableau de bord réel** : catalogue, valeur du stock au **CUMP**, chiffre d'affaires, encaissements
+  nets, créances, marge brute et dettes fournisseurs — calculés par SQL sur vos données.
 - **Langue** : français ⇄ arabe persisté, **RTL complet** (mise en page, icônes directionnelles) et
   polices embarquées (Inter / Noto Sans Arabic). Un nom de produit arabe s'affiche correctement même
   dans une interface française.
-- **Base de données v3** : 16 tables, contraintes FK actives, index uniques partiels sur codes-barres,
-  **migrations v1 → v2 → v3 testées** avec conservation des données.
+- **Base de données v7** : 28 tables, contraintes FK et métier, garde-fou d'immutabilité des ventes,
+  index Phase 6 et **migrations v1/v2/v3/v4/v5/v6 → v7 testées** avec conservation des données.
 - **Réglages** : commerce (nom, adresse, ICE/RC/IF/patente), langue, sécurité, licence, à propos.
 - **Montants et quantités exacts** : `Money` (centimes) et `Quantity` (milli-unités), saisie tolérante
   (virgule, chiffres arabo-indiens), arrondis centralisés.
-- **127 tests** : valeurs, base de données, migrations v1→v3, licence (signature falsifiée, contenu
+- **196 tests** : valeurs, base de données, migrations v1/v2/v3/v4/v5/v6→v7, licence (signature falsifiée, contenu
   modifié, expirée, autre appareil), PIN (verrouillage), parcours d'onboarding piloté, catalogue et
-  stock (mouvements transactionnels, cohérence grand livre/cache, inventaire, import CSV), localisation
-  (parité FR/AR, RTL) et 8 captures de référence.
+  stock, ventes/achats transactionnels et concurrents, CUMP, paiements, historique réel des ventes,
+  permissions, administration des comptes, sauvegarde/restauration, localisation (parité FR/AR, RTL)
+  et 8 captures de référence.
 - **Build Android** : APK debug produit avec succès par la toolchain locale, plugins natifs compris
-  (caméra, galerie, sélecteur de fichiers).
+  (caméra, galerie, sélecteur de fichiers). La signature AAB de production lit des secrets externes
+  via `android/key.properties` ; les CI Android et iOS sont préparées dans `.github/workflows/`.
 
 Les modules non développés affichent un état vide **explicite** avec leur phase. Aucun faux chiffre,
 aucun bouton inactif présenté comme fonctionnel.

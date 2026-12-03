@@ -56,6 +56,7 @@ class StockMovement {
     this.note,
     this.referenceType,
     this.referenceId,
+    this.unitCostCentimes,
   });
 
   final String id;
@@ -71,6 +72,9 @@ class StockMovement {
   final String? note;
   final String? referenceType;
   final String? referenceId;
+
+  /// Cout unitaire a l'entree (renseigne pour les receptions d'achat).
+  final int? unitCostCentimes;
 
   bool get isEntry => qtyDeltaMilli > 0;
 }

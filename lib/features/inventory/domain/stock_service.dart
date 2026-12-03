@@ -67,6 +67,8 @@ class StockService {
     String? note,
     int? unitCostCentimes,
     bool allowNegative = true,
+    String? referenceType,
+    String? referenceId,
   }) async {
     final magnitude = quantity.milli.abs();
     if (magnitude == 0) {
@@ -118,6 +120,8 @@ class StockService {
         unitCostCentimes: Value(unitCostCentimes),
         reason: Value(reason),
         note: Value(note),
+        referenceType: Value(referenceType),
+        referenceId: Value(referenceId),
         userId: Value(_userId),
       ),
     );

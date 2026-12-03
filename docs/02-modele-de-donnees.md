@@ -169,7 +169,7 @@ introduite en migration — c'est un point d'extension documenté, pas un oubli.
   (traçé par `payments` + `audit_logs`).
 - Correction = **annulation** (`cancelled`) : la vente d'origine reste visible avec son motif, et des
   mouvements compensatoires sont créés (stock + caisse). Aucune ligne supprimée.
-- Garde-fou base de données (Phase 4) : trigger `BEFORE UPDATE ON sales` qui refuse la modification de
+- Garde-fou base de données : trigger `BEFORE UPDATE ON sales` qui refuse la modification de
   `total_centimes`, `subtotal_centimes`, `sold_at` quand `OLD.status = 'validated'`.
 
 ---
@@ -179,7 +179,7 @@ introduite en migration — c'est un point d'extension documenté, pas un oubli.
 ### `purchases`
 `id`, `number` UNIQUE (`A-2026-000045`), `supplier_id` FK NULL, `user_id`, `status`
 (`draft`,`ordered`,`partially_received`,`received`,`cancelled`), `subtotal_centimes`,
-`discount_centimes`, `total_centimes`, `paid_centimes`, `due_centimes`, `note`,
+`discount_centimes`, `total_centimes`, `received_total_centimes`, `paid_centimes`, `due_centimes`, `note`,
 `ordered_at`, `received_at`, `business_date`, `created_at`, `updated_at`,
 `cancelled_at`, `cancelled_by`, `cancel_reason`.
 
@@ -190,6 +190,9 @@ introduite en migration — c'est un point d'extension documenté, pas un oubli.
 > La **réception** est l'événement comptable : c'est elle qui crée les `stock_movements` (type
 > `purchase_in`) et recalcule le CUMP. Une commande non reçue ne touche ni le stock ni le coût.
 > Réception partielle : `qty_received_milli` < `qty_ordered_milli` ⇒ statut `partially_received`.
+> Elle seule fait aussi naître la dette : `received_total_centimes` valorise les quantités reçues et
+> `due_centimes = max(received_total_centimes - paid_centimes, 0)`. Un paiement antérieur est une
+> avance fournisseur ; le solde fournisseur devient alors négatif jusqu'à réception ou remboursement.
 
 ---
 
@@ -449,16 +452,19 @@ Inventaire: open ──close──► closed   (génère gains/pertes)
 | **v1** | 05/11/2026 | `units`, `categories`, `tax_rates`, `payment_methods`, `expense_categories`, `numbering_sequences`, `shop_settings`, `app_kv`, `products`, `product_variants` | livrée |
 | **v2** | 09/11/2026 | + `users`, `licenses`, `audit_logs` (sécurité, licence, audit) | livrée |
 | **v3** | 09/11/2026 | + `stock_movements`, `inventory_sessions`, `inventory_entries` (catalogue et stock) | livrée |
+| **v4** | 13/11/2026 | + opérations commerciales : tiers, ventes, achats, paiements | livrée |
+| **v5** | 18/11/2026 | + caisse, dépenses et documents commerciaux | livrée |
+| **v6** | 20/11/2026 | instantanés documentaires complets et index financiers | livrée |
+| **v7** | 02/12/2026 | index de sécurité, audit, ventes, achats et paiements pour la Phase 6 | livrée |
 
 **Migrations** : additives à chaque étape (création de tables + index, aucune colonne existante
 modifiée), donc sans perte de données. Elles sont **testées automatiquement** :
 
-- `drift_schemas/drift_schema_v1.json`, `_v2.json` et `_v3.json` sont versionnés dans Git : ils permettent
+- `drift_schemas/drift_schema_v1.json` à `_v7.json` sont versionnés dans Git : ils permettent
   de reconstituer une base d'ancienne version, ce qui est indispensable pour tester une migration ;
 - `test/generated_migrations/` contient le vérificateur généré par `drift_dev schema generate` ;
-- `test/database/migration_test.dart` vérifie trois choses : (a) une base v1 atteint le schéma courant,
-  (b) les données existantes (unités, catégories, produits avec leurs prix et leur CUMP) **survivent**
-  à la migration, (c) une base v2 migre vers v3 en conservant le catalogue et son stock.
+- `test/database/migration_test.dart` vérifie qu'une base v1 à v6 atteint le schéma v7 et que les
+  données existantes (unités, catégories, produits, prix, CUMP et stock) **survivent** aux migrations.
 
 Commande de régénération après une nouvelle migration :
 

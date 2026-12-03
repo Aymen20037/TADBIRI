@@ -29,6 +29,7 @@ class Product {
     this.priceCartonCentimes,
     this.imagePath,
     this.isActive = true,
+    this.allowsDecimals = true,
   });
 
   final String id;
@@ -39,6 +40,7 @@ class Product {
   final String? categoryName;
   final String unitId;
   final String unitSymbol;
+  final bool allowsDecimals;
   final String? barcode;
   final String? barcodeCarton;
   final int? unitsPerCarton;

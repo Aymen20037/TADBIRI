@@ -111,9 +111,11 @@ class AuthService {
   }
 
   /// Verifie un PIN. Ne leve jamais : retourne toujours un resultat explicite.
-  Future<AuthAttempt> verifyPin(String pin) async {
+  Future<AuthAttempt> verifyPin(String pin, {String? userId}) async {
     final now = _clock();
-    final user = await _usersDao.findActiveAdmin();
+    final user = userId == null
+        ? await _usersDao.findActiveAdmin()
+        : await _usersDao.findActiveById(userId);
     if (user == null) {
       return const AuthAttempt.noUser();
     }

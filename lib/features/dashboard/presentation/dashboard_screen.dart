@@ -127,16 +127,62 @@ class _DashboardBody extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.dashboardSalesPending,
-                style: theme.textTheme.bodyMedium,
+        Text(l10n.dashboardSales, style: theme.textTheme.titleMedium),
+        const SizedBox(height: AppSpacing.xs),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: StatTile(
+                label: l10n.dashboardTurnover,
+                value: Money(data.turnoverCentimes).format(symbol: currency),
+                icon: Icons.point_of_sale_outlined,
               ),
-              const SizedBox(height: AppSpacing.sm),
-              PhaseChip(label: l10n.phaseChip(4)),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: StatTile(
+                label: l10n.dashboardCollected,
+                value: Money(data.collectedCentimes).format(symbol: currency),
+                icon: Icons.payments_outlined,
+                accent: AppColors.success,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: StatTile(
+                label: l10n.dashboardReceivables,
+                value: Money(data.receivablesCentimes).format(symbol: currency),
+                icon: Icons.schedule_outlined,
+                accent: AppColors.warning,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: StatTile(
+                label: l10n.dashboardGrossMargin,
+                value: Money(data.grossMarginCentimes).format(symbol: currency),
+                icon: Icons.trending_up_outlined,
+                accent: AppColors.success,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AppCard(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(l10n.dashboardSupplierDebt),
+              Text(
+                Money(data.supplierDebtCentimes).format(symbol: currency),
+                style: theme.textTheme.titleMedium,
+              ),
             ],
           ),
         ),

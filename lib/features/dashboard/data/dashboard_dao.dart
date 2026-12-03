@@ -29,12 +29,31 @@ class DashboardDao extends DatabaseAccessor<AppDatabase>
         COALESCE(SUM(CASE WHEN v.stock_milli > 0
                            AND p.min_stock_milli > 0
                            AND v.stock_milli <= p.min_stock_milli
-                         THEN 1 ELSE 0 END), 0) AS low_stock
+                         THEN 1 ELSE 0 END), 0) AS low_stock,
+        (SELECT COALESCE(SUM(total_centimes), 0) FROM sales
+          WHERE status = 'validated') AS turnover,
+        (SELECT COALESCE(SUM(CASE WHEN direction = 'in'
+          THEN amount_centimes ELSE -amount_centimes END), 0)
+          FROM payments WHERE sale_id IS NOT NULL) AS collected,
+        (SELECT COALESCE(SUM(due_centimes), 0) FROM sales
+          WHERE status = 'validated') AS receivables,
+        (SELECT COALESCE(SUM(total_centimes - tax_centimes - cost_total_centimes), 0)
+          FROM sales WHERE status = 'validated') AS gross_margin,
+        (SELECT COALESCE(SUM(CASE
+          WHEN received_total_centimes > paid_centimes
+          THEN received_total_centimes - paid_centimes ELSE 0 END), 0)
+          FROM purchases WHERE status <> 'cancelled') AS supplier_debt
       FROM product_variants v
       JOIN products p ON p.id = v.product_id
       WHERE v.is_active = 1 AND p.track_stock = 1 AND p.deleted_at IS NULL
       ''',
-      readsFrom: {products, productVariants},
+      readsFrom: {
+        products,
+        productVariants,
+        attachedDatabase.sales,
+        attachedDatabase.purchases,
+        attachedDatabase.payments,
+      },
     ).get();
 
     if (rows.isEmpty) {
@@ -50,6 +69,11 @@ class DashboardDao extends DatabaseAccessor<AppDatabase>
       ),
       outOfStockCount: row.read<int>('out_of_stock'),
       lowStockCount: row.read<int>('low_stock'),
+      turnoverCentimes: row.read<int>('turnover'),
+      collectedCentimes: row.read<int>('collected'),
+      receivablesCentimes: row.read<int>('receivables'),
+      grossMarginCentimes: row.read<int>('gross_margin'),
+      supplierDebtCentimes: row.read<int>('supplier_debt'),
     );
   }
 }

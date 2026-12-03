@@ -264,3 +264,27 @@ bénéfice de sécurité démontrable.
 (chiffrement de la base, clé de synchronisation). Décision réversible, documentée pour ne pas laisser
 croire que la sécurité est « déjà terminée ».
 
+---
+
+## ADR-23 — Permissions locales centralisées et rôles fixes en V1
+
+**Décision** : les rôles `admin`, `manager`, `cashier` et `employee` utilisent une matrice de permissions
+centralisée. La navigation refuse les routes non autorisées et les écrans n'affichent que les modules
+accessibles. Les mots de passe restent des PIN PBKDF2 propres à chaque compte.
+**Pourquoi** : une matrice unique évite que chaque écran interprète différemment un rôle. Des rôles
+configurables augmenteraient fortement la complexité sans besoin validé pour la V1 hors ligne.
+**Conséquence** : toute nouvelle route sensible doit déclarer sa permission dans le routeur. Le dernier
+administrateur ne peut pas être désactivé ou rétrogradé.
+
+---
+
+## ADR-24 — Identités de signature absentes du dépôt
+
+**Décision** : le build Android release lit le keystore et ses mots de passe dans
+`android/key.properties`; la CI reçoit ces valeurs par secrets. Les certificats Apple restent dans
+l'environnement macOS de publication. Aucun secret ni keystore de production n'est généré ou versionné.
+**Pourquoi** : l'identité de signature appartient à l'éditeur et conditionne toutes les mises à jour
+futures. Une clé improvisée ou commise dans Git serait un risque commercial irréversible.
+**Conséquence** : l'APK debug reste générable localement ; l'AAB signé et l'archive iOS nécessitent les
+identités officielles du propriétaire.
+

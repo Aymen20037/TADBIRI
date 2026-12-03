@@ -17,7 +17,7 @@ void main() {
     await database.close();
   });
 
-  test('le schema v1 cree les donnees de reference', () async {
+  test('le schema courant cree les donnees de reference', () async {
     final units = await database.select(database.units).get();
     expect(units.length, 7);
     expect(
@@ -158,4 +158,86 @@ void main() {
     final rows = await database.select(database.appKv).get();
     expect(rows.length, 1, reason: 'une cle = une ligne');
   });
+
+  test('une base neuve cree les index et le garde-fou des ventes', () async {
+    final objects = await database
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type IN ('index', 'trigger')",
+        )
+        .get();
+    final names = objects.map((row) => row.read<String>('name')).toSet();
+
+    expect(names, contains('idx_sales_status'));
+    expect(names, contains('idx_purchases_supplier'));
+    expect(names, contains('idx_payments_supplier'));
+    expect(names, contains('trg_sales_immutable_totals'));
+  });
+
+  test('une vente validee refuse la modification de ses totaux', () async {
+    await database
+        .into(database.sales)
+        .insert(
+          SalesCompanion.insert(
+            id: 'sale_immutable',
+            number: 'V-2026-000001',
+            subtotalCentimes: const Value(1000),
+            totalCentimes: const Value(1000),
+            dueCentimes: const Value(1000),
+            soldAt: 1,
+            businessDate: 20261113,
+          ),
+        );
+
+    await expectLater(
+      database.customStatement(
+        'UPDATE sales SET subtotal_centimes = 999 '
+        "WHERE id = 'sale_immutable'",
+      ),
+      throwsA(anything),
+    );
+  });
+
+  test(
+    'les paiements exigent un mode existant et un montant positif',
+    () async {
+      PaymentsCompanion payment({
+        required String id,
+        required String methodId,
+        required int amountCentimes,
+      }) => PaymentsCompanion.insert(
+        id: id,
+        number: 'P-$id',
+        direction: 'in',
+        methodId: methodId,
+        amountCentimes: amountCentimes,
+        occurredAt: 1,
+        businessDate: 20261113,
+      );
+
+      await expectLater(
+        database
+            .into(database.payments)
+            .insert(
+              payment(
+                id: 'invalid_method',
+                methodId: 'missing',
+                amountCentimes: 100,
+              ),
+            ),
+        throwsA(anything),
+      );
+      await expectLater(
+        database
+            .into(database.payments)
+            .insert(
+              payment(
+                id: 'invalid_amount',
+                methodId: 'pm_cash',
+                amountCentimes: 0,
+              ),
+            ),
+        throwsA(anything),
+      );
+    },
+  );
 }
