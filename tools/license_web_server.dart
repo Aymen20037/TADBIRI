@@ -1,7 +1,8 @@
-// TADBIRI License Manager — interface web locale (premier increment).
+// TADBIRI License Manager — interface web locale (premier + second
+// increment).
 //
-// Serveur HTTP local uniquement (ADR-28) : un navigateur ne peut pas lire
-// le fichier SQLite `tadbiri-admin.db` ni la cle privee
+// Serveur HTTP local uniquement (ADR-28, ADR-29) : un navigateur ne peut
+// pas lire le fichier SQLite `tadbiri-admin.db` ni la cle privee
 // `.keys/license_private.key`. Ce serveur, lance sur le PC de
 // l'administrateur, sert l'interface web statique (`tools/web/`) et une
 // petite API JSON ; il reutilise le code existant sans le reecrire :
@@ -19,15 +20,15 @@
 // - session web par cookie HttpOnly (en memoire, 8 h), distincte de la
 //   session fichier du CLI (`<base>.session`) ;
 // - le jeton complet d'une licence n'est renvoye que dans la reponse
-//   immediate d'emission (pour telecharger le fichier .tdbl) ; les listes
-//   ne contiennent que la version masquee, jamais le jeton, jamais la cle
-//   privee, jamais un mot de passe.
+//   immediate d'emission ou de transfert (pour telecharger le fichier
+//   .tdbl) ; les listes ne contiennent que la version masquee, jamais le
+//   jeton, jamais la cle privee, jamais un mot de passe.
 //
 // Premier increment : connexion, tableau de bord, clients (liste + ajout),
 // commandes (liste + ajout + paiement), licences (liste + emission avec
 // telechargement .tdbl + verification), prix actuel et historique.
-// Transfert, export CSV et sauvegarde/restauration restent en CLI pour
-// l'instant (second increment).
+// Second increment (ADR-29) : transfert d'appareil, export CSV,
+// sauvegarde et restauration, versions de l'application.
 //
 // Voir `docs/08-license-manager-web.md`.
 import 'dart:convert';
@@ -59,6 +60,19 @@ final class _WebSession {
   bool get isExpired => DateTime.now().toUtc().isAfter(expiresAt);
 }
 
+/// Resultat d'une lecture multipart : champs texte + premier fichier.
+final class _MultipartUpload {
+  const _MultipartUpload({
+    required this.fields,
+    required this.fileBytes,
+    required this.fileName,
+  });
+
+  final Map<String, String> fields;
+  final List<int>? fileBytes;
+  final String? fileName;
+}
+
 /// Serveur web du License Manager.
 ///
 /// Une instance = une base administrative ouverte (la meme que le CLI,
@@ -69,17 +83,25 @@ class LicenseWebServer {
   LicenseWebServer({
     required AdminDatabase db,
     String? webDir,
+    String? dbPath,
     Future<SimpleKeyPair> Function()? signingKeyPairLoader,
     LicenseVerifier Function(String installationId)? verifierFactory,
   }) : _db = db,
        _auth = AdminAuth(db),
+       _dbPath = dbPath ?? db.path,
        _webDir = webDir ?? _findWebDir(),
        _signingKeyPairLoader =
            signingKeyPairLoader ?? loadLicenseSigningKeyPair,
        _verifierFactory = verifierFactory;
 
-  final AdminDatabase _db;
-  final AdminAuth _auth;
+  // Non finaux : la restauration ferme la base et la rouvre sur le
+  // fichier restaure ; les sessions web sont alors invalidees.
+  AdminDatabase _db;
+  AdminAuth _auth;
+
+  /// Chemin du fichier de base (`:memory:` pour une base en memoire :
+  /// sauvegarde et restauration sont alors refusees).
+  final String _dbPath;
   final String _webDir;
   final Future<SimpleKeyPair> Function() _signingKeyPairLoader;
   final LicenseVerifier Function(String installationId)? _verifierFactory;
@@ -213,7 +235,31 @@ class LicenseWebServer {
         await _issueLicense(request, username);
       case ('POST', '/api/licenses/verify'):
         await _verifyLicense(request);
+      case ('POST', '/api/licenses/transfer'):
+        await _transferLicense(request, username);
+      case ('GET', '/api/transfers'):
+        _json(request, HttpStatus.ok, {
+          'transfers': _db.listTransfers().map(_transferJson).toList(),
+        });
+      case ('GET', '/api/backup'):
+        await _downloadBackup(request);
+      case ('POST', '/api/restore'):
+        await _restoreBackup(request);
+      case ('GET', '/api/releases'):
+        _json(request, HttpStatus.ok, {
+          'releases': _db.listReleases().map(_releaseJson).toList(),
+        });
+      case ('POST', '/api/releases'):
+        await _createRelease(request);
       default:
+        if (method == 'GET' && path.startsWith('/api/export/')) {
+          await _exportCsv(request, path.substring('/api/export/'.length));
+          return;
+        }
+        if (method == 'GET' && path.startsWith('/api/licenses/')) {
+          await _licenseDetail(request, path.substring('/api/licenses/'.length));
+          return;
+        }
         if (method == 'POST' &&
             path.startsWith('/api/orders/') &&
             path.endsWith('/pay')) {
@@ -523,6 +569,244 @@ class LicenseWebServer {
     });
   }
 
+  // -------------------------------------------------------------------------
+  // Second increment (ADR-29) : transfert, export CSV, sauvegarde /
+  // restauration, versions de l'application. Chaque handler reutilise le
+  // code CLI existant (AdminDatabase) sans le reecrire.
+  // -------------------------------------------------------------------------
+
+  /// Transfert d'appareil : nouvelle licence pour le nouvel appareil,
+  /// ancienne licence marquee `transferred`. Le jeton complet de la
+  /// nouvelle licence n'est renvoye qu'ici, pour telecharger le .tdbl.
+  Future<void> _transferLicense(HttpRequest request, String username) async {
+    final body = await _readJson(request);
+    final licenseId = _optionalString(body, 'licenseId');
+    final newInstallationId = _optionalString(body, 'newInstallationId');
+    final reason = _optionalString(body, 'reason');
+    if (licenseId == null || licenseId.isEmpty) {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Licence requise.',
+      });
+      return;
+    }
+    if (newInstallationId == null || newInstallationId.isEmpty) {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Nouvel identifiant d\'installation requis.',
+      });
+      return;
+    }
+    try {
+      final keyPair = await _signingKeyPairLoader();
+      final result = await _db.transferLicense(
+        licenseId: licenseId,
+        newInstallationId: newInstallationId,
+        keyPair: keyPair,
+        reason: reason,
+        adminUsername: username,
+        verifyWith: _verifierFactory == null
+            ? null
+            : (id) => _verifierFactory(id),
+      );
+      _json(request, HttpStatus.created, {
+        'oldLicenseId': licenseId,
+        'licenseId': result.license.id,
+        'newInstallationId': newInstallationId,
+        'updatesUntil': _isoDate(result.license.updatesUntil),
+        'token': result.token,
+        'tokenMasked': result.license.tokenMasked,
+        'fileName': 'licence-${result.license.id}.tdbl',
+      });
+    } on ArgumentError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    } on StateError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    }
+  }
+
+  /// Detail d'une licence : appareils, journal et transferts associes.
+  /// Le jeton complet n'y figure jamais (version masquee uniquement).
+  Future<void> _licenseDetail(HttpRequest request, String id) async {
+    final license = _db.getLicense(Uri.decodeComponent(id));
+    if (license == null) {
+      _json(request, HttpStatus.notFound, {
+        'error': 'Licence introuvable : $id',
+      });
+      return;
+    }
+    final transfers = _db
+        .listTransfers()
+        .where((t) => t.licenseId == license.id)
+        .map(_transferJson)
+        .toList();
+    _json(request, HttpStatus.ok, {
+      'license': _licenseJson(license),
+      'devices': _db
+          .devicesForLicense(license.id)
+          .map(_deviceJson)
+          .toList(),
+      'events': _db
+          .listEvents(licenseId: license.id)
+          .map(_eventJson)
+          .toList(),
+      'transfers': transfers,
+    });
+  }
+
+  /// Export CSV d'une table (`customers`, `orders` ou `licenses`), meme
+  /// format que le CLI. Les jetons complets ne sont jamais exportes.
+  Future<void> _exportCsv(HttpRequest request, String type) async {
+    final table = switch (type) {
+      'customers' => 'CUSTOMERS',
+      'orders' => 'ORDERS',
+      'licenses' => 'LICENSES',
+      _ => null,
+    };
+    if (table == null) {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Export possible : customers, orders, licenses.',
+      });
+      return;
+    }
+    try {
+      final csv = _db.exportCsv(table);
+      final stamp = _isoDate(DateTime.now().toUtc());
+      _download(
+        request,
+        utf8.encode(csv),
+        'text/csv; charset=utf-8',
+        'export-$type-$stamp.csv',
+      );
+    } on ArgumentError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    }
+  }
+
+  /// Sauvegarde : copie de la base apres controle d'integrite (meme code
+  /// que le CLI), telechargee comme fichier `.db`. Refusee sur une base
+  /// en memoire.
+  Future<void> _downloadBackup(HttpRequest request) async {
+    if (_dbPath == ':memory:') {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Impossible de sauvegarder une base en memoire.',
+      });
+      return;
+    }
+    final stamp = _isoDate(DateTime.now().toUtc());
+    final tmp = await Directory.systemTemp.createTemp('tadbiri-backup-');
+    try {
+      final outPath = '${tmp.path}/sauvegarde-tadbiri-admin-$stamp.db';
+      _db.backupTo(outPath);
+      final bytes = await File(outPath).readAsBytes();
+      _download(
+        request,
+        bytes,
+        'application/octet-stream',
+        'sauvegarde-tadbiri-admin-$stamp.db',
+      );
+    } on StateError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    } finally {
+      try {
+        await tmp.delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  /// Restauration : le fichier `.db` est envoye en multipart (champ
+  /// `backup`), avec une confirmation explicite (champ `confirm` =
+  /// `oui`). Le fichier est controle (integrite + base administrative)
+  /// avant de remplacer la base actuelle, comme dans le CLI. La base
+  /// ouverte est fermee puis rouverte sur le fichier restaure, et
+  /// toutes les sessions web sont invalidees : il faut se reconnecter.
+  Future<void> _restoreBackup(HttpRequest request) async {
+    if (_dbPath == ':memory:') {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Impossible de restaurer une base en memoire.',
+      });
+      return;
+    }
+    final upload = await _readMultipart(request);
+    final confirm = (upload.fields['confirm'] ?? '').trim().toLowerCase();
+    if (confirm != 'oui' && confirm != 'yes' && confirm != 'true') {
+      _json(request, HttpStatus.badRequest, {
+        'error':
+            'Restauration non confirmee : cochez la case de confirmation.',
+      });
+      return;
+    }
+    final fileBytes = upload.fileBytes;
+    if (fileBytes == null || fileBytes.isEmpty) {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Fichier de sauvegarde requis.',
+      });
+      return;
+    }
+    final tmp = await Directory.systemTemp.createTemp('tadbiri-restore-');
+    try {
+      final tmpPath = '${tmp.path}/sauvegarde.db';
+      await File(tmpPath).writeAsBytes(fileBytes);
+      // Controle + copie par le code existant ; en cas d'erreur, la base
+      // actuelle n'est pas touchee : on la rouvre simplement.
+      _db.close();
+      try {
+        AdminDatabase.restoreFrom(tmpPath, _dbPath);
+        _db = AdminDatabase.open(_dbPath);
+        _auth = AdminAuth(_db);
+        _sessions.clear();
+      } catch (e) {
+        _db = AdminDatabase.open(_dbPath);
+        _auth = AdminAuth(_db);
+        rethrow;
+      }
+      _json(request, HttpStatus.ok, {
+        'ok': true,
+        'message':
+            'Base restauree. Reconnectez-vous : la session a ete fermee.',
+      });
+    } on ArgumentError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    } on StateError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    } finally {
+      try {
+        await tmp.delete(recursive: true);
+      } catch (_) {}
+    }
+  }
+
+  /// Versions de l'application : liste et ajout (meme code que le CLI).
+  Future<void> _createRelease(HttpRequest request) async {
+    final body = await _readJson(request);
+    final version = _optionalString(body, 'version');
+    final type = _optionalString(body, 'type');
+    final buildRaw = body['buildNumber'];
+    if (version == null || version.isEmpty) {
+      _json(request, HttpStatus.badRequest, {'error': 'Version requise.'});
+      return;
+    }
+    final buildNumber = buildRaw is num
+        ? buildRaw.toInt()
+        : int.tryParse(buildRaw?.toString() ?? '');
+    if (buildNumber == null) {
+      _json(request, HttpStatus.badRequest, {
+        'error': 'Numero de build requis (entier).',
+      });
+      return;
+    }
+    try {
+      final release = _db.recordAppRelease(
+        version: version,
+        buildNumber: buildNumber,
+        type: type ?? 'release',
+        apkPath: _optionalString(body, 'apkPath'),
+        notes: _optionalString(body, 'notes'),
+      );
+      _json(request, HttpStatus.created, _releaseJson(release));
+    } on ArgumentError catch (e) {
+      _json(request, HttpStatus.badRequest, {'error': e.message});
+    }
+  }
+
   String _resolveOrderId(String ref) {
     final byNumber = _db.getOrderByNumber(ref);
     if (byNumber != null) return byNumber.id;
@@ -607,6 +891,44 @@ class LicenseWebServer {
     };
   }
 
+  Map<String, Object?> _transferJson(LicenseTransfer t) => {
+    'id': t.id,
+    'licenseId': t.licenseId,
+    'oldInstallationId': t.oldInstallationId,
+    'newInstallationId': t.newInstallationId,
+    'reason': t.reason,
+    'transferredAt': _isoDate(t.transferredAt),
+    'adminUsername': t.adminUsername,
+  };
+
+  Map<String, Object?> _deviceJson(AdminDevice d) => {
+    'id': d.id,
+    'licenseId': d.licenseId,
+    'installationId': d.installationId,
+    'status': d.status,
+    'associatedAt': _isoDate(d.associatedAt),
+    'releasedAt': d.releasedAt == null ? null : _isoDate(d.releasedAt!),
+  };
+
+  Map<String, Object?> _eventJson(LicenseEvent e) => {
+    'id': e.id,
+    'licenseId': e.licenseId,
+    'eventType': e.eventType,
+    'detail': e.detail,
+    'createdAt': _isoDate(e.createdAt),
+    'adminUsername': e.adminUsername,
+  };
+
+  Map<String, Object?> _releaseJson(AppRelease r) => {
+    'id': r.id,
+    'version': r.version,
+    'buildNumber': r.buildNumber,
+    'type': r.type,
+    'apkPath': r.apkPath,
+    'createdAt': _isoDate(r.createdAt),
+    'notes': r.notes,
+  };
+
   // -------------------------------------------------------------------------
   // Utilitaires HTTP / JSON
   // -------------------------------------------------------------------------
@@ -641,6 +963,109 @@ class LicenseWebServer {
       ..headers.set(HttpHeaders.cacheControlHeader, 'no-store')
       ..write(jsonEncode(body))
       ..close();
+  }
+
+  /// Reponse de telechargement : octets + `Content-Disposition: attachment`.
+  void _download(
+    HttpRequest request,
+    List<int> bytes,
+    String contentType,
+    String fileName,
+  ) {
+    request.response
+      ..statusCode = HttpStatus.ok
+      ..headers.contentType = ContentType.parse(contentType)
+      ..headers.set(HttpHeaders.cacheControlHeader, 'no-store')
+      ..headers.set(
+        HttpHeaders.contentDisposition,
+        'attachment; filename="$fileName"',
+      )
+      ..headers.contentLength = bytes.length
+      ..add(bytes)
+      ..close();
+  }
+
+  /// Lecture d'un envoi `multipart/form-data` (restauration) sans
+  /// dependance externe. Renvoie les champs texte et le premier fichier.
+  /// Les octets du fichier sont extraits sans decodage texte, pour ne
+  /// pas corrompre une base SQLite.
+  Future<_MultipartUpload> _readMultipart(HttpRequest request) async {
+    final boundary = request.headers.contentType?.parameters['boundary'];
+    if (boundary == null || boundary.isEmpty) {
+      throw ArgumentError('Envoi multipart attendu (fichier .db).');
+    }
+    final bytes = await request.fold<List<int>>(
+      <int>[],
+      (acc, chunk) => acc..addAll(chunk),
+    );
+    const maxBytes = 50 * 1024 * 1024;
+    if (bytes.length > maxBytes) {
+      throw ArgumentError('Fichier trop volumineux (limite : 50 Mo).');
+    }
+    final delimiter = utf8.encode('--$boundary');
+    final fields = <String, String>{};
+    List<int>? fileBytes;
+    String? fileName;
+    var cursor = 0;
+    while (true) {
+      final start = _indexOf(bytes, delimiter, cursor);
+      if (start < 0) break;
+      var partStart = start + delimiter.length;
+      // Derniere limite : `--boundary--`.
+      if (partStart + 2 <= bytes.length &&
+          bytes[partStart] == 45 &&
+          bytes[partStart + 1] == 45) {
+        break;
+      }
+      // Sauter le CRLF apres la limite.
+      if (partStart + 2 <= bytes.length &&
+          bytes[partStart] == 13 &&
+          bytes[partStart + 1] == 10) {
+        partStart += 2;
+      }
+      final headerEnd = _indexOf(
+        bytes,
+        const [13, 10, 13, 10],
+        partStart,
+      );
+      if (headerEnd < 0) break;
+      final headers = latin1.decode(bytes.sublist(partStart, headerEnd));
+      final bodyStart = headerEnd + 4;
+      final next = _indexOf(bytes, delimiter, bodyStart);
+      if (next < 0) break;
+      var bodyEnd = next;
+      // Retirer le CRLF qui precede la limite suivante.
+      if (bodyEnd >= 2 &&
+          bytes[bodyEnd - 2] == 13 &&
+          bytes[bodyEnd - 1] == 10) {
+        bodyEnd -= 2;
+      }
+      final name = RegExp(r'name="([^"]*)"').firstMatch(headers)?.group(1);
+      final file = RegExp(r'filename="([^"]*)"')
+          .firstMatch(headers)
+          ?.group(1);
+      if (name != null) {
+        if (file != null) {
+          fileBytes = bytes.sublist(bodyStart, bodyEnd);
+          fileName = file;
+        } else {
+          fields[name] = utf8.decode(bytes.sublist(bodyStart, bodyEnd)).trim();
+        }
+      }
+      cursor = next;
+    }
+    return _MultipartUpload(fields: fields, fileBytes: fileBytes, fileName: fileName);
+  }
+
+  int _indexOf(List<int> bytes, List<int> pattern, int from) {
+    outer:
+    for (var i = from; i + pattern.length <= bytes.length; i++) {
+      for (var j = 0; j < pattern.length; j++) {
+        if (bytes[i + j] != pattern[j]) continue outer;
+      }
+      return i;
+    }
+    return -1;
   }
 
   String _string(Map<String, Object?> body, String key) =>

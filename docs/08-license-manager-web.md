@@ -1,6 +1,6 @@
-# TADBIRI License Manager — interface web locale (premier incrément)
+# TADBIRI License Manager — interface web locale (premier et second incréments)
 
-**Version :** premier incrément, 2026-12-04 (ADR-28)
+**Version :** second incrément, 2026-12-04 (ADR-28, ADR-29)
 **Outil :** `tools/license_web_server.dart` + interface statique `tools/web/`
 **Base :** la même base administrative que le CLI (`tadbiri-admin.db`),
 jamais versionnée. Le CLI (`tools/license_manager.dart`) continue de
@@ -108,6 +108,44 @@ date d'application optionnelle. L'historique complet est affiché en
 dessous. Changer le prix actuel ne modifie jamais le prix des commandes
 déjà enregistrées ni les licences déjà émises.
 
+### Transfert d'appareil (second incrément)
+
+Sur la page Licences : choisir une licence active, saisir le nouvel
+identifiant d'installation copié sur le nouvel appareil, indiquer un
+motif si besoin, puis « Transférer la licence ». Une nouvelle licence
+est émise pour le nouvel appareil, avec téléchargement immédiat du
+nouveau fichier `.tdbl` (**téléchargez-le tout de suite**, le jeton
+complet n'est renvoyé que dans cette réponse et n'est conservé nulle
+part). L'ancienne licence est marquée « transférée » dans le suivi, et
+l'historique des transferts est affiché en dessous, avec les appareils
+et le journal de chaque licence (cliquer sur l'identifiant d'une licence
+dans la liste).
+
+> ⚠️ En mode hors ligne, l'ancienne licence n'est **pas révoquée à
+> distance** : elle reste techniquement valable sur l'ancien appareil.
+> Le transfert est un suivi administratif (ancienne licence marquée
+> `transferred`, nouvel appareil enregistré, historique conservé), pas
+> une révocation.
+
+### Outils : export, sauvegarde, restauration, versions (second incrément)
+
+- **Export CSV** : boutons Clients, Commandes, Licences. Même format
+  que le CLI (`;` comme séparateur). Les jetons complets ne sont jamais
+  exportés : seule la version masquée figure dans le fichier.
+- **Sauvegarde** : bouton « Télécharger la sauvegarde (.db) ». La base
+  est contrôlée (intégrité SQLite) avant la copie, comme dans le CLI.
+  Conservez le fichier hors du PC, avec la clé privée, jamais dans Git.
+- **Restauration** : choisir un fichier `.db`, cocher la case « Je
+  confirme : la base actuelle sera remplacée », puis « Restaurer la
+  base ». Le fichier est contrôlé (intégrité + base administrative
+  TADBIRI) avant de remplacer la base actuelle ; un fichier invalide est
+  refusé sans toucher à la base. **Après une restauration, la session
+  web est fermée : reconnectez-vous** avec le mot de passe de la base
+  restaurée.
+- **Versions de l'application** : enregistrer une version (numéro,
+  build, type debug/release, chemin de l'APK, notes) et consulter la
+  liste, comme `release add/list` en CLI.
+
 ## 5. API JSON (pour référence)
 
 Toutes les routes `/api/*` sauf `/api/me`, `/api/login` et `/api/setup`
@@ -128,6 +166,13 @@ exigent la session (cookie). Réponses en JSON.
 | `/api/licenses` | GET | Liste des licences (jetons masqués) |
 | `/api/licenses/issue` | POST | Émettre une licence (jeton renvoyé une fois) |
 | `/api/licenses/verify` | POST | Vérifier un jeton |
+| `/api/licenses/transfer` | POST | Transférer une licence (`{licenseId, newInstallationId, reason}` → nouvelle licence, jeton renvoyé une fois) |
+| `/api/licenses/:id` | GET | Détail : licence, appareils, journal, transferts |
+| `/api/transfers` | GET | Historique des transferts |
+| `/api/export/:type` | GET | Export CSV (`customers`, `orders`, `licenses`) en téléchargement |
+| `/api/backup` | GET | Sauvegarde `.db` en téléchargement |
+| `/api/restore` | POST | Restauration (multipart : fichier `backup` + champ `confirm=oui`) |
+| `/api/releases` | GET / POST | Liste / ajout d'une version de l'application |
 
 Erreurs : `401` session requise, `400` données invalides (message en
 français), `423` compte verrouillé, `409` administrateur déjà existant.
@@ -144,22 +189,24 @@ français), `423` compte verrouillé, `409` administrateur déjà existant.
 - Les mots de passe administrateurs sont hashés (PBKDF2), jamais en
   clair, jamais dans une réponse.
 - Le jeton complet d'une licence n'apparaît que dans la réponse
-  immédiate d'émission ; les listes, les exports et les journaux ne
-  contiennent que la version masquée.
+  immédiate d'émission ou de transfert ; les listes, les exports et les
+  journaux ne contiennent que la version masquée.
 - La base administrative, ses sauvegardes (`.db`) et les fichiers
   `.tdbl` sont ignorés par Git (voir `.gitignore`).
 
-## 7. Limites connues (premier incrément)
+## 7. Limites connues (second incrément)
 
-- Transfert d'appareil, export CSV et sauvegarde/restauration ne sont
-  pas encore dans l'interface web : ils restent disponibles en CLI
-  (`docs/06-license-manager.md`) et arrivent dans le second incrément.
+- La taille maximale d'un fichier de restauration est de 50 Mo.
+- Le mot de passe de la base de test et celui de la base réelle sont
+  indépendants : `--db test-admin.db` a son propre administrateur.
 - La session web est en mémoire : redémarrer le serveur déconnecte
   l'administrateur (il suffit de se reconnecter).
+- La restauration ferme toutes les sessions web : après une restauration,
+  il faut se reconnecter avec le mot de passe de la base restaurée.
+  Sauvegarde et restauration sont refusées sur une base en mémoire
+  (tests) : elles exigent un fichier de base.
 - Une seule session par navigateur : ouvrir l'interface dans un second
   navigateur demande une nouvelle connexion.
 - Le serveur est mono-utilisateur local : il n'est pas prévu pour
   plusieurs administrateurs simultanés à distance (pas de serveur
   distant, par conception).
-- Le mot de passe de la base de test et celui de la base réelle sont
-  indépendants : `--db test-admin.db` a son propre administrateur.

@@ -402,3 +402,30 @@ réponse immédiate d'émission ; les listes ne montrent que la version
 masquée. Transfert, export CSV et sauvegarde/restauration restent en CLI
 (second incrément). La session web est en mémoire : redémarrer le serveur
 déconnecte.
+
+## ADR-29 — License Manager web : transfert, export, sauvegarde, restauration, versions
+
+**Décision** : second incrément de l'interface web (2026-12-04), demandé
+par Aymen pour compléter le premier incrément : transfert d'appareil,
+export CSV, sauvegarde et restauration, versions de l'application, dans
+le navigateur. Toutes les routes exigent la session admin web. Le code
+réutilisé est celui du CLI, sans réécriture : `AdminDatabase.transferLicense`
+(nouvelle licence pour le nouvel appareil, ancienne marquée `transferred`,
+historique conservé), `exportCsv` (même format, jetons masqués seulement),
+`backupTo` / `restoreFrom` (contrôle d'intégrité + vérification de base
+administrative avant remplacement), `recordAppRelease` / `listReleases`.
+
+**Conséquence** : la page Licences gagne un formulaire de transfert (avec
+avertissement visible : pas de révocation distante en mode hors ligne),
+l'historique des transferts et le détail d'une licence (appareils,
+journal, transferts). Une nouvelle page Outils regroupe l'export CSV
+(clients, commandes, licences en téléchargement), la sauvegarde (fichier
+`.db` en téléchargement) et la restauration (envoi multipart, confirmation
+explicite obligatoire, limite 50 Mo). La restauration ferme la base
+ouverte puis la rouvre sur le fichier restauré et invalide toutes les
+sessions web : il faut se reconnecter. Le jeton complet n'est renvoyé que
+dans la réponse immédiate d'émission ou de transfert. Sauvegarde et
+restauration sont refusées sur une base en mémoire. Aucune nouvelle
+dépendance. Tests : 6 nouveaux tests web (14 au total pour le serveur),
+suite complète 262/270, les 8 échecs restants sont les tests golden
+préexistants.
