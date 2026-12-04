@@ -1082,6 +1082,18 @@ abstract class AppLocalizations {
   /// **'Licence perpétuelle'**
   String get licensePerpetual;
 
+  /// No description provided for @licenseUpdatesUntil.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour jusqu\'au'**
+  String get licenseUpdatesUntil;
+
+  /// No description provided for @licenseUpdatesExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mises à jour terminées (l\'application reste utilisable)'**
+  String get licenseUpdatesExpired;
+
   /// No description provided for @licenseActivatedAt.
   ///
   /// In fr, this message translates to:
@@ -1123,6 +1135,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Licence activée'**
   String get licenseActivationSuccess;
+
+  /// No description provided for @licenseImportFile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Importer un fichier .tdbl'**
+  String get licenseImportFile;
+
+  /// No description provided for @licenseFileEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le fichier choisi est vide'**
+  String get licenseFileEmpty;
+
+  /// No description provided for @licenseFileUnsupported.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce fichier n\'est pas un fichier de licence .tdbl'**
+  String get licenseFileUnsupported;
+
+  /// No description provided for @licenseProductMismatch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette licence est destinée à un autre produit'**
+  String get licenseProductMismatch;
+
+  /// No description provided for @licenseQrTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code de l\'installation'**
+  String get licenseQrTitle;
+
+  /// No description provided for @licenseQrHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez ce QR code à l\'émetteur de la licence : il contient votre identifiant d\'installation.'**
+  String get licenseQrHint;
+
+  /// No description provided for @licenseQrSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer le QR code'**
+  String get licenseQrSave;
+
+  /// No description provided for @licenseQrSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'QR code enregistré'**
+  String get licenseQrSaved;
+
+  /// No description provided for @licenseQrSaveFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'enregistrer le QR code'**
+  String get licenseQrSaveFailed;
 
   /// No description provided for @language.
   ///

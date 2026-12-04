@@ -344,10 +344,13 @@ Permissions : `sales.view/create/cancel`, `products.view/create/edit/delete`, `i
 `invoice_prefix`, `sale_prefix`, `purchase_prefix`, `receipt_footer`,
 `number_decimal_digits` (2), `updated_at`.
 
-### `licenses`
+### `licenses` (schema v8, voir ADR-25 / `docs/05-licence-v2.md`)
 `id`, `key_masked`, `edition` (`standard`,`pro`), `product_version`, `issued_at`, `activated_at`,
-`device_id`, `payload_json`, `signature` (Ed25519, base64), `status` (`active`,`expired`,`revoked`),
-`last_verified_at`.
+`expires_at` (null = perpetuelle), `installation_id`, `payload_json`, `signature` (Ed25519, base64),
+`status` (`active`,`expired`,`revoked`), `last_verified_at`, `schema_version` (1 ou 2),
+`product` (`TADBIRI`), `country` (`MA`), `license_type` (`permanent`,`limited`), `max_devices` (1),
+`purchased_at`, `updates_until` (informatif, ne bloque jamais l'usage), `app_version_min`,
+`app_version_max`, `key_id`.
 
 ### `app_kv`
 `key` TEXT PK, `value` TEXT, `updated_at`. Réglages techniques (dernière sauvegarde, diagnostics).

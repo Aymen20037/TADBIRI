@@ -135,6 +135,85 @@ void main() {
     expect(result.isSuccess, isTrue);
   });
 
+  Future<String> tokenV2({
+    int? updatesUntil,
+    int? expiresAt,
+    String? deviceId,
+    String licenseId = 'lic-v2-test',
+  }) async {
+    final payload = {
+      'v': 2,
+      'schemaVersion': 2,
+      'licenseId': licenseId,
+      'edition': 'standard',
+      'product': 'TADBIRI',
+      'country': 'MA',
+      'licenseType': 'permanent',
+      'maxDevices': 1,
+      'productVersion': '0.1.x',
+      'issuedAt': DateTime.utc(2026).millisecondsSinceEpoch,
+      'purchasedAt': DateTime.utc(2026).millisecondsSinceEpoch,
+      'updatesUntil':
+          updatesUntil ?? DateTime.utc(2027).millisecondsSinceEpoch,
+      'appVersionMin': '0.1.0',
+      'appVersionMax': '0.1.x',
+      'keyId': 'key-20261203',
+      'expiresAt': expiresAt,
+      'installationId': deviceId,
+    };
+    final segment = base64UrlEncode(utf8.encode(jsonEncode(payload)))
+        .replaceAll('=', '');
+    final signature = await Ed25519().sign(
+      utf8.encode(segment),
+      keyPair: keyPair,
+    );
+    return 'TDB1.$segment.${base64UrlEncode(signature.bytes).replaceAll('=', '')}';
+  }
+
+  test('active une licence v2 et persiste les nouveaux champs', () async {
+    final result = await service.activate(await tokenV2());
+
+    expect(result.isSuccess, isTrue);
+    expect(result.state!.payload!.schemaVersion, 2);
+    expect(result.state!.payload!.licenseType, 'permanent');
+
+    final rows = await database.select(database.licenses).get();
+    expect(rows.length, 1);
+    final row = rows.single;
+    expect(row.schemaVersion, 2);
+    expect(row.product, 'TADBIRI');
+    expect(row.country, 'MA');
+    expect(row.licenseType, 'permanent');
+    expect(row.maxDevices, 1);
+    expect(row.purchasedAt, DateTime.utc(2026).millisecondsSinceEpoch);
+    expect(row.updatesUntil, DateTime.utc(2027).millisecondsSinceEpoch);
+    expect(row.appVersionMin, '0.1.0');
+    expect(row.appVersionMax, '0.1.x');
+    expect(row.keyId, 'key-20261203');
+  });
+
+  test(
+    'une licence v2 dont les mises a jour sont terminees reste utilisable',
+    () async {
+      final result = await service.activate(
+        await tokenV2(
+          updatesUntil: DateTime.utc(2026, 6, 1).millisecondsSinceEpoch,
+        ),
+      );
+
+      expect(result.isSuccess, isTrue);
+      expect(result.state!.isUsable, isTrue);
+
+      // Rechargement : l'etat reste actif, la fin des mises a jour est
+      // signalee sans bloquer l'usage ni l'acces aux donnees.
+      final reloaded = await service.load();
+      expect(reloaded.status, LicenseStateStatus.active);
+      expect(reloaded.isUsable, isTrue);
+      expect(reloaded.updatesExpired, isTrue);
+      expect(reloaded.payload!.updatesUntil, DateTime.utc(2026, 6, 1));
+    },
+  );
+
   test('l\'installation possede un identifiant stable', () async {
     final first = await service.installationId();
     final second = await LicenseService(

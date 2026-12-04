@@ -52,10 +52,14 @@ class LicenseService {
 
     if (validation.isValid) {
       await _licensesDao.markVerified(row.id);
+      final payload = validation.payload!;
       return LicenseState(
         status: LicenseStateStatus.active,
-        payload: validation.payload,
+        payload: payload,
         activatedAt: DateTime.fromMillisecondsSinceEpoch(row.activatedAt),
+        // Fin des mises a jour : informative uniquement, l'etat reste
+        // `active` et l'application reste utilisable (ADR-25).
+        updatesExpired: payload.isUpdatesExpiredAt(DateTime.now()),
       );
     }
 
@@ -102,6 +106,20 @@ class LicenseService {
         signature: signature,
         expiresAt: Value(payload.expiresAt?.millisecondsSinceEpoch),
         installationId: Value(installId),
+        // Champs du format v2 (migration v7 -> v8, ADR-25). Pour une
+        // licence v1, les valeurs sont derivees dans LicensePayload :
+        // produit TADBIRI, pays MA, type permanent/limited selon
+        // expiresAt, 1 appareil, purchasedAt = issuedAt.
+        schemaVersion: Value(payload.schemaVersion),
+        product: Value(payload.product),
+        country: Value(payload.country),
+        licenseType: Value(payload.licenseType),
+        maxDevices: Value(payload.maxDevices),
+        purchasedAt: Value(payload.purchasedAt.millisecondsSinceEpoch),
+        updatesUntil: Value(payload.updatesUntil?.millisecondsSinceEpoch),
+        appVersionMin: Value(payload.appVersionMin),
+        appVersionMax: Value(payload.appVersionMax),
+        keyId: Value(payload.keyId),
       ),
     );
 
@@ -113,6 +131,10 @@ class LicenseService {
         'edition': payload.edition,
         'productVersion': payload.purchasedVersion,
         'expiresAt': payload.expiresAt?.toIso8601String(),
+        'schemaVersion': payload.schemaVersion,
+        'licenseType': payload.licenseType,
+        'updatesUntil': payload.updatesUntil?.toIso8601String(),
+        'keyId': payload.keyId,
       }),
       deviceId: installId,
     );

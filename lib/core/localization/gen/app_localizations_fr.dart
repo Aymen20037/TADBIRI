@@ -533,6 +533,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licensePerpetual => 'Licence perpétuelle';
 
   @override
+  String get licenseUpdatesUntil => 'Mises à jour jusqu\'au';
+
+  @override
+  String get licenseUpdatesExpired =>
+      'Mises à jour terminées (l\'application reste utilisable)';
+
+  @override
   String get licenseActivatedAt => 'Activée le';
 
   @override
@@ -553,6 +560,36 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get licenseActivationSuccess => 'Licence activée';
+
+  @override
+  String get licenseImportFile => 'Importer un fichier .tdbl';
+
+  @override
+  String get licenseFileEmpty => 'Le fichier choisi est vide';
+
+  @override
+  String get licenseFileUnsupported =>
+      'Ce fichier n\'est pas un fichier de licence .tdbl';
+
+  @override
+  String get licenseProductMismatch =>
+      'Cette licence est destinée à un autre produit';
+
+  @override
+  String get licenseQrTitle => 'QR code de l\'installation';
+
+  @override
+  String get licenseQrHint =>
+      'Présentez ce QR code à l\'émetteur de la licence : il contient votre identifiant d\'installation.';
+
+  @override
+  String get licenseQrSave => 'Enregistrer le QR code';
+
+  @override
+  String get licenseQrSaved => 'QR code enregistré';
+
+  @override
+  String get licenseQrSaveFailed => 'Impossible d\'enregistrer le QR code';
 
   @override
   String get language => 'Langue';

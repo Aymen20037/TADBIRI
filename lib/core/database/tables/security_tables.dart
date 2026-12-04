@@ -56,6 +56,43 @@ class Licenses extends Table {
   IntColumn get lastVerifiedAt => integer().nullable()();
   IntColumn get createdAt => integer().withDefault(const Constant(0))();
 
+  // --- Champs du format de licence v2 (migration v7 -> v8, ADR-25) ---
+  // Tous ont une valeur par defaut : une licence v1 existante migre sans
+  // perte, avec les valeurs derivees dans LicensePayload (produit TADBIRI,
+  // pays MA, type selon expiresAt, 1 appareil, purchasedAt = issuedAt).
+
+  /// Version du format de licence : 1 (historique) ou 2 (commercial).
+  IntColumn get schemaVersion => integer().withDefault(const Constant(1))();
+
+  /// Produit concerne : `TADBIRI` pour l'offre unique.
+  TextColumn get product => text().withDefault(const Constant('TADBIRI'))();
+
+  /// Pays de la licence : `MA` pour le marche initial.
+  TextColumn get country => text().withDefault(const Constant('MA'))();
+
+  /// `permanent` ou `limited`.
+  TextColumn get licenseType =>
+      text().withDefault(const Constant('permanent'))();
+
+  /// Nombre maximal d'appareils lies : 1 pour l'offre unique.
+  IntColumn get maxDevices => integer().withDefault(const Constant(1))();
+
+  /// Date d'achat (ms UTC). Null = date d'emission (`issuedAt`).
+  IntColumn get purchasedAt => integer().nullable()();
+
+  /// Fin du droit aux mises a jour (ms UTC, `purchasedAt` + 12 mois).
+  /// Informatif uniquement : ne bloque jamais l'usage.
+  IntColumn get updatesUntil => integer().nullable()();
+
+  /// Plage de versions d'application compatibles (le joker `x` est admis,
+  /// ex. `0.1.x`). Null = aucune borne.
+  TextColumn get appVersionMin => text().nullable()();
+  TextColumn get appVersionMax => text().nullable()();
+
+  /// Identifiant de la cle de signature (`key-20261203` depuis la rotation
+  /// du 2026-12-03). Null pour les licences v1.
+  TextColumn get keyId => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

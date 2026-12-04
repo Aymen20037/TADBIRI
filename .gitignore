@@ -1,6 +1,9 @@
 # --- TADBIRI spécifique ---
 # Toolchain locale (Flutter, JDK, Android SDK, caches) - jamais versionnée
 .toolchain/
+# Cle privee de signature des licences Ed25519 - JAMAIS versionnee
+# (rotation d'urgence 2026-12-03 : l'ancienne cle etait publique sur GitHub)
+.keys/
 # Journaux et fichiers temporaires locaux
 *.log
 /local_props.env
@@ -56,3 +59,9 @@ Thumbs.db
 
 # APK build files
 /output/*.apk
+
+# Base administrative du License Manager (donnees clients, jamais versionnee)
+tadbiri-admin.db
+tadbiri-admin.db-journal
+tadbiri-admin.db.session
+*.tdbl

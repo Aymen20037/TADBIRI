@@ -137,7 +137,8 @@ void main() {
   });
 
   test('refuse une version de licence non supportee', () async {
-    final token = await sign(payload(version: 2));
+    // v2 est supportee depuis ADR-25 : c'est la version 3 qui est rejetee.
+    final token = await sign(payload(version: 3));
 
     final result = await verifier().verify(token);
 

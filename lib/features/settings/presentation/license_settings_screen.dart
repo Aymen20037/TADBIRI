@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/app_card.dart';
 import '../../../shared/widgets/detail_row.dart';
 import '../../licensing/domain/license.dart';
+import '../../licensing/presentation/installation_qr_card.dart';
 import '../../licensing/presentation/license_activation_view.dart';
 import '../../startup/application/app_session.dart';
 
@@ -91,6 +92,17 @@ class _LicenseSettingsScreenState extends ConsumerState<LicenseSettingsScreen> {
                             : DateFormat.yMMMd(localeName)
                                   .format(state.payload!.expiresAt!.toLocal()),
                       ),
+                      // Fin des mises a jour : informative uniquement. Une
+                      // licence permanente reste utilisable apres cette date.
+                      if (state.payload!.updatesUntil != null)
+                        DetailRow(
+                          label: l10n.licenseUpdatesUntil,
+                          value: state.updatesExpired
+                              ? l10n.licenseUpdatesExpired
+                              : DateFormat.yMMMd(localeName).format(
+                                  state.payload!.updatesUntil!.toLocal(),
+                                ),
+                        ),
                       if (state.activatedAt != null)
                         DetailRow(
                           label: l10n.licenseActivatedAt,
@@ -140,6 +152,13 @@ class _LicenseSettingsScreenState extends ConsumerState<LicenseSettingsScreen> {
                       ),
                       Text(l10n.licenseRecoveryHelp),
                     ],
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.md),
+              if (installationId != null)
+                AppCard(
+                  child: InstallationQrCard(
+                    installationId: installationId,
                   ),
                 ),
               const SizedBox(height: AppSpacing.md),

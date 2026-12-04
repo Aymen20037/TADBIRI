@@ -89,7 +89,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.defaults() : super(driftDatabase(name: 'tadbiri'));
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -127,6 +127,12 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 7 && to >= 7) {
         await _migrateV6ToV7();
+      }
+      // Les bases v1 creent `licenses` avec la definition courante pendant
+      // _migrateV1ToV2 ; seules les bases reellement v2..v7 ont besoin des
+      // ALTER TABLE ci-dessous (comme pour documents en v5 -> v6).
+      if (from > 1 && from < 8 && to >= 8) {
+        await _migrateV7ToV8(m);
       }
       if (from > to) {
         throw StateError(
@@ -318,6 +324,26 @@ class AppDatabase extends _$AppDatabase {
     await m.addColumn(documents, documents.paidCentimes);
     await m.addColumn(documents, documents.dueCentimes);
     await m.addColumn(documentItems, documentItems.unitSymbol);
+  }
+
+  /// v7 -> v8 : champs du format de licence v2 (ADR-25).
+  ///
+  /// Purement additive : les colonnes ont toutes une valeur par defaut ou
+  /// acceptent NULL, donc une licence v1 existante est conservee telle
+  /// quelle, avec les valeurs derivees dans `LicensePayload` (produit
+  /// TADBIRI, pays MA, type selon `expiresAt`, 1 appareil, `purchasedAt` =
+  /// `issuedAt`). Aucune donnee n'est supprimee ni modifiee.
+  Future<void> _migrateV7ToV8(Migrator m) async {
+    await m.addColumn(licenses, licenses.schemaVersion);
+    await m.addColumn(licenses, licenses.product);
+    await m.addColumn(licenses, licenses.country);
+    await m.addColumn(licenses, licenses.licenseType);
+    await m.addColumn(licenses, licenses.maxDevices);
+    await m.addColumn(licenses, licenses.purchasedAt);
+    await m.addColumn(licenses, licenses.updatesUntil);
+    await m.addColumn(licenses, licenses.appVersionMin);
+    await m.addColumn(licenses, licenses.appVersionMax);
+    await m.addColumn(licenses, licenses.keyId);
   }
 
   /// v6 -> v7 : index de sécurité et de performance uniquement.

@@ -524,6 +524,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get licensePerpetual => 'رخصة دائمة';
 
   @override
+  String get licenseUpdatesUntil => 'التحديثات حتى';
+
+  @override
+  String get licenseUpdatesExpired =>
+      'انتهت التحديثات (يستمر التطبيق في العمل)';
+
+  @override
   String get licenseActivatedAt => 'تم التفعيل في';
 
   @override
@@ -544,6 +551,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get licenseActivationSuccess => 'تم تفعيل الرخصة';
+
+  @override
+  String get licenseImportFile => 'استيراد ملف .tdbl';
+
+  @override
+  String get licenseFileEmpty => 'الملف المحدد فارغ';
+
+  @override
+  String get licenseFileUnsupported => 'هذا الملف ليس ملف ترخيص .tdbl';
+
+  @override
+  String get licenseProductMismatch => 'هذه الرخصة مخصصة لمنتج آخر';
+
+  @override
+  String get licenseQrTitle => 'رمز QR الخاص بالتثبيت';
+
+  @override
+  String get licenseQrHint =>
+      'اعرض رمز QR هذا على مُصدر الرخصة: فهو يحتوي على معرّف التثبيت الخاص بك.';
+
+  @override
+  String get licenseQrSave => 'حفظ رمز QR';
+
+  @override
+  String get licenseQrSaved => 'تم حفظ رمز QR';
+
+  @override
+  String get licenseQrSaveFailed => 'تعذّر حفظ رمز QR';
 
   @override
   String get language => 'اللغة';

@@ -4,7 +4,7 @@ import 'package:tadbiri/core/database/app_database.dart';
 
 import '../generated_migrations/schema.dart';
 
-/// Verifie que les migrations v1 -> ... -> v7 sont correctes et **sans
+/// Verifie que les migrations v1 -> ... -> v8 sont correctes et **sans
 /// perte de donnees**.
 ///
 /// Les schemas d'anciennes versions sont exportes dans `drift_schemas/` : sans
@@ -20,7 +20,7 @@ void main() {
     final connection = await verifier.startAt(1);
     final database = AppDatabase(connection);
 
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
 
     await database.close();
   });
@@ -52,7 +52,7 @@ void main() {
     ''');
 
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
 
     final units = await database.select(database.units).get();
     expect(
@@ -110,7 +110,7 @@ void main() {
     ''');
 
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
 
     final product = await (database.select(
       database.products,
@@ -153,7 +153,7 @@ void main() {
     ''');
 
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
 
     final product = await (database.select(
       database.products,
@@ -182,7 +182,7 @@ void main() {
     ''');
 
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
 
     final sale = await (database.select(
       database.sales,
@@ -203,7 +203,7 @@ void main() {
         1000, 0, 0, 1000, 1, 1)
     ''');
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
     final document = await database.select(database.documents).getSingle();
     expect(document.number, 'FAC-2026-000001');
     expect(document.shopName, '');
@@ -220,7 +220,7 @@ void main() {
         100000, 'cashier', 1, 0, 1, 1)
     ''');
     final database = AppDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 7);
+    await verifier.migrateAndValidate(database, 8);
     final user = await database.select(database.users).getSingle();
     expect(user.fullName, 'Utilisateur v6');
     expect(user.role, 'cashier');
@@ -231,6 +231,36 @@ void main() {
         )
         .get();
     expect(indexes, hasLength(2));
+    await database.close();
+  });
+
+  test('une base v7 migre vers v8 en conservant une licence v1', () async {
+    final schema = await verifier.schemaAt(7);
+    schema.rawDatabase.execute('''
+      INSERT INTO licenses (id, key_masked, edition, product_version,
+        issued_at, activated_at, expires_at, installation_id, payload_json,
+        signature, status, last_verified_at, created_at)
+      VALUES ('lic-v1-legacy', 'TDB1.abcdefgh…uvwxyz', 'standard', '0.1.x',
+        1767225600000, 1767225600000, NULL, NULL, '{}', 'c2ln', 'active',
+        NULL, 0)
+    ''');
+    final database = AppDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(database, 8);
+
+    final license = await database.select(database.licenses).getSingle();
+    expect(license.id, 'lic-v1-legacy');
+    expect(license.edition, 'standard');
+    expect(license.productVersion, '0.1.x');
+    expect(license.status, 'active');
+    // Nouveaux champs v2 : valeurs par defaut, sans perte de la licence.
+    expect(license.schemaVersion, 1);
+    expect(license.product, 'TADBIRI');
+    expect(license.country, 'MA');
+    expect(license.licenseType, 'permanent');
+    expect(license.maxDevices, 1);
+    expect(license.purchasedAt, isNull);
+    expect(license.updatesUntil, isNull);
+    expect(license.keyId, isNull);
     await database.close();
   });
 }

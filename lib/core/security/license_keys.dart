@@ -6,5 +6,9 @@
 ///
 /// Regenerer une paire de cles invalide **toutes** les licences deja emises :
 /// cette operation ne doit etre faite qu'en connaissance de cause.
+///
+/// Rotation d'urgence 2026-12-03 : l'ancienne cle privee etait versionnee
+/// publiquement sur GitHub (compromise). Cette cle publique remplace
+/// l'ancienne ; les licences emises avec l'ancienne cle ne valident plus.
 const String licensePublicKeyBase64 =
-    'bA3WENipnybnHyPsx6KAdTdIHVsmtz33QOdGQWhLlfk=';
+    'oqr8r78UIa8HWEpZ6fON1Sf/GNyH5oBoI19QAuYhJSw=';

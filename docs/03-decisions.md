@@ -288,3 +288,88 @@ futures. Une clé improvisée ou commise dans Git serait un risque commercial ir
 **Conséquence** : l'APK debug reste générable localement ; l'AAB signé et l'archive iOS nécessitent les
 identités officielles du propriétaire.
 
+---
+
+## ADR-25 — Format de licence v2 et séparation des droits (commercialisation)
+
+**Décision** : le format de licence passe en v2 (`schemaVersion` 2, champ `v` conservé
+pour compatibilité) avec les champs commerciaux du cahier des charges : `product`
+(`TADBIRI`), `country` (`MA`), `licenseType` (`permanent` / `limited`), `maxDevices`
+(1), `purchasedAt` distinct de `issuedAt`, `updatesUntil` (`purchasedAt` + 12 mois),
+`appVersionMin` / `appVersionMax`, `keyId` (`key-20261203` pour la clé en service
+depuis la rotation d'urgence du 2026-12-03). Le vérificateur accepte toujours les
+licences v1 (8 champs) ; l'outil `tools/license_tool.dart` n'émet plus que du v2,
+par défaut perpétuel (`--days 0`) avec 12 mois de mises à jour.
+**Pourquoi** : le format v1 confondait droit d'utilisation et durée (`expiresAt`
+bloquait l'application), sans champ de mises à jour ni d'identifiant de clé. Le
+modèle commercial exige l'inverse : utilisation permanente, mises à jour 12 mois
+sans blocage, assistance 7 jours hors licence.
+**Conséquence** : trois droits séparés. (1) Utilisation : permanente, vérifiée
+hors ligne, liée à un appareil ; seul un `expiresAt` explicite d'une licence
+limitée peut la rendre inutilisable. (2) Mises à jour : `updatesUntil` vérifié
+indépendamment, exposé dans l'état de licence (`updatesExpired`) et dans
+Réglages > Licence, sans jamais bloquer l'usage ni l'accès aux données.
+(3) Assistance 7 jours : suivi commercial uniquement, dans le License Manager ;
+aucun champ dans la licence, aucun blocage. La table `licenses` passe en
+schéma v8 (migration additive, sans perte). Le contrôle de compatibilité de
+version (`appVersionMin` / `appVersionMax`, joker `x` admis) ne s'applique que
+quand la version de l'application en cours est fournie au vérificateur.
+
+---
+
+## ADR-26 — License Manager : CLI Dart d'abord, base administrative separee
+
+**Décision** : le License Manager est d'abord un outil en ligne de commande
+Dart (`tools/license_manager.dart`, approuve par Aymen le 2026-12-04), qui
+etend `tools/license_tool.dart` sans casser ses commandes `init` / `issue` /
+`verify`. Sa base SQLite (`tadbiri-admin.db`) est **separee** de la base des
+commerces, construite avec `package:sqlite3` directement (pas de Drift :
+l'outil est un script Dart pur, sans generation de code), avec les 9 tables
+du cahier des charges : CUSTOMERS, ORDERS, LICENSES, DEVICES,
+LICENSE_TRANSFERS, LICENSE_EVENTS, APP_RELEASES, ADMIN_USERS,
+PRICING_HISTORY. Le code d'emission de licence est factorise dans
+`tools/license_issuer.dart` (une seule source de verite pour le payload v2
+et la signature Ed25519) ; `license_tool.dart` et le Manager l'utilisent
+tous les deux.
+**Pourquoi** : le projet n'a pas de support Flutter Desktop
+(`android/` et `ios/` uniquement) ; une CLI reutilise la signature et le
+verificateur v2 deja testes, fonctionne avec `dart run` sur le PC Windows
+d'Aymen, et le modele de donnees reste reutilisable plus tard par une
+interface Flutter Desktop sans reecrire la logique.
+**Conséquence** : prix actuel 400 DH (MAD) configurable avec historique,
+prix paye fige par commande (jamais modifie retroactivement), prix
+exceptionnel uniquement au niveau de la commande ; mises a jour +12 mois
+et assistance +7 jours calculees a la commande ; le jeton complet n'est
+jamais stocke ni journalise (masque uniquement) ; authentification admin
+locale par mot de passe PBKDF2-HMAC-SHA256 (100 000 iterations, sel
+aleatoire, verrouillage progressif apres 5 echecs, session 8 h) — meme
+motif que ADR-16, mais avec un mot de passe (8 caracteres minimum) et non
+un PIN de 4-6 chiffres, trop faible pour un outil qui detient la cle de
+signature. La base administrative, ses sauvegardes, les sessions et les
+fichiers `.tdbl` sont ignores par Git. Une interface Flutter Desktop
+pourra etre ajoutee plus tard sur la meme base.
+---
+
+## ADR-27 — Activation client hors ligne : import `.tdbl` + QR code
+
+**Décision** : l'activation se fait par trois voies, toutes hors ligne et
+sans serveur : import d'un fichier `.tdbl` (recommandé), collage manuel du
+jeton (conservé comme solution de secours), et QR code de l'identifiant
+d'installation à présenter à l'émetteur. Le fichier `.tdbl` est un fichier
+**texte contenant le jeton** `TDB1.<payload>.<signature>` (écrit par le
+License Manager avec `license issue --out licence.tdbl`) ; l'extraction
+tolère espaces, retours à la ligne, BOM et texte autour du jeton, et
+ressoude un jeton coupé sur plusieurs lignes. Le QR code contient
+uniquement l'identifiant d'installation (UUID, pas un secret) et peut être
+enregistré en PNG (fond blanc) via `FilePicker.saveFile`.
+**Pourquoi** : le collage manuel d'un jeton de ~600 caractères est source
+d'erreurs pour un commerçant non technique ; le fichier et le QR code
+suppriment la saisie. Une seule dépendance ajoutée, `qr_flutter` 4.1.0
+(`qr` 3.0.3 était déjà transitif via `mobile_scanner`) ; `file_picker`
+était déjà présent (import CSV, sauvegarde). Aucun ajout de `share_plus` :
+l'export passe par le sélecteur de fichiers déjà utilisé ailleurs.
+**Conséquence** : une seule implémentation de la vérification
+(`LicenseService.activate`, signature re-vérifiée) pour les trois voies ;
+les erreurs restent des phrases compréhensibles FR/AR, jamais d'erreur
+technique brute ; un fichier illisible n'écrit rien en base ; le QR code
+n'expose que l'identifiant d'installation.
