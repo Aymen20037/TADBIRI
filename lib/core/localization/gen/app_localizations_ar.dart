@@ -339,7 +339,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get emptyProductsBody =>
-      'ستتوفر قائمة المنتجات (المنتجات، المتغيرات، الأسعار المتعددة، الرموز الشريطية) في المرحلة 3.';
+      'لا توجد منتجات مسجلة حالياً. اضغط على « منتج جديد » لإضافة أول منتج.';
 
   @override
   String get emptyInventoryTitle => 'لا توجد حركات مخزون';

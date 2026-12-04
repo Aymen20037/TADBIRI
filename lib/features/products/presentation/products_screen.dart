@@ -157,7 +157,7 @@ class _ProductsScreenState extends ConsumerState<ProductsScreen> {
                     body: query.text.isEmpty
                         ? l10n.emptyProductsBody
                         : l10n.productSearchHint,
-                    chipLabel: query.text.isEmpty ? l10n.phaseChip(3) : null,
+                    chipLabel: null,
                   );
                 }
                 return ListView.separated(

@@ -347,7 +347,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emptyProductsBody =>
-      'Le catalogue (produits, variantes, prix multiples, codes-barres) sera disponible à la phase 3.';
+      'Aucun produit enregistré pour le moment. Appuyez sur « Nouveau produit » pour ajouter votre premier produit.';
 
   @override
   String get emptyInventoryTitle => 'Aucun mouvement de stock';

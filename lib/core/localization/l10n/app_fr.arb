@@ -132,7 +132,7 @@
   "purchaseInvalidLine": "Vérifiez le produit, la quantité et le coût.",
   "purchaseInvalidPayment": "Le montant du règlement est invalide.",
   "emptyProductsTitle": "Aucun produit",
-  "emptyProductsBody": "Le catalogue (produits, variantes, prix multiples, codes-barres) sera disponible à la phase 3.",
+  "emptyProductsBody": "Aucun produit enregistré pour le moment. Appuyez sur « Nouveau produit » pour ajouter votre premier produit.",
   "emptyInventoryTitle": "Aucun mouvement de stock",
   "emptyInventoryBody": "Les entrées, sorties et ajustements de stock seront disponibles à la phase 3, avec un historique complet.",
   "emptyMoreBody": "Les modules ci-dessous seront activés au fur et à mesure. Aucun bouton inactif n'est présenté comme fonctionnel.",

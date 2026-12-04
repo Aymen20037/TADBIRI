@@ -737,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyProductsBody.
   ///
   /// In fr, this message translates to:
-  /// **'Le catalogue (produits, variantes, prix multiples, codes-barres) sera disponible à la phase 3.'**
+  /// **'Aucun produit enregistré pour le moment. Appuyez sur « Nouveau produit » pour ajouter votre premier produit.'**
   String get emptyProductsBody;
 
   /// No description provided for @emptyInventoryTitle.
