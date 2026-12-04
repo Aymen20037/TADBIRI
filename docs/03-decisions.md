@@ -373,3 +373,32 @@ l'export passe par le sélecteur de fichiers déjà utilisé ailleurs.
 les erreurs restent des phrases compréhensibles FR/AR, jamais d'erreur
 technique brute ; un fichier illisible n'écrit rien en base ; le QR code
 n'expose que l'identifiant d'installation.
+---
+
+## ADR-28 — License Manager : interface web locale (serveur Dart sur localhost)
+
+**Décision** : après validation du CLI par Aymen (2026-12-04), qui le
+trouve peu professionnel pour gérer et consulter, le License Manager
+reçoit une interface web dans le navigateur, servie par un serveur local
+Dart (`tools/license_web_server.dart`, `HttpServer` de `dart:io` uniquement,
+aucune nouvelle dépendance). Le serveur écoute uniquement sur
+`127.0.0.1:8080` (configurable) et sert l'interface statique
+(`tools/web/index.html`, `app.js`, `style.css`, sans framework JS) et une
+API JSON. Un navigateur seul ne peut pas lire `tadbiri-admin.db` ni
+`.keys/license_private.key` : le serveur local est donc obligatoire, mais
+il n'y a aucun serveur distant et aucune donnée ne quitte le PC.
+**Pourquoi** : Aymen a choisi l'interface web dans le navigateur plutôt
+que Flutter Desktop Windows. Le serveur réutilise `tools/admin_db.dart`,
+`tools/admin_auth.dart` et `tools/license_issuer.dart` sans les réécrire ;
+le CLI continue de fonctionner sur la même base, sans changement.
+**Conséquence** : premier incrément — connexion admin (même compte et
+même mot de passe que le CLI, session web par cookie HttpOnly en mémoire,
+8 h, même verrouillage progressif), création du premier admin via
+`/api/setup` quand la base est vide, tableau de bord (mêmes chiffres que
+le CLI), clients (liste + ajout), commandes (liste + ajout + paiement),
+licences (liste + émission avec téléchargement `.tdbl` + vérification),
+prix actuel et historique. Le jeton complet n'est renvoyé que dans la
+réponse immédiate d'émission ; les listes ne montrent que la version
+masquée. Transfert, export CSV et sauvegarde/restauration restent en CLI
+(second incrément). La session web est en mémoire : redémarrer le serveur
+déconnecte.

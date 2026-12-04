@@ -65,3 +65,6 @@ tadbiri-admin.db
 tadbiri-admin.db-journal
 tadbiri-admin.db.session
 *.tdbl
+test-admin.db
+test-admin.db.session
+*.db.session

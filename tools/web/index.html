@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TADBIRI — License Manager</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo">T</span>
+    <span class="brand-name">TADBIRI <small>License Manager</small></span>
+  </div>
+  <nav id="nav" class="nav" hidden>
+    <a href="#/dashboard" data-page="dashboard">Tableau de bord</a>
+    <a href="#/customers" data-page="customers">Clients</a>
+    <a href="#/orders" data-page="orders">Commandes</a>
+    <a href="#/licenses" data-page="licenses">Licences</a>
+    <a href="#/pricing" data-page="pricing">Prix</a>
+  </nav>
+  <div class="userbox" id="userbox" hidden>
+    <span id="username"></span>
+    <button id="logoutBtn" class="btn btn-ghost" type="button">Déconnexion</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="toast" class="toast" role="alert" hidden></div>
+
+  <!-- Connexion / premier administrateur -->
+  <section id="page-login" class="page" hidden>
+    <div class="card login-card">
+      <h1>Connexion administrateur</h1>
+      <p class="muted">Interface locale TADBIRI — aucune donnée ne quitte ce PC.</p>
+      <form id="loginForm">
+        <label>Nom d'utilisateur
+          <input type="text" name="username" autocomplete="username" required>
+        </label>
+        <label>Mot de passe
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+        <p id="loginError" class="error" hidden></p>
+      </form>
+      <details id="setupBox" hidden>
+        <summary>Aucun administrateur ? Créer le premier compte</summary>
+        <form id="setupForm">
+          <label>Nom d'utilisateur
+            <input type="text" name="username" value="admin" required>
+          </label>
+          <label>Mot de passe (8 caractères minimum)
+            <input type="password" name="password" required minlength="8">
+          </label>
+          <button class="btn" type="submit">Créer l'administrateur</button>
+          <p id="setupError" class="error" hidden></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- Tableau de bord -->
+  <section id="page-dashboard" class="page" hidden>
+    <h1>Tableau de bord</h1>
+    <div class="cards" id="statsCards"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Commandes</h2>
+        <p><strong id="ordersPaid"></strong> payées · <strong id="ordersPending"></strong> en attente</p>
+        <p>Chiffre d'affaires (payé) : <strong id="revenue"></strong></p>
+        <a class="btn" href="#/orders">Voir les commandes</a>
+      </div>
+      <div class="card">
+        <h2>Licences et assistance</h2>
+        <p><strong id="licensesActive"></strong> licences actives · <strong id="licensesTransferred"></strong> transférées</p>
+        <p>Assistances en cours : <strong id="supportOngoing"></strong> · terminées : <strong id="supportEnded"></strong></p>
+        <a class="btn" href="#/licenses">Voir les licences</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section id="page-customers" class="page" hidden>
+    <h1>Clients</h1>
+    <div class="card">
+      <h2>Ajouter un client</h2>
+      <form id="customerForm" class="form-grid">
+        <label>Nom *<input type="text" name="name" required></label>
+        <label>Commerce *<input type="text" name="businessName" required></label>
+        <label>Ville *<input type="text" name="city" required></label>
+        <label>Téléphone *<input type="tel" name="phone" required></label>
+        <label>Adresse<input type="text" name="address"></label>
+        <label>Notes<input type="text" name="notes"></label>
+        <button class="btn btn-primary" type="submit">Ajouter le client</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Liste des clients</h2>
+      <div class="table-wrap"><table id="customersTable">
+        <thead><tr><th>Client</th><th>Commerce</th><th>Ville</th><th>Téléphone</th><th>Créé le</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted" id="customersEmpty" hidden>Aucun client pour l'instant.</p>
+    </div>
+  </section>
+
+  <!-- Commandes -->
+  <section id="page-orders" class="page" hidden>
+    <h1>Commandes</h1>
+    <div class="card">
+      <h2>Nouvelle commande</h2>
+      <form id="orderForm" class="form-grid">
+        <label>Client *
+          <select name="customerId" id="orderCustomerSelect" required></select>
+        </label>
+        <label>Prix exceptionnel (DH, vide = prix actuel)
+          <input type="text" name="price" inputmode="decimal" placeholder="400">
+        </label>
+        <label>Statut de paiement
+          <select name="paymentStatus">
+            <option value="pending">En attente</option>
+            <option value="paid">Payée</option>
+          </select>
+        </label>
+        <label>Mode de paiement
+          <select name="paymentMethod">
+            <option value="">—</option>
+            <option value="especes">Espèces</option>
+            <option value="virement">Virement</option>
+            <option value="cheque">Chèque</option>
+            <option value="autre">Autre</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Créer la commande</button>
+      </form>
+      <p class="muted">Le prix payé est figé à la commande : changer le prix actuel ne modifie jamais les commandes déjà enregistrées. Mises à jour : +12 mois. Assistance : +7 jours.</p>
+    </div>
+    <div class="card">
+      <h2>Liste des commandes</h2>
+      <div class="table-wrap"><table id="ordersTable">
+        <thead><tr><th>N°</th><th>Client</th><th>Prix payé</th><th>Paiement</th><th>Mises à jour</th><th>Assistance</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted" id="ordersEmpty" hidden>Aucune commande pour l'instant.</p>
+    </div>
+  </section>
+
+  <!-- Licences -->
+  <section id="page-licenses" class="page" hidden>
+    <h1>Licences</h1>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Émettre une licence</h2>
+        <form id="issueForm" class="form-grid">
+          <label>Commande *
+            <select name="order" id="issueOrderSelect" required></select>
+          </label>
+          <label>Identifiant d'installation *
+            <input type="text" name="installationId" required placeholder="UUID copié sur l'appareil du client">
+          </label>
+          <button class="btn btn-primary" type="submit">Émettre la licence</button>
+        </form>
+        <p class="muted">Licence permanente, 1 appareil / 1 commerce. Le fichier <code>.tdbl</code> se télécharge après l'émission : gardez-le, le jeton complet n'est pas stocké.</p>
+        <div id="issuedBox" hidden>
+          <p><strong>Licence émise :</strong> <span id="issuedId"></span><br>
+          Mises à jour jusqu'au <span id="issuedUpdates"></span></p>
+          <button id="downloadTdbl" class="btn" type="button">Télécharger le fichier .tdbl</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Vérifier un jeton</h2>
+        <form id="verifyForm" class="form-grid">
+          <label>Jeton de licence *
+            <textarea name="token" rows="3" required placeholder="TDB1.…"></textarea>
+          </label>
+          <label>Identifiant d'installation
+            <input type="text" name="installationId" placeholder="Optionnel">
+          </label>
+          <button class="btn" type="submit">Vérifier</button>
+        </form>
+        <p id="verifyResult" class="muted"></p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Liste des licences</h2>
+      <div class="table-wrap"><table id="licensesTable">
+        <thead><tr><th>Licence</th><th>Commande</th><th>Client</th><th>Appareil</th><th>Type</th><th>Mises à jour</th><th>Statut</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted" id="licensesEmpty" hidden>Aucune licence émise pour l'instant.</p>
+      <p class="muted">Seule la version masquée du jeton est conservée. Le transfert d'appareil, l'export CSV et la sauvegarde restent disponibles en ligne de commande (second incrément).</p>
+    </div>
+  </section>
+
+  <!-- Prix -->
+  <section id="page-pricing" class="page" hidden>
+    <h1>Prix</h1>
+    <div class="card">
+      <h2>Prix actuel</h2>
+      <p class="big-price" id="currentPrice">—</p>
+      <p class="muted" id="currentPriceFrom"></p>
+      <form id="priceForm" class="form-grid">
+        <label>Nouveau prix (DH) *
+          <input type="text" name="price" inputmode="decimal" required placeholder="450">
+        </label>
+        <label>Date d'application
+          <input type="date" name="effectiveFrom">
+        </label>
+        <button class="btn btn-primary" type="submit">Modifier le prix</button>
+      </form>
+      <p class="muted">Changer le prix actuel ne modifie jamais le prix des commandes déjà enregistrées ni les licences déjà émises.</p>
+    </div>
+    <div class="card">
+      <h2>Historique des prix</h2>
+      <div class="table-wrap"><table id="pricingTable">
+        <thead><tr><th>Prix</th><th>Devise</th><th>À compter du</th><th>Par</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>TADBIRI License Manager — interface web locale (http://127.0.0.1:8080). Aucune donnée envoyée sur Internet.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
